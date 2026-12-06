@@ -1,0 +1,103 @@
+ordinal,column,inferred_type,max_len,max_int_digits,max_decimals,non_blank,example_longest
+1,Year,int,4,4,0,2151924,2019
+2,DonorCode,int,4,4,0,2151924,1024
+3,DEDonorcode,text,9,0,0,2151924,9PRIV1609
+4,DonorName,text,62,0,0,2151924,International Centre for Genetic Engineering and Biotechnolo
+5,AgencyCode,int,3,3,0,2148318,102
+6,AgencyName,text,116,0,0,2148318,Statutory contribution and voluntary contributions from host
+7,CrsID,text,15,15,0,2150615,20212001640001a
+8,ProjectNumber,text,40,14,4,1952962,Offsetting-entry-Capital-contribution_18
+9,InitialReport,int,1,1,0,2144470,3
+10,RecipientCode,int,4,4,0,2151924,9998
+11,DERecipientcode,text,7,0,0,2151924,S4_S7_X
+12,RecipientName,text,37,0,0,2151924,"Caribbean & Central America, regional"
+13,RegionCode,int,5,5,0,2130270,15006
+14,DERegioncode,text,7,0,0,2151924,S4_S7_X
+15,RegionName,text,27,0,0,2130270,Caribbean & Central America
+16,IncomegroupCode,int,5,5,0,2130264,10018
+17,DEIncomegroupCode,text,5,0,0,2130264,INC_X
+18,IncomegroupName,text,28,0,0,2130264,Part I unallocated by income
+19,FlowCode,int,2,2,0,2151924,14
+20,FlowName,text,40,0,0,2151924,Other Official Flows (non Export Credit)
+21,Bi_Multi,int,1,1,0,2148318,2
+22,Category,int,2,2,0,2151924,21
+23,Finance_T,int,4,4,0,2151924,1100
+24,Aid_T,text,4,0,0,2130336,B021
+25,USD_Commitment,decimal,12,5,6,1608358,-1260.762421
+26,USD_Disbursement,decimal,12,5,6,2020922,20000.000000
+27,USD_Received,decimal,11,4,6,755110,1327.512569
+28,USD_Commitment_Defl,decimal,12,5,6,1608358,-1077.188875
+29,USD_Disbursement_Defl,decimal,12,5,6,2020922,10145.754461
+30,USD_Received_Defl,decimal,11,4,6,755110,1327.512569
+31,USD_Adjustment,decimal,14,6,6,65107,-182276.406914
+32,USD_Adjustment_Defl,decimal,14,6,6,65107,-165975.051089
+33,USD_AmountUntied,decimal,14,7,6,869426,2681737.873071
+34,USD_AmountPartialTied,decimal,10,3,6,329801,184.977051
+35,USD_AmountTied,decimal,12,5,6,626068,14998.889582
+36,USD_AmountUntied_Defl,decimal,14,7,6,869426,2930584.211335
+37,USD_AmountPartialTied_Defl,decimal,10,3,6,329801,213.454582
+38,USD_Amounttied_Defl,decimal,12,5,6,626068,16228.290155
+39,USD_IRTC,decimal,10,3,6,1981,655.546849
+40,USD_Expert_Commitment,decimal,11,4,6,9622,1537.369915
+41,USD_Expert_Extended,decimal,9,2,6,7832,38.971454
+42,USD_Export_Credit,decimal,10,3,6,135,100.000000
+43,CurrencyCode,int,3,3,0,2148318,918
+44,Commitment_National,decimal,12,5,6,1608358,23595.538850
+45,Disbursement_National,decimal,12,5,6,2020922,20000.000000
+46,GrantEquiv,decimal,11,4,6,1283524,1350.685635
+47,USD_GrantEquiv,decimal,11,4,6,1283524,2191.313109
+48,USD_GrantEquiv_Defl,decimal,12,5,6,1283524,10145.754461
+49,ShortDescription,text,150,1,0,2118146,"COMM. DEC. C(2015) 9500 AND C(2018) 4959, COORDINATION OF AC"
+50,ProjectTitle,text,300,1,0,2091190,"Nanas & Amas launched in 2009 as social franchise, employmen"
+51,PurposeCode,int,5,5,0,2151924,23240
+52,PurposeName,text,75,0,0,2151924,"Facilitation of orderly, safe, regular and responsible migra"
+53,SectorCode,int,3,3,0,2145779,998
+54,SectorName,text,57,0,0,2145779,I.3. Population Policies/Programmes & Reproductive Health
+55,ChannelCode,int,5,5,0,2113164,90000
+56,ChannelName,text,231,0,0,2084119,United Nations Department of Peace Operations - UN peacekeep
+57,ChannelReportedName,text,255,10,0,1908818,"Agrupación África Imprescindible: Fundación TAU fundazioa, A"
+58,ParentChannelCode,int,5,5,0,2113164,90000
+59,Geography,text,291,5,0,315122,"AFG,AGO,ALB,ARM,BDI,BEN,BFA,BGD,BIH,BOL,BTN,CIV,COD,COL,CPV,"
+60,LDCflag,int,1,1,0,31944,5
+61,LDCflagName,text,62,0,0,31944,"Estimate, based on geographic breakdown of fund’s expenditur"
+62,ExpectedStartDate,date,10,0,0,1163372,2014-02-11
+63,CompletionDate,date,10,0,0,1253794,2019-12-31
+64,LongDescription,text,4000,10,0,1925701,The project proposal aims to improve education process in Ke
+65,SDGfocus,text,53,2,2,1410298,17.9;17.2;17.19;17.18;17.16;17.14;17.1;11.a;11.7;11.1
+66,Keywords,text,150,0,0,132273,#Refugees_HostCommunities;#VoluntaryRefugeeReturn_Reintegrat
+67,Gender,int,1,1,0,1587995,0
+68,Environment,int,1,1,0,1364264,2
+69,DIG,int,1,1,0,1330114,0
+70,Trade,int,1,1,0,302424,1
+71,RMNCH,int,1,1,0,1291893,0
+72,DRR,int,1,1,0,1162296,0
+73,Nutrition,int,1,1,0,1050839,0
+74,Disability,int,1,1,0,735982,0
+75,FTC,int,1,1,0,432374,1
+76,PBA,int,1,1,0,67437,1
+77,InvestmentProject,int,1,1,0,141391,1
+78,BlendedFinanceType,int,1,1,0,25383,1
+79,Biodiversity,int,1,1,0,1402804,0
+80,ClimateMitigation,int,1,1,0,1441149,2
+81,ClimateAdaptation,int,1,1,0,1443469,0
+82,Desertification,int,1,1,0,977034,0
+83,CommitmentDate,date,10,0,0,2077505,2014-02-11
+84,TypeRepayment,int,1,1,0,50840,3
+85,NumberRepayment,int,2,2,0,56993,12
+86,Interest1,text,29,6,1,66227,1-2 years: 1%  3-15 years: 4%
+87,Interest2,decimal,12,4,6,40162,-1150.000000
+88,Repaydate1,date,10,0,0,43625,2021-05-19
+89,Repaydate2,date,10,0,0,46381,2021-05-19
+90,USD_Interest,decimal,11,4,6,235107,-108.225919
+91,USD_Outstanding,decimal,13,6,6,127940,155593.989078
+92,USD_Arrears_Principal,decimal,12,5,6,67886,15751.088747
+93,USD_Arrears_Interest,decimal,11,4,6,66033,3486.442815
+94,BudgetIdent,int,5,5,0,2144470,23240
+95,CapitalExpend,decimal,8,1,6,96389,0.000000
+96,PSIflag,int,2,2,0,42955,10
+97,PSIflagName,text,103,0,0,42955,Capital increases counted in ODA / Decapitalisations or divi
+98,PSIAddType,text,17,2,0,21803,11;13;14;21;22;23
+99,PSIAddDesc,text,3000,2,0,16844,The Economic Development Promotion Facility (EDPF) of the Ex
+100,PSIAddDevObj,text,3000,4,0,17999,1. Improving / diversifying Kenya’s power supply: Rabai Powe
+101,USD_PSI_GrEq_Memo,decimal,9,2,6,2807,-2.437055
+102,USD_PSI_GrEq_Memo_Defl,decimal,9,2,6,2807,-2.536856
