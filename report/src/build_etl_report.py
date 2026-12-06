@@ -80,15 +80,15 @@ pk = [["Package", "What it does", "Main SSIS components"],
 story.append(s.table(pk, [3.3 * cm, 7.0 * cm, 6.7 * cm]))
 story.append(Spacer(1, 6))
 
-FW, FH = 8.2 * cm, 4.6 * cm
+FW, FH = 8.4 * cm, 5.4 * cm
 grid = [[figure("01_master_control_flow.png", FW, FH, "00_Master.dtsx, Control Flow tab, after a run",
                 "Figure 1. Control flow of 00_Master"),
-         figure("02_staging_data_flow.png", FW, FH, "01_Load_Staging.dtsx, Data Flow tab (row counts visible)",
-                "Figure 2. Staging data flow with the error output for unreadable lines")],
-        [figure("03_clean_data_flow.png", FW, FH, "03_Clean_Staging.dtsx, Data Flow tab, after a run",
-                "Figure 3. Cleaning data flow: scope split, conversion, rejected rows"),
-         figure("04_fact_data_flow.png", FW, FH, "09_Load_FactAidFlow.dtsx, Data Flow tab, after a run",
-                "Figure 4. Fact data flow: surrogate-key lookups")]]
+         figure("02_staging_data_flow.png", FW, FH, "01_Load_Staging.dtsx, Data Flow tab (design view)",
+                "Figure 2. Staging data flow (runs once per file inside the Foreach loop; per-file row counts in section 3)")],
+        [figure("03_clean_data_flow.png", FW, FH, "03_Clean_Staging.dtsx, Data Flow tab (design view)",
+                "Figure 3. Cleaning data flow: scope split, conversion, error output (row counts in section 3)"),
+         figure("04_fact_data_flow.png", FW, FH, "09_Load_FactAidFlow.dtsx, Data Flow tab (design view)",
+                "Figure 4. Fact data flow: six surrogate-key lookups, unknown member -1")]]
 t = Table(grid, colWidths=[8.6 * cm, 8.6 * cm])
 t.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                        ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2)]))
