@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/6/2026 2:10:19 PM"
+  DTS:CreationDate="12/6/2026 4:23:30 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="LAPTOP-B1I9E87S"
   DTS:CreatorName="LAPTOP-B1I9E87S\User"
   DTS:Description="Donors and their agencies. One row per DonorCode + AgencyCode, names taken from the most recent year."
-  DTS:DTSID="{1652EA20-E0D4-4CF1-8F84-0F06BD8CBF1B}"
+  DTS:DTSID="{0561D868-23B6-4A4B-9157-AA254ECA391F}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1000.7"
   DTS:LocaleID="1033"
   DTS:ObjectName="04_Load_DimDonor"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{1BB86C5C-2A82-47AA-A892-ABC375CE592B}">
+  DTS:VersionGUID="{D53A25F4-D426-4568-BD8C-7D0A2D387108}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,7 +20,7 @@
       DTS:refId="Package.ConnectionManagers[AidDW]"
       DTS:CreationName="OLEDB"
       DTS:Description="AidDW data warehouse (SQL Server)"
-      DTS:DTSID="{342DAD8C-8F72-4AE1-B0C5-1C481CA3A912}"
+      DTS:DTSID="{9CC87A89-A872-4DEB-8455-599BAD7DF3B8}"
       DTS:ObjectName="AidDW">
       <DTS:PropertyExpression
         DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
@@ -35,7 +35,7 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{C85D1011-24E9-4A52-880B-CB976A102A8E}"
+      DTS:DTSID="{898624E2-2A94-4C98-B328-0CECE96CD246}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsExisting">
@@ -44,7 +44,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{4052810D-D75E-4047-A3EA-EFA550E4436F}"
+      DTS:DTSID="{6F953801-D7DD-4934-BF0D-29B5E3C8A0E1}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInserted">
@@ -53,7 +53,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{1761702F-9C28-46CF-BAEA-584C962A3BF2}"
+      DTS:DTSID="{3296F1E1-43B4-4BF6-BA1C-2F1411FEA292}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRead">
@@ -65,7 +65,7 @@
     <DTS:Executable
       DTS:refId="Package\DFT - Load dw_DimDonor"
       DTS:CreationName="Microsoft.Pipeline"
-      DTS:DTSID="{A8BCD164-4E9D-41FC-9917-0DA72EAF345E}"
+      DTS:DTSID="{461D00A0-2AC9-43B6-82A3-DED92AC7644A}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Load dw_DimDonor"
@@ -1005,7 +1005,7 @@ WHERE rn = 1;</property>
     <DTS:Executable
       DTS:refId="Package\SQL - Log row counts"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{4B4D78AC-E17E-4E62-85E7-94B6B247B46B}"
+      DTS:DTSID="{4AC63A30-7FA6-4A57-9C62-4B2F8D165EEC}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log row counts"
@@ -1016,19 +1016,19 @@ WHERE rn = 1;</property>
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'04_Load_DimDonor', @StepName = N'" + "Load dw.DimDonor" + "', @TargetTable = N'dw.DimDonor', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsExisting])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{342DAD8C-8F72-4AE1-B0C5-1C481CA3A912}"
+          SQLTask:Connection="{9CC87A89-A872-4DEB-8455-599BAD7DF3B8}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'04_Load_DimDonor', @StepName = N'Load dw.DimDonor', @TargetTable = N'dw.DimDonor', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{EF4DABF0-72B4-4D6D-92A4-A170ECB269C8\}]"
+      DTS:refId="Package.PrecedenceConstraints[{233BEF95-A0DB-42CD-86AC-FC8856862794\}]"
       DTS:CreationName=""
-      DTS:DTSID="{EF4DABF0-72B4-4D6D-92A4-A170ECB269C8}"
+      DTS:DTSID="{233BEF95-A0DB-42CD-86AC-FC8856862794}"
       DTS:From="Package\DFT - Load dw_DimDonor"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{EF4DABF0-72B4-4D6D-92A4-A170ECB269C8}"
+      DTS:ObjectName="{233BEF95-A0DB-42CD-86AC-FC8856862794}"
       DTS:To="Package\SQL - Log row counts" />
   </DTS:PrecedenceConstraints>
 </DTS:Executable>

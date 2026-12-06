@@ -1,0 +1,306 @@
+table 'Aid Flows'
+	lineageTag: 40943052-6b40-45bb-83d2-21e95dbcf352
+
+	column AidFlowKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a5d2161-5dbb-4d36-98eb-51abe786b4e8
+		summarizeBy: none
+		sourceColumn: AidFlowKey
+
+		annotation SummarizationSetBy = User
+
+	column ReportingDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 651429a5-7745-4756-925d-5a65da5b87fa
+		summarizeBy: none
+		sourceColumn: ReportingDateKey
+
+		annotation SummarizationSetBy = User
+
+	column CommitmentDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d5e8dc99-8177-412c-a06d-d084bf2de5ec
+		summarizeBy: none
+		sourceColumn: CommitmentDateKey
+
+		annotation SummarizationSetBy = User
+
+	column DonorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1c01c0c-2833-4935-b971-7d5300ab6554
+		summarizeBy: none
+		sourceColumn: DonorKey
+
+		annotation SummarizationSetBy = User
+
+	column RecipientKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40bc1681-df08-4351-a07f-98ad2841a069
+		summarizeBy: none
+		sourceColumn: RecipientKey
+
+		annotation SummarizationSetBy = User
+
+	column SectorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6d535511-c9d4-4251-8474-0dac86423a73
+		summarizeBy: none
+		sourceColumn: SectorKey
+
+		annotation SummarizationSetBy = User
+
+	column FlowTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a29ad84-98a1-4c58-bf6d-8791961e87d8
+		summarizeBy: none
+		sourceColumn: FlowTypeKey
+
+		annotation SummarizationSetBy = User
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5285eb86-71dc-4d3b-868b-f501d992395f
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+		annotation SummarizationSetBy = User
+
+	column ReportingYear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a39c03e4-7e19-41d0-9217-ee9567e71605
+		summarizeBy: none
+		sourceColumn: ReportingYear
+
+		annotation SummarizationSetBy = User
+
+	column CrsID
+		dataType: string
+		lineageTag: c4282f3c-5d84-4826-8016-4b156778dffe
+		summarizeBy: none
+		sourceColumn: CrsID
+
+		annotation SummarizationSetBy = User
+
+	column ProjectNumber
+		dataType: string
+		lineageTag: 36f0f6af-1a6c-49bc-a460-32ed107a6b41
+		summarizeBy: none
+		sourceColumn: ProjectNumber
+
+		annotation SummarizationSetBy = User
+
+	column ProjectTitle
+		dataType: string
+		lineageTag: 604868d6-c9bc-40df-baf3-e9a7f59ff944
+		summarizeBy: none
+		sourceColumn: ProjectTitle
+
+		annotation SummarizationSetBy = User
+
+	column CommitmentUSDm
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 64f99631-e060-4b5a-8ba5-62885e18205a
+		summarizeBy: none
+		sourceColumn: CommitmentUSDm
+
+		annotation SummarizationSetBy = User
+
+	column DisbursementUSDm
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 9ffc8103-8a21-4966-aefd-85d02b165302
+		summarizeBy: none
+		sourceColumn: DisbursementUSDm
+
+		annotation SummarizationSetBy = User
+
+	column ReceivedUSDm
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: f3956f6b-47f6-44c9-9c29-ad33d6e9b08a
+		summarizeBy: none
+		sourceColumn: ReceivedUSDm
+
+		annotation SummarizationSetBy = User
+
+	column CommitmentConstUSDm
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 48048faa-c531-4bd1-81d1-e7a538923afb
+		summarizeBy: none
+		sourceColumn: CommitmentConstUSDm
+
+		annotation SummarizationSetBy = User
+
+	column DisbursementConstUSDm
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 49a31594-2ac4-4e83-a24e-a40d0009ac7c
+		summarizeBy: none
+		sourceColumn: DisbursementConstUSDm
+
+		annotation SummarizationSetBy = User
+
+	column GrantEquivalentUSDm
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 3407c91c-12dc-4af5-851b-1cd930022ca7
+		summarizeBy: none
+		sourceColumn: GrantEquivalentUSDm
+
+		annotation SummarizationSetBy = User
+
+	column IsCommitmentBlank
+		dataType: boolean
+		isHidden
+		lineageTag: e6d97595-6e86-42ea-b466-f8f24de441f9
+		summarizeBy: none
+		sourceColumn: IsCommitmentBlank
+
+		annotation SummarizationSetBy = User
+
+	column IsDisbursementBlank
+		dataType: boolean
+		isHidden
+		lineageTag: 189b0702-505b-4848-9679-aff8e02139be
+		summarizeBy: none
+		sourceColumn: IsDisbursementBlank
+
+		annotation SummarizationSetBy = User
+
+	column GenderMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40e6bdd7-9688-4037-a0d6-42dd428166d0
+		summarizeBy: none
+		sourceColumn: GenderMarker
+
+		annotation SummarizationSetBy = User
+
+	column EnvironmentMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49fceeca-b2ec-43a5-9eb4-5715106a6639
+		summarizeBy: none
+		sourceColumn: EnvironmentMarker
+
+		annotation SummarizationSetBy = User
+
+	column ClimateMitigationMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f3f794b-0e6c-4c4b-975a-377065897aea
+		summarizeBy: none
+		sourceColumn: ClimateMitigationMarker
+
+		annotation SummarizationSetBy = User
+
+	column ClimateAdaptationMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40883cf2-0ea0-460c-b4e0-858f944eb20c
+		summarizeBy: none
+		sourceColumn: ClimateAdaptationMarker
+
+		annotation SummarizationSetBy = User
+
+	column BiodiversityMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47f6963b-89b7-4027-aa37-a85543567bf1
+		summarizeBy: none
+		sourceColumn: BiodiversityMarker
+
+		annotation SummarizationSetBy = User
+
+	column DesertificationMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29dd9b57-d6b4-44c3-9269-061cb614b8a7
+		summarizeBy: none
+		sourceColumn: DesertificationMarker
+
+		annotation SummarizationSetBy = User
+
+	column NutritionMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 66603032-e618-4049-bfab-217175eb718c
+		summarizeBy: none
+		sourceColumn: NutritionMarker
+
+		annotation SummarizationSetBy = User
+
+	column DisabilityMarker
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6066cb4a-635a-4a4a-aa96-ec5402a311e6
+		summarizeBy: none
+		sourceColumn: DisabilityMarker
+
+		annotation SummarizationSetBy = User
+
+	column SourceCleanRowID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e23e498a-170a-4959-880d-45d3ae9a00c6
+		summarizeBy: none
+		sourceColumn: SourceCleanRowID
+
+		annotation SummarizationSetBy = User
+
+	column ETLLoadDateTime
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 731694d5-4164-4cdf-a0e5-6c0b7e4c0f71
+		summarizeBy: none
+		sourceColumn: ETLLoadDateTime
+
+		annotation SummarizationSetBy = User
+
+	partition 'Aid Flows' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AidDW"),
+				    dw_FactAidFlow = Source{[Schema="dw",Item="FactAidFlow"]}[Data]
+				in
+				    dw_FactAidFlow
+
+	annotation PBI_ResultType = Table
+

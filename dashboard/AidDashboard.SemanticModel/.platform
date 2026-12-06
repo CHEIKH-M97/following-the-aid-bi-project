@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AidDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cf609591-341b-4dd4-a86d-cc90810b8a30"
+  }
+}

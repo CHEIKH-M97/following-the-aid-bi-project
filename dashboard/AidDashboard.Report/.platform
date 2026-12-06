@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AidDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "baae83a3-49b8-4c2c-9891-f12addc7c9ac"
+  }
+}

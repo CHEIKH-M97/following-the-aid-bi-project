@@ -1,0 +1,121 @@
+table 'Flow Type'
+	lineageTag: b6139a25-b84e-4f42-941e-63b0abed185e
+
+	column FlowTypeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1e51d00-655c-4616-aff9-88442cdeeb7e
+		summarizeBy: none
+		sourceColumn: FlowTypeKey
+
+		annotation SummarizationSetBy = User
+
+	column CategoryCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e79edc4-3c18-45f8-b652-1298872d7759
+		summarizeBy: none
+		sourceColumn: CategoryCode
+
+		annotation SummarizationSetBy = User
+
+	column CategoryName
+		dataType: string
+		lineageTag: 014f7764-d5be-4457-8b8b-b308c357717d
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = User
+
+	column FlowCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 147f7e8e-63ca-4ad8-a833-2f2d7f369fd9
+		summarizeBy: none
+		sourceColumn: FlowCode
+
+		annotation SummarizationSetBy = User
+
+	column FlowName
+		dataType: string
+		lineageTag: 50fb2f31-6185-4a6e-a8e6-bab29865d020
+		summarizeBy: none
+		sourceColumn: FlowName
+
+		annotation SummarizationSetBy = User
+
+	column FinanceTypeCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff515974-eeac-4657-a9de-c0cea405097c
+		summarizeBy: none
+		sourceColumn: FinanceTypeCode
+
+		annotation SummarizationSetBy = User
+
+	column FinanceTypeName
+		dataType: string
+		lineageTag: 143753e0-50c1-4839-8c34-95d94bdbe787
+		summarizeBy: none
+		sourceColumn: FinanceTypeName
+
+		annotation SummarizationSetBy = User
+
+	column AidTypeCode
+		dataType: string
+		lineageTag: 6f14cc33-5d26-42b0-947f-75d36365643a
+		summarizeBy: none
+		sourceColumn: AidTypeCode
+
+		annotation SummarizationSetBy = User
+
+	column AidTypeName
+		dataType: string
+		lineageTag: ea03fb89-5785-4e75-9373-f29db902720e
+		summarizeBy: none
+		sourceColumn: AidTypeName
+
+		annotation SummarizationSetBy = User
+
+	column FinancingInstrument
+		dataType: string
+		lineageTag: 9cd1e361-18ca-43a4-8081-0396a3250648
+		summarizeBy: none
+		sourceColumn: FinancingInstrument
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Flow Hierarchy'
+		lineageTag: 33ffd0c2-658c-455b-b9eb-ddcb370cf330
+
+		level Category
+			lineageTag: b3b30554-538d-466d-acfd-fc4570d995ec
+			column: CategoryName
+
+		level Flow
+			lineageTag: cc3eaf42-6914-47ee-9cac-358507b431ee
+			column: FlowName
+
+		level 'Finance Type'
+			lineageTag: 12c9e289-2e05-471e-9274-19ac00ce4be2
+			column: FinanceTypeName
+
+		level 'Aid Type'
+			lineageTag: 8c32009c-eb6e-4e81-9eee-27aa07eaae26
+			column: AidTypeName
+
+	partition 'Flow Type' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AidDW"),
+				    dw_DimFlowType = Source{[Schema="dw",Item="DimFlowType"]}[Data]
+				in
+				    dw_DimFlowType
+
+	annotation PBI_ResultType = Table
+

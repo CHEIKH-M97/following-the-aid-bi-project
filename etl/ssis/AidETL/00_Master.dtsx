@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/6/2026 2:10:15 PM"
+  DTS:CreationDate="12/6/2026 4:23:26 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="LAPTOP-B1I9E87S"
   DTS:CreatorName="LAPTOP-B1I9E87S\User"
   DTS:Description="Runs the whole ETL: staging, lookups, cleaning, dimensions, fact. Safe to run again: every target is emptied first."
-  DTS:DTSID="{B122905C-262D-466C-B47E-FDBF1E90F900}"
+  DTS:DTSID="{439DAA2A-F0A3-4835-AD43-33DB6B6766CA}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1000.7"
   DTS:LocaleID="1033"
   DTS:ObjectName="00_Master"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{7DE69365-8D00-4BC7-AE6B-214FF0F77C61}">
+  DTS:VersionGUID="{720E0838-6728-4C6E-A93B-EBF118C69249}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,7 +20,7 @@
       DTS:refId="Package.ConnectionManagers[AidDW]"
       DTS:CreationName="OLEDB"
       DTS:Description="AidDW data warehouse (SQL Server)"
-      DTS:DTSID="{BB5F177B-2C58-49B0-BA68-0C2E2C65E3A6}"
+      DTS:DTSID="{F529F95B-F96B-4A06-8593-49A6F3F89BA0}"
       DTS:ObjectName="AidDW">
       <DTS:PropertyExpression
         DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
@@ -37,7 +37,7 @@
     <DTS:Executable
       DTS:refId="Package\EPT - 01_Load_Staging"
       DTS:CreationName="Microsoft.ExecutePackageTask"
-      DTS:DTSID="{A682AE6F-5A49-4D3E-96A5-38070FE1F7E6}"
+      DTS:DTSID="{21200FAF-D19B-4995-9E39-305DA221FA7B}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="EPT - 01_Load_Staging"
@@ -53,7 +53,7 @@
     <DTS:Executable
       DTS:refId="Package\EPT - 02_Load_Lookups"
       DTS:CreationName="Microsoft.ExecutePackageTask"
-      DTS:DTSID="{118A2AA5-BBA3-4A57-A00A-1F28C4836AFD}"
+      DTS:DTSID="{63BF6DFD-F6FC-4C8A-9F10-CEF8F1C91611}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="EPT - 02_Load_Lookups"
@@ -69,7 +69,7 @@
     <DTS:Executable
       DTS:refId="Package\EPT - 03_Clean_Staging"
       DTS:CreationName="Microsoft.ExecutePackageTask"
-      DTS:DTSID="{38DAF421-570F-4C25-9188-33562F14A4F9}"
+      DTS:DTSID="{9FDA7A5C-4E94-49CB-B3E2-4177B6AA006A}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="EPT - 03_Clean_Staging"
@@ -85,7 +85,7 @@
     <DTS:Executable
       DTS:refId="Package\EPT - 09_Load_FactAidFlow"
       DTS:CreationName="Microsoft.ExecutePackageTask"
-      DTS:DTSID="{604EDB05-18FF-4791-A616-B36B2134CAC1}"
+      DTS:DTSID="{ACAD5A49-6D5B-4360-AEB8-D4ACFB032E68}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="EPT - 09_Load_FactAidFlow"
@@ -101,7 +101,7 @@
     <DTS:Executable
       DTS:refId="Package\SEQ - Load dimensions"
       DTS:CreationName="STOCK:SEQUENCE"
-      DTS:DTSID="{0E6AB590-B3F8-4576-9F64-B886CF2EE148}"
+      DTS:DTSID="{60EA41A1-1CDC-43C3-8E1E-6B3AF44B8F89}"
       DTS:ExecutableType="STOCK:SEQUENCE"
       DTS:LocaleID="-1"
       DTS:ObjectName="SEQ - Load dimensions">
@@ -110,7 +110,7 @@
         <DTS:Executable
           DTS:refId="Package\SEQ - Load dimensions\EPT - 04_Load_DimDonor"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:DTSID="{CA75EBA0-46AB-487E-9C26-9F092300A440}"
+          DTS:DTSID="{76E8ADE8-80DA-4696-A044-E47ED4A07272}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="EPT - 04_Load_DimDonor"
@@ -126,7 +126,7 @@
         <DTS:Executable
           DTS:refId="Package\SEQ - Load dimensions\EPT - 05_Load_DimRecipient"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:DTSID="{E0D03A5D-8EA6-4125-B5DB-026A9616EEE9}"
+          DTS:DTSID="{2AF54E23-66DF-44B3-AA20-8817243C0A4D}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="EPT - 05_Load_DimRecipient"
@@ -142,7 +142,7 @@
         <DTS:Executable
           DTS:refId="Package\SEQ - Load dimensions\EPT - 06_Load_DimSector"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:DTSID="{09DF6D9F-F150-46A5-A604-2E3DDABDA0D5}"
+          DTS:DTSID="{0471AF2D-82E8-48EE-9120-F6CF421D71BB}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="EPT - 06_Load_DimSector"
@@ -158,7 +158,7 @@
         <DTS:Executable
           DTS:refId="Package\SEQ - Load dimensions\EPT - 07_Load_DimFlowType"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:DTSID="{82B7D6FF-BB36-4D19-B5A5-AB33D0CCF211}"
+          DTS:DTSID="{66AC2425-9769-41B6-AC47-58EA82477294}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="EPT - 07_Load_DimFlowType"
@@ -174,7 +174,7 @@
         <DTS:Executable
           DTS:refId="Package\SEQ - Load dimensions\EPT - 08_Load_DimChannel"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:DTSID="{AFEAC865-3AFC-48B9-9C77-3A1D4860BB74}"
+          DTS:DTSID="{FF100397-19E4-43F9-94A7-926AD22E766D}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="EPT - 08_Load_DimChannel"
@@ -192,7 +192,7 @@
     <DTS:Executable
       DTS:refId="Package\SQL - Empty fact and dimensions"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{863160BE-C8E2-4825-A5D7-3A1FFAA227F9}"
+      DTS:DTSID="{4961649F-BB1E-4443-A44D-244BFFC421E4}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Empty fact and dimensions"
@@ -201,14 +201,14 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{BB5F177B-2C58-49B0-BA68-0C2E2C65E3A6}"
+          SQLTask:Connection="{F529F95B-F96B-4A06-8593-49A6F3F89BA0}"
           SQLTask:SqlStatementSource="EXEC etl.usp_ResetWarehouse;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - End run"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{D15E7A2E-372C-4147-BA2F-DF39FF79344B}"
+      DTS:DTSID="{F6C5FBAA-A480-4DBE-AEE2-0F4A2E18B18F}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - End run"
@@ -217,14 +217,14 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{BB5F177B-2C58-49B0-BA68-0C2E2C65E3A6}"
+          SQLTask:Connection="{F529F95B-F96B-4A06-8593-49A6F3F89BA0}"
           SQLTask:SqlStatementSource="EXEC etl.usp_EndRun;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Start run"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{A3A0017F-79A2-46FD-8F81-EFD7D6F12051}"
+      DTS:DTSID="{2661BD3A-2886-4A3F-9D72-58167AC33603}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Start run"
@@ -233,67 +233,67 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{BB5F177B-2C58-49B0-BA68-0C2E2C65E3A6}"
+          SQLTask:Connection="{F529F95B-F96B-4A06-8593-49A6F3F89BA0}"
           SQLTask:SqlStatementSource="EXEC etl.usp_StartRun;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{1E4B0D2C-B1DF-4A32-91B6-6255E030BF14\}]"
+      DTS:refId="Package.PrecedenceConstraints[{0F979DDC-3265-470D-ABB7-37BBD46B55CA\}]"
       DTS:CreationName=""
-      DTS:DTSID="{1E4B0D2C-B1DF-4A32-91B6-6255E030BF14}"
+      DTS:DTSID="{0F979DDC-3265-470D-ABB7-37BBD46B55CA}"
       DTS:From="Package\SEQ - Load dimensions"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{1E4B0D2C-B1DF-4A32-91B6-6255E030BF14}"
+      DTS:ObjectName="{0F979DDC-3265-470D-ABB7-37BBD46B55CA}"
       DTS:To="Package\EPT - 09_Load_FactAidFlow" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{3C32CA67-2D62-4F81-B0B0-DC5EC87732DE\}]"
+      DTS:refId="Package.PrecedenceConstraints[{2EEEFEE3-E869-40A8-B3C3-0AB470D12EC9\}]"
       DTS:CreationName=""
-      DTS:DTSID="{3C32CA67-2D62-4F81-B0B0-DC5EC87732DE}"
-      DTS:From="Package\SQL - Start run"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{3C32CA67-2D62-4F81-B0B0-DC5EC87732DE}"
-      DTS:To="Package\EPT - 01_Load_Staging" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{7A5078E9-941B-4C32-B87E-0F0858461BE4\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{7A5078E9-941B-4C32-B87E-0F0858461BE4}"
+      DTS:DTSID="{2EEEFEE3-E869-40A8-B3C3-0AB470D12EC9}"
       DTS:From="Package\EPT - 09_Load_FactAidFlow"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{7A5078E9-941B-4C32-B87E-0F0858461BE4}"
+      DTS:ObjectName="{2EEEFEE3-E869-40A8-B3C3-0AB470D12EC9}"
       DTS:To="Package\SQL - End run" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{7F185D7B-E91F-4347-99BC-9A329DE3D86D\}]"
+      DTS:refId="Package.PrecedenceConstraints[{84776AA0-CDB9-4676-86B5-95F062A407EE\}]"
       DTS:CreationName=""
-      DTS:DTSID="{7F185D7B-E91F-4347-99BC-9A329DE3D86D}"
-      DTS:From="Package\EPT - 01_Load_Staging"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{7F185D7B-E91F-4347-99BC-9A329DE3D86D}"
-      DTS:To="Package\EPT - 02_Load_Lookups" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{A90ABACE-3A9E-4622-B487-8F8B5BD834C7\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{A90ABACE-3A9E-4622-B487-8F8B5BD834C7}"
+      DTS:DTSID="{84776AA0-CDB9-4676-86B5-95F062A407EE}"
       DTS:From="Package\EPT - 03_Clean_Staging"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{A90ABACE-3A9E-4622-B487-8F8B5BD834C7}"
+      DTS:ObjectName="{84776AA0-CDB9-4676-86B5-95F062A407EE}"
       DTS:To="Package\SQL - Empty fact and dimensions" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{BB3525D1-6124-4286-9D30-6CF29DD9E3F8\}]"
+      DTS:refId="Package.PrecedenceConstraints[{8DA77913-9363-491C-8D7E-7DA9ED05ADFC\}]"
       DTS:CreationName=""
-      DTS:DTSID="{BB3525D1-6124-4286-9D30-6CF29DD9E3F8}"
+      DTS:DTSID="{8DA77913-9363-491C-8D7E-7DA9ED05ADFC}"
       DTS:From="Package\EPT - 02_Load_Lookups"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{BB3525D1-6124-4286-9D30-6CF29DD9E3F8}"
+      DTS:ObjectName="{8DA77913-9363-491C-8D7E-7DA9ED05ADFC}"
       DTS:To="Package\EPT - 03_Clean_Staging" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{D01ABCD9-0D44-4B9C-9295-3B928F2EB83E\}]"
+      DTS:refId="Package.PrecedenceConstraints[{CA8CE61B-81EF-40C8-AF27-27DDA66AC1EB\}]"
       DTS:CreationName=""
-      DTS:DTSID="{D01ABCD9-0D44-4B9C-9295-3B928F2EB83E}"
+      DTS:DTSID="{CA8CE61B-81EF-40C8-AF27-27DDA66AC1EB}"
+      DTS:From="Package\EPT - 01_Load_Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{CA8CE61B-81EF-40C8-AF27-27DDA66AC1EB}"
+      DTS:To="Package\EPT - 02_Load_Lookups" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{E341010F-9B33-4D14-B241-53EC381FEEC9\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{E341010F-9B33-4D14-B241-53EC381FEEC9}"
       DTS:From="Package\SQL - Empty fact and dimensions"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{D01ABCD9-0D44-4B9C-9295-3B928F2EB83E}"
+      DTS:ObjectName="{E341010F-9B33-4D14-B241-53EC381FEEC9}"
       DTS:To="Package\SEQ - Load dimensions" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F8D1AA55-0E49-4C5D-9ECE-FCE342E7551C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F8D1AA55-0E49-4C5D-9ECE-FCE342E7551C}"
+      DTS:From="Package\SQL - Start run"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F8D1AA55-0E49-4C5D-9ECE-FCE342E7551C}"
+      DTS:To="Package\EPT - 01_Load_Staging" />
   </DTS:PrecedenceConstraints>
 </DTS:Executable>

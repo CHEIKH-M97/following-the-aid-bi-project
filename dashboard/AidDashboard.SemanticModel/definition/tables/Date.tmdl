@@ -1,0 +1,180 @@
+table Date
+	lineageTag: 96e2f466-cb35-4d43-813c-d2e4e04fefa2
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 606ee8ab-760a-4d7a-9f38-90d79e5ceac6
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = User
+
+	column FullDate
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 933e4845-24e7-4904-a10d-1dd078b1ee97
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 24a3b0aa-34da-4d1c-8ee8-e96bf9f6a5a5
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column QuarterNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a9c8da7b-4e91-4f52-b4a4-d20af6f02411
+		summarizeBy: none
+		sourceColumn: QuarterNumber
+
+		annotation SummarizationSetBy = User
+
+	column QuarterName
+		dataType: string
+		lineageTag: fda39e6b-a64e-4081-91e8-ad08b47a6ae6
+		summarizeBy: none
+		sourceColumn: QuarterName
+		sortByColumn: QuarterNumber
+
+		annotation SummarizationSetBy = User
+
+	column YearQuarter
+		dataType: string
+		lineageTag: e01278b1-5cfb-4249-b5a8-e8034765156a
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+		annotation SummarizationSetBy = User
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29fcb96b-643a-4c20-96f0-18e03c5b0c7b
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = User
+
+	column MonthName
+		dataType: string
+		lineageTag: e85207ad-a51b-4ca5-a54c-bed468f979b2
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = User
+
+	column MonthShortName
+		dataType: string
+		lineageTag: 38fa94ad-f026-45b6-ba6d-71ad15716954
+		summarizeBy: none
+		sourceColumn: MonthShortName
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = User
+
+	column YearMonth
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b809e2b0-85af-4772-a8b9-051d17e0c7c3
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = User
+
+	column YearMonthName
+		dataType: string
+		lineageTag: 477795bd-212c-4fd1-b7f7-7a76f6b8f840
+		summarizeBy: none
+		sourceColumn: YearMonthName
+		sortByColumn: YearMonth
+
+		annotation SummarizationSetBy = User
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: fbf735e3-4be8-421a-96ee-ca3d38474a2a
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = User
+
+	column DayOfWeekNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1861d868-0742-4fe1-879a-3d9a8e92b046
+		summarizeBy: none
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = User
+
+	column DayName
+		dataType: string
+		lineageTag: 9c7bb9af-4000-4c50-86ae-19777eba014d
+		summarizeBy: none
+		sourceColumn: DayName
+		sortByColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = User
+
+	column IsWeekend
+		dataType: boolean
+		lineageTag: f478a2e2-7a53-46cd-b399-f08070878b33
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = User
+
+	column PeriodPhase
+		dataType: string
+		lineageTag: 2066dbbd-8f93-4304-8e45-4d773d7dd5a5
+		summarizeBy: none
+		sourceColumn: PeriodPhase
+
+		annotation SummarizationSetBy = User
+
+	hierarchy Calendar
+		lineageTag: 12c4d8b8-022f-4ac6-8e4f-11e1b8d11a8a
+
+		level Year
+			lineageTag: c6d41bb7-972b-4cea-9dd2-afff3052e2fc
+			column: Year
+
+		level Quarter
+			lineageTag: 4b810959-5fe3-4396-80fa-0cd10a3cb84d
+			column: QuarterName
+
+		level Month
+			lineageTag: 11abb623-c469-4e77-99c2-e07c32734410
+			column: MonthName
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AidDW"),
+				    dw_DimDate = Source{[Schema="dw",Item="DimDate"]}[Data],
+				    #"Kept 2019-2024" = Table.SelectRows(dw_DimDate, each [Year] >= 2019 and [Year] <= 2024)
+				in
+				    #"Kept 2019-2024"
+
+	annotation PBI_ResultType = Table
+

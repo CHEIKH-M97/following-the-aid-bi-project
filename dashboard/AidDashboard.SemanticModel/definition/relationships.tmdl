@@ -1,0 +1,29 @@
+relationship e8424969-d6df-4ee1-9eb2-56c2bc981ad5
+	fromColumn: 'Aid Flows'.ReportingDateKey
+	toColumn: Date.DateKey
+
+relationship 46ee3dea-ed82-4894-b200-23e1a22e204a
+	isActive: false
+	fromColumn: 'Aid Flows'.CommitmentDateKey
+	toColumn: Date.DateKey
+
+relationship 216741bb-0d3f-492c-b63d-df74e518c245
+	fromColumn: 'Aid Flows'.DonorKey
+	toColumn: Donor.DonorKey
+
+relationship 15dc0bb6-a6a7-4aad-9396-def9ee75936b
+	fromColumn: 'Aid Flows'.RecipientKey
+	toColumn: Recipient.RecipientKey
+
+relationship 89eca4b7-94f1-4cb1-88bf-ada096a84bf5
+	fromColumn: 'Aid Flows'.SectorKey
+	toColumn: Sector.SectorKey
+
+relationship 532a267e-5f8b-44c3-a3d5-b54c247425ae
+	fromColumn: 'Aid Flows'.FlowTypeKey
+	toColumn: 'Flow Type'.FlowTypeKey
+
+relationship 749fb95c-88ab-408c-bb3f-4b35eb005de0
+	fromColumn: 'Aid Flows'.ChannelKey
+	toColumn: Channel.ChannelKey
+

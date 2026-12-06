@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/6/2026 2:10:17 PM"
+  DTS:CreationDate="12/6/2026 4:23:28 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="LAPTOP-B1I9E87S"
   DTS:CreatorName="LAPTOP-B1I9E87S\User"
   DTS:Description="Reads the code lists we need from the OECD workbook DAC-CRS-CODES.xlsx into the stg.Lkp_* tables."
-  DTS:DTSID="{7CE1CA44-59D6-4D58-BE85-DAF781721049}"
+  DTS:DTSID="{AB162B70-FDD5-406F-A6BD-505ECA5460F2}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1000.7"
   DTS:LocaleID="1033"
   DTS:ObjectName="02_Load_Lookups"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{8EF63E3E-C12B-41A4-8345-DF859A701B7C}">
+  DTS:VersionGUID="{F4451A86-8CAD-4CD1-9C0D-AFA927886860}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,7 +20,7 @@
       DTS:refId="Package.ConnectionManagers[AidDW]"
       DTS:CreationName="OLEDB"
       DTS:Description="AidDW data warehouse (SQL Server)"
-      DTS:DTSID="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+      DTS:DTSID="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
       DTS:ObjectName="AidDW">
       <DTS:PropertyExpression
         DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
@@ -34,7 +34,7 @@
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[OECD code lists (Excel)]"
       DTS:CreationName="EXCEL"
-      DTS:DTSID="{6388B887-DA50-409D-8B50-BA80097D6433}"
+      DTS:DTSID="{013D7B77-7178-4214-8115-5F5CC85F823A}"
       DTS:ObjectName="OECD code lists (Excel)">
       <DTS:PropertyExpression
         DTS:Name="ExcelFilePath">@[$Project::DataRawFolder] + "\\DAC-CRS-CODES.xlsx"</DTS:PropertyExpression>
@@ -50,7 +50,7 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{ED297395-508E-44A9-A901-1B814B362478}"
+      DTS:DTSID="{294B4C2C-45E2-4F66-AA7D-BB4E200813BF}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsFiltered">
@@ -59,7 +59,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{B5A5EF59-7320-4F96-A8D2-2604422CC9F4}"
+      DTS:DTSID="{23C2929A-7057-4A5F-B190-972A60F0A034}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInserted">
@@ -68,7 +68,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{DE74DAB5-CC19-44E1-9071-7079AACAEA2A}"
+      DTS:DTSID="{176C660F-657B-45B4-9B8A-D7485D20CF52}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRead">
@@ -81,7 +81,7 @@
       DTS:refId="Package\DFT - Aid types"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{ED8C0BA2-CABA-4437-9274-640F1736AD93}"
+      DTS:DTSID="{6226BD25-24EF-44D1-82EC-D7FE44889F09}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Aid types"
@@ -698,7 +698,7 @@
       DTS:refId="Package\DFT - Channel categories"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{F43257D8-5D8E-4B00-A73E-338BCD6ECDF5}"
+      DTS:DTSID="{20284027-633A-4350-9470-D4D04CF4E1D8}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Channel categories"
@@ -1297,7 +1297,7 @@
       DTS:refId="Package\DFT - Collaboration types (Bi_Multi)"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{C90977CD-B0B8-4CAE-8A65-ED89CA2F4490}"
+      DTS:DTSID="{46AA70A3-964E-4ABA-AAB9-0BD5E288D6A3}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Collaboration types (Bi_Multi)"
@@ -1873,7 +1873,7 @@
       DTS:refId="Package\DFT - Donor list - DAC member"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{92562C2C-D653-481E-B688-72AB2364B27B}"
+      DTS:DTSID="{DBEFE68E-F38F-4472-A21F-3B5C997BBE53}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Donor list - DAC member"
@@ -2426,7 +2426,7 @@
       DTS:refId="Package\DFT - Donor list - Multilateral organisation"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{3B9ECD51-EFF4-4B62-84B4-5550E9851351}"
+      DTS:DTSID="{94270059-4B9F-4694-8A4D-E34A02CC9F90}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Donor list - Multilateral organisation"
@@ -2979,7 +2979,7 @@
       DTS:refId="Package\DFT - Donor list - Non-DAC country"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{A3271943-44DA-4A67-BCA3-811C435047E7}"
+      DTS:DTSID="{D029CAD6-E6F9-424C-A961-87A6C5EA2B88}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Donor list - Non-DAC country"
@@ -3532,7 +3532,7 @@
       DTS:refId="Package\DFT - Donor list - Private donor"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{E8F2A0AC-81FE-4C2C-8BA7-B796AF31DE64}"
+      DTS:DTSID="{C776C30E-17E1-45A4-8E32-5C9AAF84DFD2}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Donor list - Private donor"
@@ -4085,7 +4085,7 @@
       DTS:refId="Package\DFT - Finance types"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{17260690-5731-4B40-945D-36D11DF07F85}"
+      DTS:DTSID="{14F1A10B-2225-4982-8994-89EE7629EA58}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Finance types"
@@ -4671,7 +4671,7 @@
       DTS:refId="Package\DFT - Flow categories"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:DelayValidation="True"
-      DTS:DTSID="{88AD4705-ECF4-4786-98DE-07A9FFCF5856}"
+      DTS:DTSID="{CF48BA9B-A85B-4393-AE53-69A45E7E4038}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Flow categories"
@@ -5250,7 +5250,7 @@
     <DTS:Executable
       DTS:refId="Package\SQL - Empty lookup tables"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{9FA9088E-0514-41B4-8EBB-BB9B8BFC79D6}"
+      DTS:DTSID="{F64000C2-0F26-44E1-981E-18670B0D1A8B}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Empty lookup tables"
@@ -5259,14 +5259,14 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="TRUNCATE TABLE stg.Lkp_BiMulti;&#xA;TRUNCATE TABLE stg.Lkp_Category;&#xA;TRUNCATE TABLE stg.Lkp_FinanceType;&#xA;TRUNCATE TABLE stg.Lkp_AidType;&#xA;TRUNCATE TABLE stg.Lkp_ChannelCategory;&#xA;TRUNCATE TABLE stg.Lkp_DonorGroup;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Aid types"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{CFC258C3-CFA6-4A55-AC89-53488675AF7B}"
+      DTS:DTSID="{55CBCC68-8003-47DF-B534-253D922B3139}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Aid types"
@@ -5277,14 +5277,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Aid types" + "', @TargetTable = N'stg.Lkp_AidType', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Aid types', @TargetTable = N'stg.Lkp_AidType', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Channel categories"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{E784E106-C068-4C43-A42D-762854AAA699}"
+      DTS:DTSID="{BB0463C1-B3F8-4308-AEF0-0D3A20A7B2BB}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Channel categories"
@@ -5295,14 +5295,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Channel categories" + "', @TargetTable = N'stg.Lkp_ChannelCategory', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Channel categories', @TargetTable = N'stg.Lkp_ChannelCategory', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Collaboration types (Bi_Multi)"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{5350246D-289A-4602-91CA-99AE1BF6C8FE}"
+      DTS:DTSID="{7995BE12-A090-4BDF-9C2E-7A4798C75633}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Collaboration types (Bi_Multi)"
@@ -5313,14 +5313,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Collaboration types (Bi_Multi)" + "', @TargetTable = N'stg.Lkp_BiMulti', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Collaboration types (Bi_Multi)', @TargetTable = N'stg.Lkp_BiMulti', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Donor list - DAC member"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{78E40F60-AF85-42F9-840E-82A865B1EE92}"
+      DTS:DTSID="{EB15BC60-14D3-4C87-8BD0-24C3ACEA238B}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Donor list - DAC member"
@@ -5331,14 +5331,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Donor list - DAC member" + "', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Donor list - DAC member', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Donor list - Multilateral organisation"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{A213C005-5D3D-4AD9-9576-E05108E0C626}"
+      DTS:DTSID="{CCB95731-1AC2-41B6-90AE-E29012A845CA}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Donor list - Multilateral organisation"
@@ -5349,14 +5349,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Donor list - Multilateral organisation" + "', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Donor list - Multilateral organisation', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Donor list - Non-DAC country"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{63AEF8A1-F72A-4F64-B33C-8B23F8CECD9E}"
+      DTS:DTSID="{770AC611-9A79-47EB-B58B-F0CABCC865B0}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Donor list - Non-DAC country"
@@ -5367,14 +5367,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Donor list - Non-DAC country" + "', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Donor list - Non-DAC country', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Donor list - Private donor"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{E23AC41D-AD10-4B9F-AAC7-F46680064809}"
+      DTS:DTSID="{82D32791-F54E-4F20-B389-F299F28C18B2}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Donor list - Private donor"
@@ -5385,14 +5385,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Donor list - Private donor" + "', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Donor list - Private donor', @TargetTable = N'stg.Lkp_DonorGroup', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Finance types"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{37C7F521-3181-416D-9EDD-D65DED06D6A5}"
+      DTS:DTSID="{5DB73815-B0D5-47D1-A34C-64222C5D832F}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Finance types"
@@ -5403,14 +5403,14 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Finance types" + "', @TargetTable = N'stg.Lkp_FinanceType', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Finance types', @TargetTable = N'stg.Lkp_FinanceType', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log Flow categories"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{3EEC512C-A7D7-466A-A6E6-C80B595EB2B5}"
+      DTS:DTSID="{36A43AD9-1B06-4EC6-83E7-B1CB3D2CB069}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log Flow categories"
@@ -5421,155 +5421,155 @@
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'" + "Flow categories" + "', @TargetTable = N'stg.Lkp_Category', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsFiltered])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{17DE4522-4897-4B0E-8894-D5FD17C0C22B}"
+          SQLTask:Connection="{F6CAF1FB-4D93-4D96-ADA9-B68441C4D829}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'02_Load_Lookups', @StepName = N'Flow categories', @TargetTable = N'stg.Lkp_Category', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{03EEF773-BD32-42C5-8D7E-9FD165035781\}]"
+      DTS:refId="Package.PrecedenceConstraints[{19C67297-E9FB-4DB6-81ED-192FFBD5D746\}]"
       DTS:CreationName=""
-      DTS:DTSID="{03EEF773-BD32-42C5-8D7E-9FD165035781}"
-      DTS:From="Package\DFT - Donor list - Private donor"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{03EEF773-BD32-42C5-8D7E-9FD165035781}"
-      DTS:To="Package\SQL - Log Donor list - Private donor" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{087D42E7-96EA-4A71-B106-38F1BA43C030\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{087D42E7-96EA-4A71-B106-38F1BA43C030}"
+      DTS:DTSID="{19C67297-E9FB-4DB6-81ED-192FFBD5D746}"
       DTS:From="Package\DFT - Channel categories"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{087D42E7-96EA-4A71-B106-38F1BA43C030}"
+      DTS:ObjectName="{19C67297-E9FB-4DB6-81ED-192FFBD5D746}"
       DTS:To="Package\SQL - Log Channel categories" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{1673963A-1459-497F-B458-A30DB759D93C\}]"
+      DTS:refId="Package.PrecedenceConstraints[{1A44A43A-AA52-48E3-849B-A20796275C54\}]"
       DTS:CreationName=""
-      DTS:DTSID="{1673963A-1459-497F-B458-A30DB759D93C}"
-      DTS:From="Package\DFT - Flow categories"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{1673963A-1459-497F-B458-A30DB759D93C}"
-      DTS:To="Package\SQL - Log Flow categories" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{28FFBAA1-0F01-4CAE-9C4F-3EC0467B4CEC\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{28FFBAA1-0F01-4CAE-9C4F-3EC0467B4CEC}"
+      DTS:DTSID="{1A44A43A-AA52-48E3-849B-A20796275C54}"
       DTS:From="Package\SQL - Log Aid types"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{28FFBAA1-0F01-4CAE-9C4F-3EC0467B4CEC}"
+      DTS:ObjectName="{1A44A43A-AA52-48E3-849B-A20796275C54}"
       DTS:To="Package\DFT - Donor list - DAC member" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{31E97066-A461-43B4-9CB7-AF9C4BA57EEF\}]"
+      DTS:refId="Package.PrecedenceConstraints[{276CF258-4B88-439B-B389-9343E535A065\}]"
       DTS:CreationName=""
-      DTS:DTSID="{31E97066-A461-43B4-9CB7-AF9C4BA57EEF}"
-      DTS:From="Package\DFT - Donor list - DAC member"
+      DTS:DTSID="{276CF258-4B88-439B-B389-9343E535A065}"
+      DTS:From="Package\DFT - Donor list - Private donor"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{31E97066-A461-43B4-9CB7-AF9C4BA57EEF}"
-      DTS:To="Package\SQL - Log Donor list - DAC member" />
+      DTS:ObjectName="{276CF258-4B88-439B-B389-9343E535A065}"
+      DTS:To="Package\SQL - Log Donor list - Private donor" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{37F1BD9C-02AD-4962-95D9-62976A5543AF\}]"
+      DTS:refId="Package.PrecedenceConstraints[{2A95782B-02AE-4016-BF5A-10B42048D1E1\}]"
       DTS:CreationName=""
-      DTS:DTSID="{37F1BD9C-02AD-4962-95D9-62976A5543AF}"
+      DTS:DTSID="{2A95782B-02AE-4016-BF5A-10B42048D1E1}"
       DTS:From="Package\DFT - Collaboration types (Bi_Multi)"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{37F1BD9C-02AD-4962-95D9-62976A5543AF}"
+      DTS:ObjectName="{2A95782B-02AE-4016-BF5A-10B42048D1E1}"
       DTS:To="Package\SQL - Log Collaboration types (Bi_Multi)" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{56805887-CD85-420B-A12E-C2ED5E21DB16\}]"
+      DTS:refId="Package.PrecedenceConstraints[{3351D9ED-F0E3-4CDF-B027-6EF26DE262EC\}]"
       DTS:CreationName=""
-      DTS:DTSID="{56805887-CD85-420B-A12E-C2ED5E21DB16}"
-      DTS:From="Package\DFT - Donor list - Non-DAC country"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{56805887-CD85-420B-A12E-C2ED5E21DB16}"
-      DTS:To="Package\SQL - Log Donor list - Non-DAC country" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{6F0554C7-A898-4E4C-8667-8BEEDCE8A776\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{6F0554C7-A898-4E4C-8667-8BEEDCE8A776}"
-      DTS:From="Package\SQL - Log Flow categories"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{6F0554C7-A898-4E4C-8667-8BEEDCE8A776}"
-      DTS:To="Package\DFT - Finance types" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{72431510-43F9-4DD3-A70B-8608E1BBDEF2\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{72431510-43F9-4DD3-A70B-8608E1BBDEF2}"
-      DTS:From="Package\SQL - Log Donor list - DAC member"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{72431510-43F9-4DD3-A70B-8608E1BBDEF2}"
-      DTS:To="Package\DFT - Donor list - Multilateral organisation" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{72734F19-71B1-43E3-9EBE-DA7BC119830C\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{72734F19-71B1-43E3-9EBE-DA7BC119830C}"
+      DTS:DTSID="{3351D9ED-F0E3-4CDF-B027-6EF26DE262EC}"
       DTS:From="Package\DFT - Aid types"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{72734F19-71B1-43E3-9EBE-DA7BC119830C}"
+      DTS:ObjectName="{3351D9ED-F0E3-4CDF-B027-6EF26DE262EC}"
       DTS:To="Package\SQL - Log Aid types" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{7319F047-17DE-4D76-95C2-573351B0EF37\}]"
+      DTS:refId="Package.PrecedenceConstraints[{3AF674D7-BB01-4EA0-9D5A-9BF94100CD65\}]"
       DTS:CreationName=""
-      DTS:DTSID="{7319F047-17DE-4D76-95C2-573351B0EF37}"
-      DTS:From="Package\SQL - Empty lookup tables"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{7319F047-17DE-4D76-95C2-573351B0EF37}"
-      DTS:To="Package\DFT - Collaboration types (Bi_Multi)" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{837E2A80-6DA3-4103-934F-3DA2801B0036\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{837E2A80-6DA3-4103-934F-3DA2801B0036}"
-      DTS:From="Package\SQL - Log Finance types"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{837E2A80-6DA3-4103-934F-3DA2801B0036}"
-      DTS:To="Package\DFT - Aid types" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{8E9CC254-5711-4688-B5F0-DE20925C34EC\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{8E9CC254-5711-4688-B5F0-DE20925C34EC}"
-      DTS:From="Package\DFT - Finance types"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{8E9CC254-5711-4688-B5F0-DE20925C34EC}"
-      DTS:To="Package\SQL - Log Finance types" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{B892AEAF-2B54-46B7-BC0E-4A41CAECBF00\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{B892AEAF-2B54-46B7-BC0E-4A41CAECBF00}"
-      DTS:From="Package\SQL - Log Donor list - Private donor"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{B892AEAF-2B54-46B7-BC0E-4A41CAECBF00}"
-      DTS:To="Package\DFT - Channel categories" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{BC83B689-C166-4D0E-B64F-BC59690DDBB9\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{BC83B689-C166-4D0E-B64F-BC59690DDBB9}"
+      DTS:DTSID="{3AF674D7-BB01-4EA0-9D5A-9BF94100CD65}"
       DTS:From="Package\SQL - Log Collaboration types (Bi_Multi)"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{BC83B689-C166-4D0E-B64F-BC59690DDBB9}"
+      DTS:ObjectName="{3AF674D7-BB01-4EA0-9D5A-9BF94100CD65}"
       DTS:To="Package\DFT - Flow categories" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{C9001C50-D689-49B3-A7BC-0DFB1BE02EEC\}]"
+      DTS:refId="Package.PrecedenceConstraints[{40F6E39D-5194-4AE4-963B-D750FC7014C7\}]"
       DTS:CreationName=""
-      DTS:DTSID="{C9001C50-D689-49B3-A7BC-0DFB1BE02EEC}"
-      DTS:From="Package\SQL - Log Donor list - Non-DAC country"
+      DTS:DTSID="{40F6E39D-5194-4AE4-963B-D750FC7014C7}"
+      DTS:From="Package\SQL - Log Finance types"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{C9001C50-D689-49B3-A7BC-0DFB1BE02EEC}"
-      DTS:To="Package\DFT - Donor list - Private donor" />
+      DTS:ObjectName="{40F6E39D-5194-4AE4-963B-D750FC7014C7}"
+      DTS:To="Package\DFT - Aid types" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{DAF5C1C8-BBC1-4B94-BD48-901C7673D471\}]"
+      DTS:refId="Package.PrecedenceConstraints[{4365C7EE-CF04-43DD-B158-BEB3C33D13FE\}]"
       DTS:CreationName=""
-      DTS:DTSID="{DAF5C1C8-BBC1-4B94-BD48-901C7673D471}"
+      DTS:DTSID="{4365C7EE-CF04-43DD-B158-BEB3C33D13FE}"
       DTS:From="Package\DFT - Donor list - Multilateral organisation"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{DAF5C1C8-BBC1-4B94-BD48-901C7673D471}"
+      DTS:ObjectName="{4365C7EE-CF04-43DD-B158-BEB3C33D13FE}"
       DTS:To="Package\SQL - Log Donor list - Multilateral organisation" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{E166DEBA-A989-4F6B-8563-E09DE6D37E51\}]"
+      DTS:refId="Package.PrecedenceConstraints[{4D632F69-F07F-475E-B3B1-53D3D4B7CDD7\}]"
       DTS:CreationName=""
-      DTS:DTSID="{E166DEBA-A989-4F6B-8563-E09DE6D37E51}"
+      DTS:DTSID="{4D632F69-F07F-475E-B3B1-53D3D4B7CDD7}"
+      DTS:From="Package\DFT - Donor list - DAC member"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{4D632F69-F07F-475E-B3B1-53D3D4B7CDD7}"
+      DTS:To="Package\SQL - Log Donor list - DAC member" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{97795AB5-298F-47B2-8764-CBA61ACB8CF4\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{97795AB5-298F-47B2-8764-CBA61ACB8CF4}"
+      DTS:From="Package\SQL - Log Flow categories"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{97795AB5-298F-47B2-8764-CBA61ACB8CF4}"
+      DTS:To="Package\DFT - Finance types" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{9E3C34BE-49AB-4A6D-A0E4-FE40B6CC0B7F\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{9E3C34BE-49AB-4A6D-A0E4-FE40B6CC0B7F}"
+      DTS:From="Package\DFT - Finance types"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{9E3C34BE-49AB-4A6D-A0E4-FE40B6CC0B7F}"
+      DTS:To="Package\SQL - Log Finance types" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B62AC484-D15F-4960-9A41-A093C9133EB3\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B62AC484-D15F-4960-9A41-A093C9133EB3}"
       DTS:From="Package\SQL - Log Donor list - Multilateral organisation"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{E166DEBA-A989-4F6B-8563-E09DE6D37E51}"
+      DTS:ObjectName="{B62AC484-D15F-4960-9A41-A093C9133EB3}"
       DTS:To="Package\DFT - Donor list - Non-DAC country" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C6791FF1-907B-4881-915A-D1BF300DDD92\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C6791FF1-907B-4881-915A-D1BF300DDD92}"
+      DTS:From="Package\SQL - Empty lookup tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C6791FF1-907B-4881-915A-D1BF300DDD92}"
+      DTS:To="Package\DFT - Collaboration types (Bi_Multi)" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C8A18E5E-58E5-4E15-97C7-E28C882B413E\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C8A18E5E-58E5-4E15-97C7-E28C882B413E}"
+      DTS:From="Package\DFT - Donor list - Non-DAC country"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C8A18E5E-58E5-4E15-97C7-E28C882B413E}"
+      DTS:To="Package\SQL - Log Donor list - Non-DAC country" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{CB4DB1BA-41CD-4F02-9F02-4E8FF4D9A107\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{CB4DB1BA-41CD-4F02-9F02-4E8FF4D9A107}"
+      DTS:From="Package\SQL - Log Donor list - Non-DAC country"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{CB4DB1BA-41CD-4F02-9F02-4E8FF4D9A107}"
+      DTS:To="Package\DFT - Donor list - Private donor" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{D02E3222-5A91-42FB-96E8-27BE3015F846\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{D02E3222-5A91-42FB-96E8-27BE3015F846}"
+      DTS:From="Package\SQL - Log Donor list - DAC member"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{D02E3222-5A91-42FB-96E8-27BE3015F846}"
+      DTS:To="Package\DFT - Donor list - Multilateral organisation" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{DE4211D2-CE90-44C0-B64A-0D79AF2DE7C6\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{DE4211D2-CE90-44C0-B64A-0D79AF2DE7C6}"
+      DTS:From="Package\SQL - Log Donor list - Private donor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{DE4211D2-CE90-44C0-B64A-0D79AF2DE7C6}"
+      DTS:To="Package\DFT - Channel categories" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{EA8871CC-1636-455A-A4F5-902D96792632\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{EA8871CC-1636-455A-A4F5-902D96792632}"
+      DTS:From="Package\DFT - Flow categories"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{EA8871CC-1636-455A-A4F5-902D96792632}"
+      DTS:To="Package\SQL - Log Flow categories" />
   </DTS:PrecedenceConstraints>
 </DTS:Executable>

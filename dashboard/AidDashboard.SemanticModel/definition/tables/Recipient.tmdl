@@ -1,0 +1,124 @@
+table Recipient
+	lineageTag: 0f47e12f-6732-4753-b66a-30d949ae1fe1
+
+	column RecipientKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de116db9-6bd4-41f1-b247-870992c8f815
+		summarizeBy: none
+		sourceColumn: RecipientKey
+
+		annotation SummarizationSetBy = User
+
+	column RecipientCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4534ece4-8065-4329-92dc-08a3e7be2bce
+		summarizeBy: none
+		sourceColumn: RecipientCode
+
+		annotation SummarizationSetBy = User
+
+	column RecipientISOCode
+		dataType: string
+		lineageTag: 8f1e8a04-faa4-451b-8366-67828835a16c
+		summarizeBy: none
+		sourceColumn: RecipientISOCode
+
+		annotation SummarizationSetBy = User
+
+	column RecipientName
+		dataType: string
+		lineageTag: 87975154-7fd1-4089-8eeb-f6b965fc2859
+		summarizeBy: none
+		sourceColumn: RecipientName
+
+		annotation SummarizationSetBy = User
+
+	column MapCountryName
+		dataType: string
+		lineageTag: 70728822-9442-4c5c-8f99-c9c1aae80d3e
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: MapCountryName
+
+		annotation SummarizationSetBy = User
+
+	column RegionCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 415dd74e-4305-4d36-b95c-bc99ed5857c9
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+		annotation SummarizationSetBy = User
+
+	column RegionName
+		dataType: string
+		lineageTag: 668b60b4-ec74-4df5-9e26-9b6b74e7bd8f
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = User
+
+	column SubRegion
+		dataType: string
+		lineageTag: 61122d24-e1c2-42b2-a703-20f9838dec58
+		summarizeBy: none
+		sourceColumn: SubRegion
+
+		annotation SummarizationSetBy = User
+
+	column IncomeGroupName
+		dataType: string
+		lineageTag: 5229e29e-ebbc-49f6-94d9-0e965c5ecde7
+		summarizeBy: none
+		sourceColumn: IncomeGroupName
+
+		annotation SummarizationSetBy = User
+
+	column IsRegionalBucket
+		dataType: boolean
+		lineageTag: 12f272c8-92b5-4d7d-b7e5-dbda49285acf
+		summarizeBy: none
+		sourceColumn: IsRegionalBucket
+
+		annotation SummarizationSetBy = User
+
+	column IsTunisia
+		dataType: boolean
+		lineageTag: 84831042-274a-4111-937d-f91e174f27e1
+		summarizeBy: none
+		sourceColumn: IsTunisia
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Recipient Hierarchy'
+		lineageTag: b7951601-3ee4-405b-bb1e-d10829515e60
+
+		level Region
+			lineageTag: 73fe04a8-6a23-4e53-bbff-a97c05124143
+			column: RegionName
+
+		level Sub-region
+			lineageTag: e7101299-7fbd-4d0b-92a3-57b98bfefd62
+			column: SubRegion
+
+		level Recipient
+			lineageTag: 930399c2-cd6e-4f67-b375-44b910228a0c
+			column: RecipientName
+
+	partition Recipient = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AidDW"),
+				    dw_DimRecipient = Source{[Schema="dw",Item="DimRecipient"]}[Data]
+				in
+				    dw_DimRecipient
+
+	annotation PBI_ResultType = Table
+
