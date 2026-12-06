@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/6/2026 1:09:29 PM"
+  DTS:CreationDate="12/6/2026 2:10:18 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="LAPTOP-B1I9E87S"
   DTS:CreatorName="LAPTOP-B1I9E87S\User"
   DTS:Description="Keeps the MENA rows, applies the cleaning rules, converts the text columns to proper types and removes exact duplicates. Result: stg.CRS_Clean."
-  DTS:DTSID="{1B65E475-FF8F-461F-9F05-2E51D414A034}"
+  DTS:DTSID="{EE55EF73-F659-4753-B5E1-B420D2BCAF64}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1000.7"
   DTS:LocaleID="1033"
   DTS:ObjectName="03_Clean_Staging"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{A474ED96-B8D1-40D7-9709-149D8BFEBD0D}">
+  DTS:VersionGUID="{562FF327-5FFB-4D31-ADBC-CA01CF4E48E0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,7 +20,7 @@
       DTS:refId="Package.ConnectionManagers[AidDW]"
       DTS:CreationName="OLEDB"
       DTS:Description="AidDW data warehouse (SQL Server)"
-      DTS:DTSID="{141DD2A5-072E-41AE-B344-413EDE06EF66}"
+      DTS:DTSID="{F2066820-7AE9-460E-BA8C-4323B4654406}"
       DTS:ObjectName="AidDW">
       <DTS:PropertyExpression
         DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
@@ -35,7 +35,7 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{F02AA4B9-5B25-4B0A-A20A-062A61EB192A}"
+      DTS:DTSID="{510A5067-B5C1-4D68-B09F-A3F63BE2F8B6}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInserted">
@@ -44,7 +44,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{32F78309-43FB-4380-92D3-79CB386FF105}"
+      DTS:DTSID="{32E08D1F-9834-4C4B-8ACF-3F072614830A}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsMultiInflow">
@@ -53,7 +53,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{7875DE48-1FF2-4EF2-979E-7866D3C20A67}"
+      DTS:DTSID="{485BE148-ECF3-4229-A9CA-846111D007E3}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsOutOfScope">
@@ -62,7 +62,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{E76F886E-6E67-489F-857A-A49D54F43138}"
+      DTS:DTSID="{5B943264-AE20-4EB2-934F-D38EE096F2BC}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRead">
@@ -71,7 +71,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{48EBEFC6-C975-47B1-BAA3-7D1C89E02451}"
+      DTS:DTSID="{2A126BE5-E1C6-4021-921E-0BE5573AFE70}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRejected">
@@ -83,7 +83,7 @@
     <DTS:Executable
       DTS:refId="Package\DFT - Clean and type MENA rows"
       DTS:CreationName="Microsoft.Pipeline"
-      DTS:DTSID="{551A144E-F84E-4833-B8E9-E6B2EA6D2992}"
+      DTS:DTSID="{488DD53A-8543-4A86-8EFD-6584D2722BD5}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Clean and type MENA rows"
@@ -4000,7 +4000,7 @@ FROM stg.CRS_Raw;</property>
     <DTS:Executable
       DTS:refId="Package\SQL - Empty stg_CRS_Clean"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{B88589C3-7906-49CF-8A95-2D7AB8C5E9D4}"
+      DTS:DTSID="{0EFD6B66-4D1F-41C0-8729-4BCE9E472F72}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Empty stg_CRS_Clean"
@@ -4009,14 +4009,14 @@ FROM stg.CRS_Raw;</property>
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{141DD2A5-072E-41AE-B344-413EDE06EF66}"
+          SQLTask:Connection="{F2066820-7AE9-460E-BA8C-4323B4654406}"
           SQLTask:SqlStatementSource="TRUNCATE TABLE stg.CRS_Clean;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log scope filter and conversion"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{BA1892F0-4F03-4764-9618-F020EEB5E387}"
+      DTS:DTSID="{FC44B9B3-95D1-4D42-AD82-2296B0F3C90D}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log scope filter and conversion"
@@ -4027,14 +4027,14 @@ FROM stg.CRS_Raw;</property>
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'03_Clean_Staging', @StepName = N'" + "Keep MENA rows and convert types" + "', @TargetTable = N'stg.CRS_Clean', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(@[User::RowsRejected]) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsOutOfScope] + @[User::RowsMultiInflow])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{141DD2A5-072E-41AE-B344-413EDE06EF66}"
+          SQLTask:Connection="{F2066820-7AE9-460E-BA8C-4323B4654406}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'03_Clean_Staging', @StepName = N'Keep MENA rows and convert types', @TargetTable = N'stg.CRS_Clean', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Remove exact duplicates"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{DB0C1874-1D1D-4051-9349-DF5CF9095369}"
+      DTS:DTSID="{810D7E5A-2E73-4B37-BB79-0DDCC875C3F3}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Remove exact duplicates"
@@ -4043,35 +4043,35 @@ FROM stg.CRS_Raw;</property>
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{141DD2A5-072E-41AE-B344-413EDE06EF66}"
+          SQLTask:Connection="{F2066820-7AE9-460E-BA8C-4323B4654406}"
           SQLTask:SqlStatementSource="DECLARE @before INT = (SELECT COUNT(*) FROM stg.CRS_Clean);&#xA;&#xA;WITH numbered AS (&#xA;    SELECT ROW_NUMBER() OVER (&#xA;        PARTITION BY SourceFile, ReportingYear, DonorCode, DonorISOCode, DonorName, DonorType, AgencyCode, AgencyName, RecipientCode, RecipientISOCode, RecipientName, RegionCode, RegionName, IncomeGroupName, CategoryCode, FlowCode, FlowName, FinanceTypeCode, AidTypeCode, BiMultiCode, PurposeCode, PurposeName, SectorCode, SectorName, SectorGroupCode, ChannelCode, ChannelName, ParentChannelCode, CrsID, ProjectNumber, ProjectTitle, CommitmentDate, ExpectedStartDate, CompletionDate, USD_Commitment, USD_Disbursement, USD_Received, USD_Commitment_Defl, USD_Disbursement_Defl, USD_GrantEquiv, IsCommitmentBlank, IsDisbursementBlank, GenderMarker, EnvironmentMarker, ClimateMitigationMarker, ClimateAdaptationMarker, BiodiversityMarker, DesertificationMarker, NutritionMarker, DisabilityMarker&#xA;        ORDER BY CleanRowID) AS rn&#xA;    FROM stg.CRS_Clean&#xA;)&#xA;DELETE FROM numbered WHERE rn &gt; 1;&#xA;&#xA;DECLARE @after INT = (SELECT COUNT(*) FROM stg.CRS_Clean);&#xA;DECLARE @removed INT = @before - @after;&#xA;&#xA;EXEC etl.usp_LogStep @PackageName = N'03_Clean_Staging', @StepName = N'Remove exact duplicates',&#xA;     @TargetTable = N'stg.CRS_Clean', @RowsRead = @before, @RowsInserted = @after,&#xA;     @RowsRejected = 0, @RowsFilteredOut = @removed;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{24849CB9-F747-47FB-87FA-72AF276CF963\}]"
+      DTS:refId="Package.PrecedenceConstraints[{1BACF116-8D43-4B62-B87F-DFBAD384B4FD\}]"
       DTS:CreationName=""
-      DTS:DTSID="{24849CB9-F747-47FB-87FA-72AF276CF963}"
-      DTS:From="Package\SQL - Empty stg_CRS_Clean"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{24849CB9-F747-47FB-87FA-72AF276CF963}"
-      DTS:To="Package\DFT - Clean and type MENA rows" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{73DEC241-8DE1-434E-A17D-9D1810489997\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{73DEC241-8DE1-434E-A17D-9D1810489997}"
-      DTS:From="Package\SQL - Log scope filter and conversion"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{73DEC241-8DE1-434E-A17D-9D1810489997}"
-      DTS:To="Package\SQL - Remove exact duplicates" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{89980521-3A03-4097-84E7-A2E003EF3005\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{89980521-3A03-4097-84E7-A2E003EF3005}"
+      DTS:DTSID="{1BACF116-8D43-4B62-B87F-DFBAD384B4FD}"
       DTS:From="Package\DFT - Clean and type MENA rows"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{89980521-3A03-4097-84E7-A2E003EF3005}"
+      DTS:ObjectName="{1BACF116-8D43-4B62-B87F-DFBAD384B4FD}"
       DTS:To="Package\SQL - Log scope filter and conversion" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{E29370D4-87A7-4617-8ECA-E37D3F1BC1F7\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{E29370D4-87A7-4617-8ECA-E37D3F1BC1F7}"
+      DTS:From="Package\SQL - Log scope filter and conversion"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{E29370D4-87A7-4617-8ECA-E37D3F1BC1F7}"
+      DTS:To="Package\SQL - Remove exact duplicates" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F7A370EF-FB95-46B9-8592-871E3BD56F14\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F7A370EF-FB95-46B9-8592-871E3BD56F14}"
+      DTS:From="Package\SQL - Empty stg_CRS_Clean"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F7A370EF-FB95-46B9-8592-871E3BD56F14}"
+      DTS:To="Package\DFT - Clean and type MENA rows" />
   </DTS:PrecedenceConstraints>
 </DTS:Executable>

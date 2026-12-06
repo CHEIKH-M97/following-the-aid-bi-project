@@ -144,6 +144,9 @@ public static class Packages
         string xlPath = Path.Combine(DataRaw, "DAC-CRS-CODES.xlsx");
         xl.ConnectionString = "Provider=Microsoft.ACE.OLEDB.16.0;Data Source=" + xlPath + ";Extended Properties=\"Excel 12.0 XML;HDR=NO;IMEX=1\";";
         xl.SetExpression("ExcelFilePath", "@[$Project::DataRawFolder] + \"\\\\DAC-CRS-CODES.xlsx\"");
+        // the 9 data flows share one open workbook; several parallel opens made the Excel driver
+        // fail at validation when the package ran inside Visual Studio
+        xl.Properties["RetainSameConnection"].SetValue(xl, true);
         Kit.AddIntVar(p, "RowsRead");
         Kit.AddIntVar(p, "RowsInserted");
         Kit.AddIntVar(p, "RowsFiltered");
@@ -155,6 +158,7 @@ public static class Packages
         {
             TaskHost dft;
             var pipe = Kit.AddDataFlow(p, "DFT - " + title, out dft);
+            dft.DelayValidation = true;
             var src = Kit.ExcelSource(pipe, xl, "XL_SRC - " + title, sheetSql);
             var cnt = Kit.RowCount(pipe, "CNT - Rows read", "RowsRead", Kit.MainOut(src));
             var split = Kit.ConditionalSplit(pipe, "CSPL - Drop " + skipName, Kit.MainOut(cnt), "Code rows", skipName, skipExpr);
