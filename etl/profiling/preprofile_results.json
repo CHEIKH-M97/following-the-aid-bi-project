@@ -1,0 +1,9026 @@
+[
+ {
+  "file": "CRS 2019 data.txt",
+  "rows": 300790,
+  "malformed": 0,
+  "exact_duplicates": 99,
+  "dup_crsid": 128242,
+  "nul_bytes": {
+   "lines": 0,
+   "chars": 0
+  },
+  "blank_rate": {
+   "Year": 0.0,
+   "DonorCode": 0.0,
+   "DEDonorcode": 0.0,
+   "DonorName": 0.0,
+   "AgencyCode": 0.0027,
+   "AgencyName": 0.0027,
+   "CrsID": 0.0008,
+   "ProjectNumber": 0.1195,
+   "InitialReport": 0.0035,
+   "RecipientCode": 0.0,
+   "DERecipientcode": 0.0,
+   "RecipientName": 0.0,
+   "RegionCode": 0.0123,
+   "DERegioncode": 0.0,
+   "RegionName": 0.0123,
+   "IncomegroupCode": 0.0123,
+   "DEIncomegroupCode": 0.0123,
+   "IncomegroupName": 0.0123,
+   "FlowCode": 0.0,
+   "FlowName": 0.0,
+   "Bi_Multi": 0.0027,
+   "Category": 0.0,
+   "Finance_T": 0.0,
+   "Aid_T": 0.0138,
+   "USD_Commitment": 0.1977,
+   "USD_Disbursement": 0.0554,
+   "USD_Received": 0.5965,
+   "USD_Commitment_Defl": 0.1977,
+   "USD_Disbursement_Defl": 0.0554,
+   "USD_Received_Defl": 0.5965,
+   "USD_Adjustment": 0.9753,
+   "USD_Adjustment_Defl": 0.9753,
+   "USD_AmountUntied": 0.5969,
+   "USD_AmountPartialTied": 0.816,
+   "USD_AmountTied": 0.6804,
+   "USD_AmountUntied_Defl": 0.5969,
+   "USD_AmountPartialTied_Defl": 0.816,
+   "USD_Amounttied_Defl": 0.6804,
+   "USD_IRTC": 0.9961,
+   "USD_Expert_Commitment": 0.9992,
+   "USD_Expert_Extended": 0.9993,
+   "USD_Export_Credit": 0.9999,
+   "CurrencyCode": 0.0027,
+   "Commitment_National": 0.1977,
+   "Disbursement_National": 0.0554,
+   "GrantEquiv": 0.3995,
+   "USD_GrantEquiv": 0.3995,
+   "USD_GrantEquiv_Defl": 0.3995,
+   "ShortDescription": 0.0165,
+   "ProjectTitle": 0.0626,
+   "PurposeCode": 0.0,
+   "PurposeName": 0.0,
+   "SectorCode": 0.0027,
+   "SectorName": 0.0027,
+   "ChannelCode": 0.0349,
+   "ChannelName": 0.059,
+   "ChannelReportedName": 0.144,
+   "ParentChannelCode": 0.0349,
+   "Geography": 0.8163,
+   "LDCflag": 1.0,
+   "LDCflagName": 1.0,
+   "ExpectedStartDate": 0.4194,
+   "CompletionDate": 0.4247,
+   "LongDescription": 0.092,
+   "SDGfocus": 0.5471,
+   "Keywords": 1.0,
+   "Gender": 0.2876,
+   "Environment": 0.3599,
+   "DIG": 0.3894,
+   "Trade": 0.5186,
+   "RMNCH": 0.434,
+   "DRR": 0.5472,
+   "Nutrition": 0.6009,
+   "Disability": 0.7325,
+   "FTC": 0.7697,
+   "PBA": 0.9628,
+   "InvestmentProject": 0.9296,
+   "BlendedFinanceType": 0.997,
+   "Biodiversity": 0.3623,
+   "ClimateMitigation": 0.3426,
+   "ClimateAdaptation": 0.3476,
+   "Desertification": 0.5356,
+   "CommitmentDate": 0.036,
+   "TypeRepayment": 0.9717,
+   "NumberRepayment": 0.9556,
+   "Interest1": 0.9359,
+   "Interest2": 0.9584,
+   "Repaydate1": 0.9732,
+   "Repaydate2": 0.9732,
+   "USD_Interest": 0.8731,
+   "USD_Outstanding": 0.8771,
+   "USD_Arrears_Principal": 0.8897,
+   "USD_Arrears_Interest": 0.8968,
+   "BudgetIdent": 0.0035,
+   "CapitalExpend": 0.9143,
+   "PSIflag": 0.9732,
+   "PSIflagName": 0.9732,
+   "PSIAddType": 0.9897,
+   "PSIAddDesc": 0.9943,
+   "PSIAddDevObj": 0.9945,
+   "USD_PSI_GrEq_Memo": 1.0,
+   "USD_PSI_GrEq_Memo_Defl": 1.0
+  },
+  "leading_trailing_spaces": {
+   "AgencyName": 427,
+   "LongDescription": 229,
+   "ProjectTitle": 51,
+   "ShortDescription": 48,
+   "ChannelReportedName": 12,
+   "PSIAddDevObj": 7,
+   "PSIAddDesc": 6,
+   "Geography": 4,
+   "CrsID": 1
+  },
+  "categorical": {
+   "Year": {
+    "distinct": 1,
+    "top": [
+     [
+      "2019",
+      300790
+     ]
+    ]
+   },
+   "DonorName": {
+    "distinct": 141,
+    "top": [
+     [
+      "United States",
+      45231
+     ],
+     [
+      "Germany",
+      19697
+     ],
+     [
+      "Japan",
+      16922
+     ],
+     [
+      "EU Institutions",
+      16517
+     ],
+     [
+      "France",
+      14618
+     ],
+     [
+      "International Development Association",
+      14354
+     ],
+     [
+      "Switzerland",
+      12756
+     ],
+     [
+      "Canada",
+      12392
+     ],
+     [
+      "United Kingdom",
+      10711
+     ],
+     [
+      "UNICEF",
+      9396
+     ],
+     [
+      "Spain",
+      9057
+     ],
+     [
+      "Korea",
+      7251
+     ]
+    ]
+   },
+   "AgencyName": {
+    "distinct": 442,
+    "top": [
+     [
+      "Agency for International Development",
+      31974
+     ],
+     [
+      "Ministry of Foreign Affairs",
+      15470
+     ],
+     [
+      "IDA",
+      14354
+     ],
+     [
+      "Japanese International Co-operation Agency",
+      13329
+     ],
+     [
+      "European Commission",
+      11595
+     ],
+     [
+      "Global Affairs Canada",
+      9907
+     ],
+     [
+      "Federal Ministry for Economic Cooperation and Development",
+      9421
+     ],
+     [
+      "UNICEF",
+      9396
+     ],
+     [
+      "Swiss Agency for Development and Co-operation",
+      8478
+     ],
+     [
+      "State Department",
+      6700
+     ],
+     [
+      "Miscellaneous",
+      6571
+     ],
+     [
+      "UNFPA",
+      6205
+     ]
+    ]
+   },
+   "RecipientName": {
+    "distinct": 167,
+    "top": [
+     [
+      "Bilateral, unspecified",
+      35093
+     ],
+     [
+      "India",
+      7885
+     ],
+     [
+      "Kenya",
+      5352
+     ],
+     [
+      "China (People's Republic of)",
+      5343
+     ],
+     [
+      "Indonesia",
+      4803
+     ],
+     [
+      "Ethiopia",
+      4766
+     ],
+     [
+      "Bangladesh",
+      4755
+     ],
+     [
+      "South of Sahara, regional",
+      4647
+     ],
+     [
+      "Viet Nam",
+      4449
+     ],
+     [
+      "Tanzania",
+      4346
+     ],
+     [
+      "Uganda",
+      4132
+     ],
+     [
+      "Africa, regional",
+      3980
+     ]
+    ]
+   },
+   "RegionName": {
+    "distinct": 17,
+    "top": [
+     [
+      "South of Sahara",
+      97757
+     ],
+     [
+      "South & Central Asia",
+      41515
+     ],
+     [
+      "Regional and Unspecified",
+      32184
+     ],
+     [
+      "Far East Asia",
+      28812
+     ],
+     [
+      "Caribbean & Central America",
+      19493
+     ],
+     [
+      "Europe",
+      18818
+     ],
+     [
+      "South America",
+      17929
+     ],
+     [
+      "Middle East",
+      14712
+     ],
+     [
+      "North of Sahara",
+      10023
+     ],
+     [
+      "Oceania",
+      7160
+     ],
+     [
+      "Africa",
+      3957
+     ],
+     [
+      "",
+      3707
+     ]
+    ]
+   },
+   "IncomegroupName": {
+    "distinct": 7,
+    "top": [
+     [
+      "LDCs",
+      91780
+     ],
+     [
+      "LMICs",
+      74798
+     ],
+     [
+      "UMICs",
+      71259
+     ],
+     [
+      "Part I unallocated by income",
+      56913
+     ],
+     [
+      "",
+      3708
+     ],
+     [
+      "Other LICs",
+      2144
+     ],
+     [
+      "MADCTs",
+      188
+     ]
+    ]
+   },
+   "FlowName": {
+    "distinct": 5,
+    "top": [
+     [
+      "ODA Grants",
+      240521
+     ],
+     [
+      "ODA Loans",
+      28429
+     ],
+     [
+      "Other Official Flows (non Export Credit)",
+      16754
+     ],
+     [
+      "Private Development Finance",
+      14105
+     ],
+     [
+      "Equity Investment",
+      981
+     ]
+    ]
+   },
+   "Bi_Multi": {
+    "distinct": 8,
+    "top": [
+     [
+      "1",
+      196035
+     ],
+     [
+      "4",
+      72403
+     ],
+     [
+      "6",
+      14102
+     ],
+     [
+      "7",
+      8901
+     ],
+     [
+      "3",
+      5029
+     ],
+     [
+      "2",
+      2881
+     ],
+     [
+      "",
+      827
+     ],
+     [
+      "8",
+      612
+     ]
+    ]
+   },
+   "Category": {
+    "distinct": 3,
+    "top": [
+     [
+      "10",
+      269931
+     ],
+     [
+      "21",
+      16754
+     ],
+     [
+      "30",
+      14105
+     ]
+    ]
+   },
+   "Finance_T": {
+    "distinct": 26,
+    "top": [
+     [
+      "110",
+      254209
+     ],
+     [
+      "421",
+      42690
+     ],
+     [
+      "510",
+      1398
+     ],
+     [
+      "520",
+      1363
+     ],
+     [
+      "210",
+      182
+     ],
+     [
+      "422",
+      143
+     ],
+     [
+      "1100",
+      135
+     ],
+     [
+      "425",
+      128
+     ],
+     [
+      "310",
+      128
+     ],
+     [
+      "610",
+      93
+     ],
+     [
+      "611",
+      86
+     ],
+     [
+      "431",
+      71
+     ]
+    ]
+   },
+   "Aid_T": {
+    "distinct": 21,
+    "top": [
+     [
+      "C01",
+      190321
+     ],
+     [
+      "D02",
+      29995
+     ],
+     [
+      "B01",
+      15257
+     ],
+     [
+      "G01",
+      14009
+     ],
+     [
+      "D01",
+      12969
+     ],
+     [
+      "B03",
+      11415
+     ],
+     [
+      "E01",
+      9009
+     ],
+     [
+      "A02",
+      4663
+     ],
+     [
+      "",
+      4163
+     ],
+     [
+      "H01",
+      2981
+     ],
+     [
+      "B02",
+      2830
+     ],
+     [
+      "E02",
+      1029
+     ]
+    ]
+   },
+   "SectorName": {
+    "distinct": 53,
+    "top": [
+     [
+      "I.5.a. Government & Civil Society-general",
+      44685
+     ],
+     [
+      "I.6. Other Social Infrastructure & Services",
+      20193
+     ],
+     [
+      "III.1.a. Agriculture",
+      19464
+     ],
+     [
+      "IV.2. Other Multisector",
+      17587
+     ],
+     [
+      "VIII.1. Emergency Response",
+      16005
+     ],
+     [
+      "I.2.b. Basic Health",
+      15765
+     ],
+     [
+      "Administrative Costs of Donors",
+      15596
+     ],
+     [
+      "IX. Unallocated / Unspecified",
+      14244
+     ],
+     [
+      "I.4. Water Supply & Sanitation",
+      12660
+     ],
+     [
+      "I.3. Population Policies/Programmes & Reproductive Health",
+      12538
+     ],
+     [
+      "I.1.d. Post-Secondary Education",
+      11965
+     ],
+     [
+      "IV.1. General Environment Protection",
+      10942
+     ]
+    ]
+   },
+   "PurposeName": {
+    "distinct": 262,
+    "top": [
+     [
+      "Administrative costs (non-sector allocable)",
+      15596
+     ],
+     [
+      "Sectors not specified",
+      11449
+     ],
+     [
+      "Higher education",
+      10968
+     ],
+     [
+      "Public sector policy and administrative management",
+      10604
+     ],
+     [
+      "Material relief assistance and services",
+      9596
+     ],
+     [
+      "Multisector aid",
+      7985
+     ],
+     [
+      "Democratic participation and civil society",
+      7546
+     ],
+     [
+      "Human rights",
+      7531
+     ],
+     [
+      "Social Protection",
+      5570
+     ],
+     [
+      "Environmental policy and administrative management",
+      5110
+     ],
+     [
+      "STD control including HIV/AIDS",
+      5063
+     ],
+     [
+      "Health policy and administrative management",
+      5051
+     ]
+    ]
+   },
+   "ChannelName": {
+    "distinct": 317,
+    "top": [
+     [
+      "Donor country-based NGO",
+      51235
+     ],
+     [
+      "Recipient Government",
+      47544
+     ],
+     [
+      "Central Government (donor govt.)",
+      22406
+     ],
+     [
+      "",
+      17734
+     ],
+     [
+      "University, college or other teaching institution, research institute or think-tank",
+      17642
+     ],
+     [
+      "Central Government (recipient govt.)",
+      12758
+     ],
+     [
+      "Donor Government",
+      11802
+     ],
+     [
+      "United Nations Children’s Fund",
+      11203
+     ],
+     [
+      "Private sector in provider country",
+      11100
+     ],
+     [
+      "Developing country-based NGO",
+      11031
+     ],
+     [
+      "Other",
+      9959
+     ],
+     [
+      "Private sector in recipient country",
+      9340
+     ]
+    ]
+   },
+   "CurrencyCode": {
+    "distinct": 19,
+    "top": [
+     [
+      "302",
+      164416
+     ],
+     [
+      "918",
+      62550
+     ],
+     [
+      "701",
+      16882
+     ],
+     [
+      "11",
+      12880
+     ],
+     [
+      "301",
+      12388
+     ],
+     [
+      "12",
+      11806
+     ],
+     [
+      "10",
+      5501
+     ],
+     [
+      "8",
+      4621
+     ],
+     [
+      "801",
+      3917
+     ],
+     [
+      "3",
+      1724
+     ],
+     [
+      "552",
+      860
+     ],
+     [
+      "",
+      827
+     ]
+    ]
+   },
+   "Gender": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      132283
+     ],
+     [
+      "",
+      86510
+     ],
+     [
+      "1",
+      65995
+     ],
+     [
+      "2",
+      16002
+     ]
+    ]
+   },
+   "Environment": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      140308
+     ],
+     [
+      "",
+      108245
+     ],
+     [
+      "1",
+      28822
+     ],
+     [
+      "2",
+      23415
+     ]
+    ]
+   },
+   "ClimateMitigation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      180070
+     ],
+     [
+      "",
+      103057
+     ],
+     [
+      "1",
+      11192
+     ],
+     [
+      "2",
+      6471
+     ]
+    ]
+   },
+   "ClimateAdaptation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      174719
+     ],
+     [
+      "",
+      104544
+     ],
+     [
+      "1",
+      16354
+     ],
+     [
+      "2",
+      5173
+     ]
+    ]
+   },
+   "Biodiversity": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      172371
+     ],
+     [
+      "",
+      108966
+     ],
+     [
+      "1",
+      11005
+     ],
+     [
+      "2",
+      8448
+     ]
+    ]
+   },
+   "Desertification": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      161091
+     ],
+     [
+      "0",
+      134429
+     ],
+     [
+      "1",
+      4544
+     ],
+     [
+      "2",
+      726
+     ]
+    ]
+   },
+   "DIG": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      120767
+     ],
+     [
+      "",
+      117119
+     ],
+     [
+      "2",
+      38757
+     ],
+     [
+      "1",
+      24147
+     ]
+    ]
+   },
+   "RMNCH": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      151991
+     ],
+     [
+      "",
+      130541
+     ],
+     [
+      "1",
+      10824
+     ],
+     [
+      "2",
+      7434
+     ]
+    ]
+   },
+   "Nutrition": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      180757
+     ],
+     [
+      "0",
+      103483
+     ],
+     [
+      "1",
+      13256
+     ],
+     [
+      "2",
+      3294
+     ]
+    ]
+   },
+   "Disability": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      220321
+     ],
+     [
+      "0",
+      72450
+     ],
+     [
+      "1",
+      6394
+     ],
+     [
+      "2",
+      1625
+     ]
+    ]
+   },
+   "DRR": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      164593
+     ],
+     [
+      "0",
+      129462
+     ],
+     [
+      "1",
+      3795
+     ],
+     [
+      "2",
+      2940
+     ]
+    ]
+   },
+   "Trade": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      156000
+     ],
+     [
+      "0",
+      133483
+     ],
+     [
+      "2",
+      6903
+     ],
+     [
+      "1",
+      4404
+     ]
+    ]
+   },
+   "LDCflagName": {
+    "distinct": 1,
+    "top": [
+     [
+      "",
+      300790
+     ]
+    ]
+   },
+   "InitialReport": {
+    "distinct": 6,
+    "top": [
+     [
+      "3",
+      115459
+     ],
+     [
+      "1",
+      98766
+     ],
+     [
+      "8",
+      85447
+     ],
+     [
+      "",
+      1061
+     ],
+     [
+      "2",
+      31
+     ],
+     [
+      "9",
+      26
+     ]
+    ]
+   },
+   "SDGfocus": {
+    "distinct": 7501,
+    "top": [
+     [
+      "",
+      164575
+     ],
+     [
+      "4",
+      7546
+     ],
+     [
+      "3",
+      4543
+     ],
+     [
+      "16",
+      3834
+     ],
+     [
+      "17",
+      3504
+     ],
+     [
+      "1.a",
+      3037
+     ],
+     [
+      "1",
+      2967
+     ],
+     [
+      "13",
+      2492
+     ],
+     [
+      "3.8",
+      2403
+     ],
+     [
+      "5",
+      2136
+     ],
+     [
+      "4.7",
+      2071
+     ],
+     [
+      "3.3",
+      1716
+     ]
+    ]
+   }
+  },
+  "numeric": {
+   "USD_Commitment": {
+    "blank": 59469,
+    "non_numeric": 0,
+    "negative": 130,
+    "zero": 70469,
+    "sum": 372132.7414490011,
+    "min": -744.031513,
+    "max": 3210.821848
+   },
+   "USD_Disbursement": {
+    "blank": 16675,
+    "non_numeric": 0,
+    "negative": 727,
+    "zero": 44704,
+    "sum": 324231.14323101076,
+    "min": -267.96,
+    "max": 3035.685567
+   },
+   "USD_Received": {
+    "blank": 179433,
+    "non_numeric": 0,
+    "negative": 0,
+    "zero": 88233,
+    "sum": 73137.90449400037,
+    "min": 0.0,
+    "max": 2354.507835
+   },
+   "USD_Commitment_Defl": {
+    "blank": 59469,
+    "non_numeric": 0,
+    "negative": 130,
+    "zero": 70461,
+    "sum": 425786.0062560046,
+    "min": -897.510308,
+    "max": 3952.660002
+   },
+   "USD_Disbursement_Defl": {
+    "blank": 16675,
+    "non_numeric": 0,
+    "negative": 729,
+    "zero": 44694,
+    "sum": 370545.4601880031,
+    "min": -268.502948,
+    "max": 3587.921002
+   },
+   "USD_GrantEquiv": {
+    "blank": 120170,
+    "non_numeric": 0,
+    "negative": 4409,
+    "zero": 30,
+    "sum": 183088.47569400363,
+    "min": -267.96,
+    "max": 3035.685567
+   }
+  },
+  "date_shapes": {
+   "CommitmentDate": [
+    [
+     "9999-99-99",
+     289973
+    ],
+    [
+     "<blank>",
+     10817
+    ]
+   ],
+   "ExpectedStartDate": [
+    [
+     "9999-99-99",
+     174624
+    ],
+    [
+     "<blank>",
+     126166
+    ]
+   ],
+   "CompletionDate": [
+    [
+     "9999-99-99",
+     173037
+    ],
+    [
+     "<blank>",
+     127753
+    ]
+   ]
+  },
+  "mena": {
+   "rows": 24735,
+   "bi_multi_2": 0,
+   "recipients": [
+    [
+     "Morocco",
+     3028
+    ],
+    [
+     "Egypt",
+     2717
+    ],
+    [
+     "West Bank and Gaza Strip",
+     2637
+    ],
+    [
+     "Tunisia",
+     2340
+    ],
+    [
+     "Jordan",
+     2332
+    ],
+    [
+     "Lebanon",
+     2270
+    ],
+    [
+     "Syrian Arab Republic",
+     1882
+    ],
+    [
+     "Yemen",
+     1858
+    ],
+    [
+     "Iraq",
+     1770
+    ],
+    [
+     "Middle East, regional",
+     1276
+    ],
+    [
+     "Algeria",
+     923
+    ],
+    [
+     "Iran",
+     687
+    ],
+    [
+     "Libya",
+     619
+    ],
+    [
+     "North of Sahara, regional",
+     396
+    ]
+   ],
+   "donors": [
+    [
+     "United States",
+     2955
+    ],
+    [
+     "France",
+     2315
+    ],
+    [
+     "Germany",
+     2012
+    ],
+    [
+     "EU Institutions",
+     1858
+    ],
+    [
+     "Switzerland",
+     1233
+    ],
+    [
+     "Japan",
+     1167
+    ],
+    [
+     "Spain",
+     1018
+    ],
+    [
+     "Italy",
+     954
+    ],
+    [
+     "Canada",
+     942
+    ],
+    [
+     "UNFPA",
+     682
+    ]
+   ],
+   "flows": [
+    [
+     "ODA Grants",
+     20613
+    ],
+    [
+     "ODA Loans",
+     2319
+    ],
+    [
+     "Other Official Flows (non Export Credit)",
+     1232
+    ],
+    [
+     "Private Development Finance",
+     538
+    ],
+    [
+     "Equity Investment",
+     33
+    ]
+   ],
+   "nums": {
+    "USD_Commitment": {
+     "blank": 4995,
+     "non_numeric": 0,
+     "negative": 3,
+     "zero": 5391,
+     "sum": 43761.34890700003,
+     "min": -0.084421,
+     "max": 1408.57524
+    },
+    "USD_Disbursement": {
+     "blank": 990,
+     "non_numeric": 0,
+     "negative": 79,
+     "zero": 3662,
+     "sum": 39620.01652300044,
+     "min": -0.150664,
+     "max": 1408.57524
+    },
+    "USD_Received": {
+     "blank": 14722,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 7431,
+     "sum": 7002.268978999996,
+     "min": 0.0,
+     "max": 564.722937
+    },
+    "USD_Commitment_Defl": {
+     "blank": 4995,
+     "non_numeric": 0,
+     "negative": 3,
+     "zero": 5391,
+     "sum": 51657.73849299964,
+     "min": -0.096624,
+     "max": 1893.61972
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 990,
+     "non_numeric": 0,
+     "negative": 79,
+     "zero": 3662,
+     "sum": 46878.99973999943,
+     "min": -0.172443,
+     "max": 1893.61972
+    },
+    "USD_GrantEquiv": {
+     "blank": 8312,
+     "non_numeric": 0,
+     "negative": 319,
+     "zero": 0,
+     "sum": 25605.58028700016,
+     "min": -18.379044,
+     "max": 1408.57524
+    }
+   },
+   "sectors": [
+    [
+     "I.5.a. Government & Civil Society-general",
+     3978
+    ],
+    [
+     "VIII.1. Emergency Response",
+     3114
+    ],
+    [
+     "I.6. Other Social Infrastructure & Services",
+     1724
+    ],
+    [
+     "I.1.d. Post-Secondary Education",
+     1568
+    ],
+    [
+     "I.4. Water Supply & Sanitation",
+     1290
+    ],
+    [
+     "Administrative Costs of Donors",
+     1184
+    ],
+    [
+     "IV.2. Other Multisector",
+     1174
+    ],
+    [
+     "I.5.b. Conflict, Peace & Security",
+     1037
+    ],
+    [
+     "III.1.a. Agriculture",
+     922
+    ],
+    [
+     "I.1.a. Education, Level Unspecified",
+     814
+    ]
+   ],
+   "donors_distinct": 110
+  },
+  "tunisia": {
+   "rows": 2347,
+   "nums": {
+    "USD_Commitment": {
+     "blank": 501,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 598,
+     "sum": 3179.281892000002,
+     "min": 0.0,
+     "max": 136.0
+    },
+    "USD_Disbursement": {
+     "blank": 183,
+     "non_numeric": 0,
+     "negative": 1,
+     "zero": 417,
+     "sum": 2272.6271160000006,
+     "min": -0.000524,
+     "max": 134.13252
+    },
+    "USD_Received": {
+     "blank": 1240,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 739,
+     "sum": 1168.7354699999992,
+     "min": 0.0,
+     "max": 75.073323
+    },
+    "USD_Commitment_Defl": {
+     "blank": 501,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 598,
+     "sum": 3642.357910000008,
+     "min": 0.0,
+     "max": 155.65947
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 183,
+     "non_numeric": 0,
+     "negative": 1,
+     "zero": 417,
+     "sum": 2554.8209139999994,
+     "min": -0.000624,
+     "max": 152.873719
+    },
+    "USD_GrantEquiv": {
+     "blank": 890,
+     "non_numeric": 0,
+     "negative": 32,
+     "zero": 0,
+     "sum": 937.9804249999997,
+     "min": -18.379044,
+     "max": 88.613588
+    }
+   }
+  }
+ },
+ {
+  "file": "CRS 2020 data.txt",
+  "rows": 314603,
+  "malformed": 0,
+  "exact_duplicates": 117,
+  "dup_crsid": 138594,
+  "nul_bytes": {
+   "lines": 0,
+   "chars": 0
+  },
+  "blank_rate": {
+   "Year": 0.0,
+   "DonorCode": 0.0,
+   "DEDonorcode": 0.0,
+   "DonorName": 0.0,
+   "AgencyCode": 0.0025,
+   "AgencyName": 0.0025,
+   "CrsID": 0.0008,
+   "ProjectNumber": 0.099,
+   "InitialReport": 0.0033,
+   "RecipientCode": 0.0,
+   "DERecipientcode": 0.0,
+   "RecipientName": 0.0,
+   "RegionCode": 0.0117,
+   "DERegioncode": 0.0,
+   "RegionName": 0.0117,
+   "IncomegroupCode": 0.0117,
+   "DEIncomegroupCode": 0.0117,
+   "IncomegroupName": 0.0117,
+   "FlowCode": 0.0,
+   "FlowName": 0.0,
+   "Bi_Multi": 0.0025,
+   "Category": 0.0,
+   "Finance_T": 0.0,
+   "Aid_T": 0.0072,
+   "USD_Commitment": 0.2298,
+   "USD_Disbursement": 0.0656,
+   "USD_Received": 0.6958,
+   "USD_Commitment_Defl": 0.2298,
+   "USD_Disbursement_Defl": 0.0656,
+   "USD_Received_Defl": 0.6958,
+   "USD_Adjustment": 0.9725,
+   "USD_Adjustment_Defl": 0.9725,
+   "USD_AmountUntied": 0.608,
+   "USD_AmountPartialTied": 0.8476,
+   "USD_AmountTied": 0.7071,
+   "USD_AmountUntied_Defl": 0.608,
+   "USD_AmountPartialTied_Defl": 0.8476,
+   "USD_Amounttied_Defl": 0.7071,
+   "USD_IRTC": 0.9996,
+   "USD_Expert_Commitment": 0.9994,
+   "USD_Expert_Extended": 0.9994,
+   "USD_Export_Credit": 1.0,
+   "CurrencyCode": 0.0025,
+   "Commitment_National": 0.2298,
+   "Disbursement_National": 0.0656,
+   "GrantEquiv": 0.4149,
+   "USD_GrantEquiv": 0.4149,
+   "USD_GrantEquiv_Defl": 0.4149,
+   "ShortDescription": 0.0144,
+   "ProjectTitle": 0.0193,
+   "PurposeCode": 0.0,
+   "PurposeName": 0.0,
+   "SectorCode": 0.0025,
+   "SectorName": 0.0025,
+   "ChannelCode": 0.0202,
+   "ChannelName": 0.0389,
+   "ChannelReportedName": 0.1375,
+   "ParentChannelCode": 0.0202,
+   "Geography": 0.8467,
+   "LDCflag": 0.9881,
+   "LDCflagName": 0.9881,
+   "ExpectedStartDate": 0.479,
+   "CompletionDate": 0.4568,
+   "LongDescription": 0.1275,
+   "SDGfocus": 0.4378,
+   "Keywords": 0.925,
+   "Gender": 0.2827,
+   "Environment": 0.395,
+   "DIG": 0.3929,
+   "Trade": 0.4989,
+   "RMNCH": 0.4408,
+   "DRR": 0.5633,
+   "Nutrition": 0.5616,
+   "Disability": 0.6732,
+   "FTC": 0.7895,
+   "PBA": 0.9632,
+   "InvestmentProject": 0.9308,
+   "BlendedFinanceType": 0.9978,
+   "Biodiversity": 0.3641,
+   "ClimateMitigation": 0.3557,
+   "ClimateAdaptation": 0.346,
+   "Desertification": 0.5361,
+   "CommitmentDate": 0.0597,
+   "TypeRepayment": 0.9738,
+   "NumberRepayment": 0.9737,
+   "Interest1": 0.9707,
+   "Interest2": 0.9872,
+   "Repaydate1": 0.9742,
+   "Repaydate2": 0.9742,
+   "USD_Interest": 0.9618,
+   "USD_Outstanding": 0.9668,
+   "USD_Arrears_Principal": 0.978,
+   "USD_Arrears_Interest": 0.9779,
+   "BudgetIdent": 0.0033,
+   "CapitalExpend": 0.9973,
+   "PSIflag": 0.98,
+   "PSIflagName": 0.98,
+   "PSIAddType": 0.9889,
+   "PSIAddDesc": 0.9936,
+   "PSIAddDevObj": 0.9918,
+   "USD_PSI_GrEq_Memo": 1.0,
+   "USD_PSI_GrEq_Memo_Defl": 1.0
+  },
+  "leading_trailing_spaces": {
+   "CrsID": 979,
+   "ProjectNumber": 947,
+   "AgencyName": 400,
+   "LongDescription": 370,
+   "ProjectTitle": 211,
+   "ShortDescription": 208,
+   "PSIAddDevObj": 20,
+   "PSIAddDesc": 16,
+   "ChannelReportedName": 13,
+   "Geography": 6,
+   "Interest1": 2
+  },
+  "categorical": {
+   "Year": {
+    "distinct": 1,
+    "top": [
+     [
+      "2020",
+      314603
+     ]
+    ]
+   },
+   "DonorName": {
+    "distinct": 151,
+    "top": [
+     [
+      "United States",
+      42856
+     ],
+     [
+      "Germany",
+      19560
+     ],
+     [
+      "Japan",
+      16659
+     ],
+     [
+      "EU Institutions",
+      16324
+     ],
+     [
+      "Canada",
+      16304
+     ],
+     [
+      "International Development Association",
+      15790
+     ],
+     [
+      "France",
+      15005
+     ],
+     [
+      "Switzerland",
+      14527
+     ],
+     [
+      "United Kingdom",
+      11730
+     ],
+     [
+      "International Labour Organisation",
+      10602
+     ],
+     [
+      "Spain",
+      9328
+     ],
+     [
+      "UNICEF",
+      8802
+     ]
+    ]
+   },
+   "AgencyName": {
+    "distinct": 466,
+    "top": [
+     [
+      "Agency for International Development",
+      30577
+     ],
+     [
+      "Ministry of Foreign Affairs",
+      15941
+     ],
+     [
+      "IDA",
+      15790
+     ],
+     [
+      "Japanese International Co-operation Agency",
+      13402
+     ],
+     [
+      "Global Affairs Canada",
+      12140
+     ],
+     [
+      "European Commission",
+      11505
+     ],
+     [
+      "Swiss Agency for Development and Co-operation",
+      10286
+     ],
+     [
+      "Federal Ministry for Economic Cooperation and Development",
+      9825
+     ],
+     [
+      "UNICEF",
+      8802
+     ],
+     [
+      "Regular Budget",
+      8502
+     ],
+     [
+      "Australian Government",
+      6923
+     ],
+     [
+      "WHO Assessed contributions",
+      6231
+     ]
+    ]
+   },
+   "RecipientName": {
+    "distinct": 166,
+    "top": [
+     [
+      "Bilateral, unspecified",
+      40931
+     ],
+     [
+      "India",
+      7924
+     ],
+     [
+      "Kenya",
+      5453
+     ],
+     [
+      "Ethiopia",
+      5113
+     ],
+     [
+      "Bangladesh",
+      4914
+     ],
+     [
+      "China (People's Republic of)",
+      4717
+     ],
+     [
+      "Indonesia",
+      4665
+     ],
+     [
+      "Viet Nam",
+      4403
+     ],
+     [
+      "Tanzania",
+      4348
+     ],
+     [
+      "Africa, regional",
+      4334
+     ],
+     [
+      "Uganda",
+      4247
+     ],
+     [
+      "Nigeria",
+      4132
+     ]
+    ]
+   },
+   "RegionName": {
+    "distinct": 17,
+    "top": [
+     [
+      "South of Sahara",
+      100773
+     ],
+     [
+      "South & Central Asia",
+      42055
+     ],
+     [
+      "Regional and Unspecified",
+      38032
+     ],
+     [
+      "Far East Asia",
+      28465
+     ],
+     [
+      "Caribbean & Central America",
+      20629
+     ],
+     [
+      "South America",
+      19091
+     ],
+     [
+      "Europe",
+      17368
+     ],
+     [
+      "Middle East",
+      15142
+     ],
+     [
+      "North of Sahara",
+      9724
+     ],
+     [
+      "Oceania",
+      9685
+     ],
+     [
+      "Africa",
+      4311
+     ],
+     [
+      "",
+      3671
+     ]
+    ]
+   },
+   "IncomegroupName": {
+    "distinct": 7,
+    "top": [
+     [
+      "LDCs",
+      93952
+     ],
+     [
+      "LMICs",
+      76949
+     ],
+     [
+      "UMICs",
+      71463
+     ],
+     [
+      "Part I unallocated by income",
+      66434
+     ],
+     [
+      "",
+      3672
+     ],
+     [
+      "Other LICs",
+      2053
+     ],
+     [
+      "MADCTs",
+      80
+     ]
+    ]
+   },
+   "FlowName": {
+    "distinct": 5,
+    "top": [
+     [
+      "ODA Grants",
+      253545
+     ],
+     [
+      "ODA Loans",
+      29322
+     ],
+     [
+      "Other Official Flows (non Export Credit)",
+      15872
+     ],
+     [
+      "Private Development Finance",
+      15199
+     ],
+     [
+      "Equity Investment",
+      665
+     ]
+    ]
+   },
+   "Bi_Multi": {
+    "distinct": 8,
+    "top": [
+     [
+      "1",
+      198217
+     ],
+     [
+      "4",
+      82244
+     ],
+     [
+      "6",
+      15196
+     ],
+     [
+      "7",
+      9470
+     ],
+     [
+      "3",
+      5052
+     ],
+     [
+      "2",
+      2872
+     ],
+     [
+      "",
+      800
+     ],
+     [
+      "8",
+      752
+     ]
+    ]
+   },
+   "Category": {
+    "distinct": 3,
+    "top": [
+     [
+      "10",
+      283532
+     ],
+     [
+      "21",
+      15872
+     ],
+     [
+      "30",
+      15199
+     ]
+    ]
+   },
+   "Finance_T": {
+    "distinct": 23,
+    "top": [
+     [
+      "110",
+      268292
+     ],
+     [
+      "421",
+      42544
+     ],
+     [
+      "520",
+      1470
+     ],
+     [
+      "510",
+      1057
+     ],
+     [
+      "422",
+      456
+     ],
+     [
+      "210",
+      159
+     ],
+     [
+      "310",
+      139
+     ],
+     [
+      "610",
+      106
+     ],
+     [
+      "425",
+      92
+     ],
+     [
+      "431",
+      74
+     ],
+     [
+      "611",
+      65
+     ],
+     [
+      "612",
+      43
+     ]
+    ]
+   },
+   "Aid_T": {
+    "distinct": 24,
+    "top": [
+     [
+      "C01",
+      199744
+     ],
+     [
+      "D02",
+      33345
+     ],
+     [
+      "B01",
+      16604
+     ],
+     [
+      "B03",
+      14449
+     ],
+     [
+      "G01",
+      13904
+     ],
+     [
+      "D01",
+      10870
+     ],
+     [
+      "E01",
+      9335
+     ],
+     [
+      "A02",
+      5537
+     ],
+     [
+      "H01",
+      2883
+     ],
+     [
+      "B02",
+      2822
+     ],
+     [
+      "",
+      2259
+     ],
+     [
+      "E02",
+      945
+     ]
+    ]
+   },
+   "SectorName": {
+    "distinct": 51,
+    "top": [
+     [
+      "I.5.a. Government & Civil Society-general",
+      42394
+     ],
+     [
+      "I.6. Other Social Infrastructure & Services",
+      26292
+     ],
+     [
+      "I.2.b. Basic Health",
+      22287
+     ],
+     [
+      "IV.2. Other Multisector",
+      20067
+     ],
+     [
+      "III.1.a. Agriculture",
+      19546
+     ],
+     [
+      "VIII.1. Emergency Response",
+      17613
+     ],
+     [
+      "Administrative Costs of Donors",
+      15304
+     ],
+     [
+      "I.4. Water Supply & Sanitation",
+      12500
+     ],
+     [
+      "I.1.d. Post-Secondary Education",
+      12407
+     ],
+     [
+      "I.3. Population Policies/Programmes & Reproductive Health",
+      12180
+     ],
+     [
+      "IX. Unallocated / Unspecified",
+      11528
+     ],
+     [
+      "IV.1. General Environment Protection",
+      10833
+     ]
+    ]
+   },
+   "PurposeName": {
+    "distinct": 262,
+    "top": [
+     [
+      "Administrative costs (non-sector allocable)",
+      15304
+     ],
+     [
+      "Higher education",
+      11112
+     ],
+     [
+      "Material relief assistance and services",
+      11031
+     ],
+     [
+      "Multisector aid",
+      9193
+     ],
+     [
+      "Sectors not specified",
+      8858
+     ],
+     [
+      "Public sector policy and administrative management",
+      7796
+     ],
+     [
+      "Democratic participation and civil society",
+      7365
+     ],
+     [
+      "Human rights",
+      7296
+     ],
+     [
+      "Social Protection",
+      6687
+     ],
+     [
+      "Health policy and administrative management",
+      6426
+     ],
+     [
+      "Environmental policy and administrative management",
+      5557
+     ],
+     [
+      "Social mitigation of HIV/AIDS",
+      4800
+     ]
+    ]
+   },
+   "ChannelName": {
+    "distinct": 325,
+    "top": [
+     [
+      "Donor country-based NGO",
+      52539
+     ],
+     [
+      "Recipient Government",
+      47728
+     ],
+     [
+      "Central Government (donor govt.)",
+      18748
+     ],
+     [
+      "University, college or other teaching institution, research institute or think-tank",
+      18581
+     ],
+     [
+      "Developing country-based NGO",
+      13125
+     ],
+     [
+      "",
+      12246
+     ],
+     [
+      "United Nations Children’s Fund",
+      12159
+     ],
+     [
+      "Central Government (recipient govt.)",
+      11348
+     ],
+     [
+      "Private sector in provider country",
+      11255
+     ],
+     [
+      "International Labour Organisation - Assessed Contributions",
+      10510
+     ],
+     [
+      "Private sector in recipient country",
+      10462
+     ],
+     [
+      "Other",
+      10112
+     ]
+    ]
+   },
+   "CurrencyCode": {
+    "distinct": 19,
+    "top": [
+     [
+      "302",
+      170633
+     ],
+     [
+      "918",
+      61968
+     ],
+     [
+      "701",
+      16624
+     ],
+     [
+      "301",
+      16294
+     ],
+     [
+      "11",
+      15181
+     ],
+     [
+      "12",
+      12191
+     ],
+     [
+      "801",
+      6894
+     ],
+     [
+      "10",
+      4863
+     ],
+     [
+      "8",
+      4064
+     ],
+     [
+      "3",
+      2093
+     ],
+     [
+      "",
+      800
+     ],
+     [
+      "820",
+      776
+     ]
+    ]
+   },
+   "Gender": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      128615
+     ],
+     [
+      "",
+      88945
+     ],
+     [
+      "1",
+      76108
+     ],
+     [
+      "2",
+      20935
+     ]
+    ]
+   },
+   "Environment": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      138652
+     ],
+     [
+      "",
+      124266
+     ],
+     [
+      "1",
+      29701
+     ],
+     [
+      "2",
+      21984
+     ]
+    ]
+   },
+   "ClimateMitigation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      179538
+     ],
+     [
+      "",
+      111906
+     ],
+     [
+      "1",
+      16315
+     ],
+     [
+      "2",
+      6844
+     ]
+    ]
+   },
+   "ClimateAdaptation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      175454
+     ],
+     [
+      "",
+      108855
+     ],
+     [
+      "1",
+      23923
+     ],
+     [
+      "2",
+      6371
+     ]
+    ]
+   },
+   "Biodiversity": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      180538
+     ],
+     [
+      "",
+      114554
+     ],
+     [
+      "1",
+      11950
+     ],
+     [
+      "2",
+      7561
+     ]
+    ]
+   },
+   "Desertification": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      168656
+     ],
+     [
+      "0",
+      140698
+     ],
+     [
+      "1",
+      4460
+     ],
+     [
+      "2",
+      789
+     ]
+    ]
+   },
+   "DIG": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      125008
+     ],
+     [
+      "",
+      123617
+     ],
+     [
+      "2",
+      40353
+     ],
+     [
+      "1",
+      25625
+     ]
+    ]
+   },
+   "RMNCH": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      154407
+     ],
+     [
+      "",
+      138671
+     ],
+     [
+      "1",
+      11325
+     ],
+     [
+      "2",
+      10200
+     ]
+    ]
+   },
+   "Nutrition": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      176682
+     ],
+     [
+      "0",
+      111718
+     ],
+     [
+      "1",
+      22253
+     ],
+     [
+      "2",
+      3950
+     ]
+    ]
+   },
+   "Disability": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      211795
+     ],
+     [
+      "0",
+      93205
+     ],
+     [
+      "1",
+      7771
+     ],
+     [
+      "2",
+      1832
+     ]
+    ]
+   },
+   "DRR": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      177212
+     ],
+     [
+      "0",
+      129303
+     ],
+     [
+      "1",
+      4542
+     ],
+     [
+      "2",
+      3546
+     ]
+    ]
+   },
+   "Trade": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      156969
+     ],
+     [
+      "0",
+      146245
+     ],
+     [
+      "2",
+      5765
+     ],
+     [
+      "1",
+      5624
+     ]
+    ]
+   },
+   "LDCflagName": {
+    "distinct": 6,
+    "top": [
+     [
+      "",
+      310860
+     ],
+     [
+      "Estimate, based on some other methodology",
+      2534
+     ],
+     [
+      "Estimate, based on population",
+      703
+     ],
+     [
+      "Exact expenditure",
+      302
+     ],
+     [
+      "Estimate, based on geographic breakdown of fund’s expenditures",
+      174
+     ],
+     [
+      "Estimate, based on number of countries",
+      30
+     ]
+    ]
+   },
+   "InitialReport": {
+    "distinct": 5,
+    "top": [
+     [
+      "3",
+      129107
+     ],
+     [
+      "8",
+      93598
+     ],
+     [
+      "1",
+      90842
+     ],
+     [
+      "",
+      1042
+     ],
+     [
+      "2",
+      14
+     ]
+    ]
+   },
+   "SDGfocus": {
+    "distinct": 10541,
+    "top": [
+     [
+      "",
+      137733
+     ],
+     [
+      "4",
+      6863
+     ],
+     [
+      "16",
+      5625
+     ],
+     [
+      "17",
+      5212
+     ],
+     [
+      "3",
+      4059
+     ],
+     [
+      "1",
+      2967
+     ],
+     [
+      "5;16",
+      2339
+     ],
+     [
+      "3.8;3.4;3.3;3.2",
+      2227
+     ],
+     [
+      "4.7",
+      2131
+     ],
+     [
+      "2",
+      2085
+     ],
+     [
+      "8",
+      1996
+     ],
+     [
+      "1.a",
+      1909
+     ]
+    ]
+   }
+  },
+  "numeric": {
+   "USD_Commitment": {
+    "blank": 72290,
+    "non_numeric": 0,
+    "negative": 14,
+    "zero": 64149,
+    "sum": 457681.112310984,
+    "min": -749.492709,
+    "max": 3112.0
+   },
+   "USD_Disbursement": {
+    "blank": 20641,
+    "non_numeric": 0,
+    "negative": 72,
+    "zero": 41592,
+    "sum": 386133.78993800416,
+    "min": -697.0,
+    "max": 2630.836335
+   },
+   "USD_Received": {
+    "blank": 218891,
+    "non_numeric": 0,
+    "negative": 0,
+    "zero": 61962,
+    "sum": 68863.32486200033,
+    "min": 0.0,
+    "max": 850.822111
+   },
+   "USD_Commitment_Defl": {
+    "blank": 72290,
+    "non_numeric": 0,
+    "negative": 14,
+    "zero": 64147,
+    "sum": 508145.29632303806,
+    "min": -892.101568,
+    "max": 3454.79836
+   },
+   "USD_Disbursement_Defl": {
+    "blank": 20641,
+    "non_numeric": 0,
+    "negative": 72,
+    "zero": 41590,
+    "sum": 429794.22915901773,
+    "min": -755.049047,
+    "max": 3001.820185
+   },
+   "USD_GrantEquiv": {
+    "blank": 130535,
+    "non_numeric": 0,
+    "negative": 3961,
+    "zero": 127,
+    "sum": 197086.3932169912,
+    "min": -697.0,
+    "max": 2630.836335
+   }
+  },
+  "date_shapes": {
+   "CommitmentDate": [
+    [
+     "9999-99-99",
+     295829
+    ],
+    [
+     "<blank>",
+     18774
+    ]
+   ],
+   "ExpectedStartDate": [
+    [
+     "9999-99-99",
+     163915
+    ],
+    [
+     "<blank>",
+     150688
+    ]
+   ],
+   "CompletionDate": [
+    [
+     "9999-99-99",
+     170887
+    ],
+    [
+     "<blank>",
+     143716
+    ]
+   ]
+  },
+  "mena": {
+   "rows": 24866,
+   "bi_multi_2": 0,
+   "recipients": [
+    [
+     "Morocco",
+     2801
+    ],
+    [
+     "Lebanon",
+     2623
+    ],
+    [
+     "Egypt",
+     2587
+    ],
+    [
+     "West Bank and Gaza Strip",
+     2566
+    ],
+    [
+     "Tunisia",
+     2398
+    ],
+    [
+     "Jordan",
+     2294
+    ],
+    [
+     "Syrian Arab Republic",
+     1852
+    ],
+    [
+     "Iraq",
+     1745
+    ],
+    [
+     "Yemen",
+     1719
+    ],
+    [
+     "Middle East, regional",
+     1696
+    ],
+    [
+     "Algeria",
+     840
+    ],
+    [
+     "Iran",
+     647
+    ],
+    [
+     "Libya",
+     634
+    ],
+    [
+     "North of Sahara, regional",
+     464
+    ]
+   ],
+   "donors": [
+    [
+     "United States",
+     3044
+    ],
+    [
+     "France",
+     2178
+    ],
+    [
+     "Germany",
+     2029
+    ],
+    [
+     "EU Institutions",
+     1695
+    ],
+    [
+     "Switzerland",
+     1285
+    ],
+    [
+     "Japan",
+     1139
+    ],
+    [
+     "Spain",
+     1060
+    ],
+    [
+     "Canada",
+     1045
+    ],
+    [
+     "Italy",
+     931
+    ],
+    [
+     "International Labour Organisation",
+     896
+    ]
+   ],
+   "flows": [
+    [
+     "ODA Grants",
+     20615
+    ],
+    [
+     "ODA Loans",
+     2242
+    ],
+    [
+     "Other Official Flows (non Export Credit)",
+     1214
+    ],
+    [
+     "Private Development Finance",
+     768
+    ],
+    [
+     "Equity Investment",
+     27
+    ]
+   ],
+   "nums": {
+    "USD_Commitment": {
+     "blank": 5356,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 5074,
+     "sum": 42119.175268000356,
+     "min": 0.0,
+     "max": 1591.662678
+    },
+    "USD_Disbursement": {
+     "blank": 1202,
+     "non_numeric": 0,
+     "negative": 6,
+     "zero": 3520,
+     "sum": 38828.68832200053,
+     "min": -0.00659,
+     "max": 1591.662678
+    },
+    "USD_Received": {
+     "blank": 17114,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 5166,
+     "sum": 6532.3081679999705,
+     "min": 0.0,
+     "max": 142.380648
+    },
+    "USD_Commitment_Defl": {
+     "blank": 5356,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 5074,
+     "sum": 49676.7685559996,
+     "min": 0.0,
+     "max": 2305.250071
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 1202,
+     "non_numeric": 0,
+     "negative": 6,
+     "zero": 3520,
+     "sum": 45503.863296999545,
+     "min": -0.007316,
+     "max": 2305.250071
+    },
+    "USD_GrantEquiv": {
+     "blank": 8812,
+     "non_numeric": 0,
+     "negative": 298,
+     "zero": 25,
+     "sum": 25930.776120000086,
+     "min": -16.118519,
+     "max": 1591.662678
+    }
+   },
+   "sectors": [
+    [
+     "I.5.a. Government & Civil Society-general",
+     3463
+    ],
+    [
+     "VIII.1. Emergency Response",
+     3128
+    ],
+    [
+     "I.6. Other Social Infrastructure & Services",
+     1919
+    ],
+    [
+     "I.1.d. Post-Secondary Education",
+     1620
+    ],
+    [
+     "IV.2. Other Multisector",
+     1408
+    ],
+    [
+     "I.2.b. Basic Health",
+     1304
+    ],
+    [
+     "I.4. Water Supply & Sanitation",
+     1142
+    ],
+    [
+     "Administrative Costs of Donors",
+     1051
+    ],
+    [
+     "I.5.b. Conflict, Peace & Security",
+     955
+    ],
+    [
+     "III.1.a. Agriculture",
+     894
+    ]
+   ],
+   "donors_distinct": 111
+  },
+  "tunisia": {
+   "rows": 2406,
+   "nums": {
+    "USD_Commitment": {
+     "blank": 631,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 546,
+     "sum": 3377.0505690000064,
+     "min": 0.0,
+     "max": 227.920228
+    },
+    "USD_Disbursement": {
+     "blank": 227,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 361,
+     "sum": 2553.2882890000024,
+     "min": 0.0,
+     "max": 208.547509
+    },
+    "USD_Received": {
+     "blank": 1584,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 464,
+     "sum": 1221.6875690000008,
+     "min": 0.0,
+     "max": 70.337323
+    },
+    "USD_Commitment_Defl": {
+     "blank": 631,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 546,
+     "sum": 3765.694050000006,
+     "min": 0.0,
+     "max": 253.026488
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 227,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 361,
+     "sum": 2824.6676059999936,
+     "min": 0.0,
+     "max": 231.519792
+    },
+    "USD_GrantEquiv": {
+     "blank": 958,
+     "non_numeric": 0,
+     "negative": 32,
+     "zero": 2,
+     "sum": 944.8669559999985,
+     "min": -16.118519,
+     "max": 91.168091
+    }
+   }
+  }
+ },
+ {
+  "file": "CRS 2021 data.txt",
+  "rows": 399867,
+  "malformed": 0,
+  "exact_duplicates": 80,
+  "dup_crsid": 162089,
+  "nul_bytes": {
+   "lines": 0,
+   "chars": 0
+  },
+  "blank_rate": {
+   "Year": 0.0,
+   "DonorCode": 0.0,
+   "DEDonorcode": 0.0,
+   "DonorName": 0.0,
+   "AgencyCode": 0.0022,
+   "AgencyName": 0.0022,
+   "CrsID": 0.0005,
+   "ProjectNumber": 0.08,
+   "InitialReport": 0.0027,
+   "RecipientCode": 0.0,
+   "DERecipientcode": 0.0,
+   "RecipientName": 0.0,
+   "RegionCode": 0.0096,
+   "DERegioncode": 0.0,
+   "RegionName": 0.0096,
+   "IncomegroupCode": 0.0096,
+   "DEIncomegroupCode": 0.0096,
+   "IncomegroupName": 0.0096,
+   "FlowCode": 0.0,
+   "FlowName": 0.0,
+   "Bi_Multi": 0.0022,
+   "Category": 0.0,
+   "Finance_T": 0.0,
+   "Aid_T": 0.0217,
+   "USD_Commitment": 0.2906,
+   "USD_Disbursement": 0.0408,
+   "USD_Received": 0.6775,
+   "USD_Commitment_Defl": 0.2906,
+   "USD_Disbursement_Defl": 0.0408,
+   "USD_Received_Defl": 0.6775,
+   "USD_Adjustment": 0.958,
+   "USD_Adjustment_Defl": 0.958,
+   "USD_AmountUntied": 0.6125,
+   "USD_AmountPartialTied": 0.8469,
+   "USD_AmountTied": 0.7103,
+   "USD_AmountUntied_Defl": 0.6125,
+   "USD_AmountPartialTied_Defl": 0.8469,
+   "USD_Amounttied_Defl": 0.7103,
+   "USD_IRTC": 0.9996,
+   "USD_Expert_Commitment": 0.9984,
+   "USD_Expert_Extended": 0.9985,
+   "USD_Export_Credit": 1.0,
+   "CurrencyCode": 0.0022,
+   "Commitment_National": 0.2906,
+   "Disbursement_National": 0.0408,
+   "GrantEquiv": 0.4048,
+   "USD_GrantEquiv": 0.4048,
+   "USD_GrantEquiv_Defl": 0.4048,
+   "ShortDescription": 0.0161,
+   "ProjectTitle": 0.0217,
+   "PurposeCode": 0.0,
+   "PurposeName": 0.0,
+   "SectorCode": 0.0022,
+   "SectorName": 0.0022,
+   "ChannelCode": 0.0109,
+   "ChannelName": 0.0273,
+   "ChannelReportedName": 0.1039,
+   "ParentChannelCode": 0.0109,
+   "Geography": 0.8611,
+   "LDCflag": 0.9909,
+   "LDCflagName": 0.9909,
+   "ExpectedStartDate": 0.3871,
+   "CompletionDate": 0.3654,
+   "LongDescription": 0.1227,
+   "SDGfocus": 0.443,
+   "Keywords": 0.9364,
+   "Gender": 0.2147,
+   "Environment": 0.324,
+   "DIG": 0.3252,
+   "Trade": 1.0,
+   "RMNCH": 0.3508,
+   "DRR": 0.4104,
+   "Nutrition": 0.4503,
+   "Disability": 0.7168,
+   "FTC": 0.8331,
+   "PBA": 0.9789,
+   "InvestmentProject": 0.9451,
+   "BlendedFinanceType": 0.9869,
+   "Biodiversity": 0.3085,
+   "ClimateMitigation": 0.2912,
+   "ClimateAdaptation": 0.2922,
+   "Desertification": 0.6193,
+   "CommitmentDate": 0.0767,
+   "TypeRepayment": 0.9801,
+   "NumberRepayment": 0.98,
+   "Interest1": 0.977,
+   "Interest2": 0.9888,
+   "Repaydate1": 0.9809,
+   "Repaydate2": 0.9809,
+   "USD_Interest": 0.8888,
+   "USD_Outstanding": 0.9287,
+   "USD_Arrears_Principal": 0.9761,
+   "USD_Arrears_Interest": 0.9761,
+   "BudgetIdent": 0.0027,
+   "CapitalExpend": 0.9997,
+   "PSIflag": 0.9822,
+   "PSIflagName": 0.9822,
+   "PSIAddType": 0.9899,
+   "PSIAddDesc": 0.994,
+   "PSIAddDevObj": 0.9923,
+   "USD_PSI_GrEq_Memo": 1.0,
+   "USD_PSI_GrEq_Memo_Defl": 1.0
+  },
+  "leading_trailing_spaces": {
+   "ProjectNumber": 824,
+   "AgencyName": 741,
+   "CrsID": 459,
+   "LongDescription": 409,
+   "ProjectTitle": 75,
+   "Geography": 57,
+   "ShortDescription": 56,
+   "ChannelReportedName": 33,
+   "PSIAddDevObj": 28,
+   "PSIAddDesc": 19
+  },
+  "categorical": {
+   "Year": {
+    "distinct": 1,
+    "top": [
+     [
+      "2021",
+      399867
+     ]
+    ]
+   },
+   "DonorName": {
+    "distinct": 156,
+    "top": [
+     [
+      "United States",
+      118134
+     ],
+     [
+      "Germany",
+      19370
+     ],
+     [
+      "Japan",
+      17979
+     ],
+     [
+      "International Development Association",
+      16786
+     ],
+     [
+      "EU Institutions",
+      16551
+     ],
+     [
+      "France",
+      15754
+     ],
+     [
+      "Canada",
+      15164
+     ],
+     [
+      "Switzerland",
+      14963
+     ],
+     [
+      "United Kingdom",
+      12380
+     ],
+     [
+      "Spain",
+      10408
+     ],
+     [
+      "Australia",
+      9281
+     ],
+     [
+      "UNICEF",
+      9086
+     ]
+    ]
+   },
+   "AgencyName": {
+    "distinct": 470,
+    "top": [
+     [
+      "State Department",
+      75584
+     ],
+     [
+      "Agency for International Development",
+      29836
+     ],
+     [
+      "IDA",
+      16786
+     ],
+     [
+      "Ministry of Foreign Affairs",
+      16235
+     ],
+     [
+      "Japanese International Co-operation Agency",
+      14640
+     ],
+     [
+      "European Commission",
+      12213
+     ],
+     [
+      "Global Affairs Canada",
+      12027
+     ],
+     [
+      "Federal Ministry for Economic Cooperation and Development",
+      11235
+     ],
+     [
+      "Swiss Agency for Development and Co-operation",
+      10876
+     ],
+     [
+      "Australian Government",
+      9281
+     ],
+     [
+      "UNICEF",
+      9086
+     ],
+     [
+      "UNAIDS",
+      6610
+     ]
+    ]
+   },
+   "RecipientName": {
+    "distinct": 167,
+    "top": [
+     [
+      "Bilateral, unspecified",
+      50534
+     ],
+     [
+      "Colombia",
+      9006
+     ],
+     [
+      "India",
+      8551
+     ],
+     [
+      "Guatemala",
+      7743
+     ],
+     [
+      "Kenya",
+      6584
+     ],
+     [
+      "Peru",
+      6555
+     ],
+     [
+      "Honduras",
+      6013
+     ],
+     [
+      "Ethiopia",
+      5812
+     ],
+     [
+      "Viet Nam",
+      5624
+     ],
+     [
+      "Mexico",
+      5403
+     ],
+     [
+      "Indonesia",
+      5232
+     ],
+     [
+      "Bangladesh",
+      5208
+     ]
+    ]
+   },
+   "RegionName": {
+    "distinct": 17,
+    "top": [
+     [
+      "South of Sahara",
+      118106
+     ],
+     [
+      "South & Central Asia",
+      49487
+     ],
+     [
+      "Regional and Unspecified",
+      47543
+     ],
+     [
+      "Caribbean & Central America",
+      44979
+     ],
+     [
+      "Far East Asia",
+      33922
+     ],
+     [
+      "South America",
+      29256
+     ],
+     [
+      "Europe",
+      24032
+     ],
+     [
+      "Middle East",
+      16866
+     ],
+     [
+      "North of Sahara",
+      11042
+     ],
+     [
+      "Oceania",
+      9732
+     ],
+     [
+      "Africa",
+      4707
+     ],
+     [
+      "",
+      3832
+     ]
+    ]
+   },
+   "IncomegroupName": {
+    "distinct": 7,
+    "top": [
+     [
+      "UMICs",
+      113527
+     ],
+     [
+      "LDCs",
+      106926
+     ],
+     [
+      "LMICs",
+      94198
+     ],
+     [
+      "Part I unallocated by income",
+      79183
+     ],
+     [
+      "",
+      3833
+     ],
+     [
+      "Other LICs",
+      2128
+     ],
+     [
+      "MADCTs",
+      72
+     ]
+    ]
+   },
+   "FlowName": {
+    "distinct": 5,
+    "top": [
+     [
+      "ODA Grants",
+      337510
+     ],
+     [
+      "ODA Loans",
+      29487
+     ],
+     [
+      "Other Official Flows (non Export Credit)",
+      16931
+     ],
+     [
+      "Private Development Finance",
+      15214
+     ],
+     [
+      "Equity Investment",
+      725
+     ]
+    ]
+   },
+   "Bi_Multi": {
+    "distinct": 8,
+    "top": [
+     [
+      "1",
+      283423
+     ],
+     [
+      "4",
+      84211
+     ],
+     [
+      "6",
+      15210
+     ],
+     [
+      "7",
+      7396
+     ],
+     [
+      "3",
+      5274
+     ],
+     [
+      "2",
+      2957
+     ],
+     [
+      "",
+      876
+     ],
+     [
+      "8",
+      520
+     ]
+    ]
+   },
+   "Category": {
+    "distinct": 3,
+    "top": [
+     [
+      "10",
+      367722
+     ],
+     [
+      "21",
+      16931
+     ],
+     [
+      "30",
+      15214
+     ]
+    ]
+   },
+   "Finance_T": {
+    "distinct": 24,
+    "top": [
+     [
+      "110",
+      352216
+     ],
+     [
+      "421",
+      43432
+     ],
+     [
+      "520",
+      1634
+     ],
+     [
+      "510",
+      1365
+     ],
+     [
+      "422",
+      405
+     ],
+     [
+      "210",
+      191
+     ],
+     [
+      "610",
+      146
+     ],
+     [
+      "310",
+      145
+     ],
+     [
+      "611",
+      77
+     ],
+     [
+      "425",
+      59
+     ],
+     [
+      "431",
+      56
+     ],
+     [
+      "612",
+      36
+     ]
+    ]
+   },
+   "Aid_T": {
+    "distinct": 25,
+    "top": [
+     [
+      "C01",
+      274862
+     ],
+     [
+      "G01",
+      28267
+     ],
+     [
+      "D02",
+      25566
+     ],
+     [
+      "B01",
+      15209
+     ],
+     [
+      "B03",
+      12847
+     ],
+     [
+      "D01",
+      9320
+     ],
+     [
+      "",
+      8673
+     ],
+     [
+      "E01",
+      7316
+     ],
+     [
+      "A02",
+      5469
+     ],
+     [
+      "H01",
+      3063
+     ],
+     [
+      "B02",
+      1785
+     ],
+     [
+      "B032",
+      1694
+     ]
+    ]
+   },
+   "SectorName": {
+    "distinct": 50,
+    "top": [
+     [
+      "I.5.a. Government & Civil Society-general",
+      58346
+     ],
+     [
+      "I.6. Other Social Infrastructure & Services",
+      39938
+     ],
+     [
+      "Administrative Costs of Donors",
+      29516
+     ],
+     [
+      "I.2.b. Basic Health",
+      25928
+     ],
+     [
+      "I.5.b. Conflict, Peace & Security",
+      24144
+     ],
+     [
+      "IV.2. Other Multisector",
+      22299
+     ],
+     [
+      "III.1.a. Agriculture",
+      20372
+     ],
+     [
+      "VIII.1. Emergency Response",
+      19757
+     ],
+     [
+      "I.3. Population Policies/Programmes & Reproductive Health",
+      17923
+     ],
+     [
+      "I.2.a. Health, General",
+      15040
+     ],
+     [
+      "I.4. Water Supply & Sanitation",
+      13354
+     ],
+     [
+      "IX. Unallocated / Unspecified",
+      11830
+     ]
+    ]
+   },
+   "PurposeName": {
+    "distinct": 265,
+    "top": [
+     [
+      "Administrative costs (non-sector allocable)",
+      29515
+     ],
+     [
+      "Security system management and reform",
+      18440
+     ],
+     [
+      "Legal and judicial development",
+      14691
+     ],
+     [
+      "Narcotics control",
+      13505
+     ],
+     [
+      "Material relief assistance and services",
+      13175
+     ],
+     [
+      "Health policy and administrative management",
+      11562
+     ],
+     [
+      "Multisector aid",
+      10979
+     ],
+     [
+      "Democratic participation and civil society",
+      10443
+     ],
+     [
+      "STD control including HIV/AIDS",
+      9784
+     ],
+     [
+      "Higher education",
+      9751
+     ],
+     [
+      "Sectors not specified",
+      9196
+     ],
+     [
+      "Human rights",
+      7797
+     ]
+    ]
+   },
+   "ChannelName": {
+    "distinct": 328,
+    "top": [
+     [
+      "Donor country-based NGO",
+      57048
+     ],
+     [
+      "Private sector in recipient country",
+      51995
+     ],
+     [
+      "Recipient Government",
+      49099
+     ],
+     [
+      "Private sector in provider country",
+      33645
+     ],
+     [
+      "Central Government (donor govt.)",
+      25994
+     ],
+     [
+      "University, college or other teaching institution, research institute or think-tank",
+      19089
+     ],
+     [
+      "Developing country-based NGO",
+      16659
+     ],
+     [
+      "Central Government (recipient govt.)",
+      12322
+     ],
+     [
+      "United Nations Children’s Fund",
+      12276
+     ],
+     [
+      "",
+      10936
+     ],
+     [
+      "Other",
+      10500
+     ],
+     [
+      "International NGO",
+      9046
+     ]
+    ]
+   },
+   "CurrencyCode": {
+    "distinct": 19,
+    "top": [
+     [
+      "302",
+      247501
+     ],
+     [
+      "918",
+      64928
+     ],
+     [
+      "701",
+      17958
+     ],
+     [
+      "11",
+      15411
+     ],
+     [
+      "301",
+      15155
+     ],
+     [
+      "12",
+      12971
+     ],
+     [
+      "801",
+      9287
+     ],
+     [
+      "10",
+      6406
+     ],
+     [
+      "8",
+      4203
+     ],
+     [
+      "3",
+      2050
+     ],
+     [
+      "",
+      876
+     ],
+     [
+      "820",
+      758
+     ]
+    ]
+   },
+   "Gender": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      207516
+     ],
+     [
+      "",
+      85858
+     ],
+     [
+      "1",
+      84561
+     ],
+     [
+      "2",
+      21932
+     ]
+    ]
+   },
+   "Environment": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      211553
+     ],
+     [
+      "",
+      129551
+     ],
+     [
+      "1",
+      35047
+     ],
+     [
+      "2",
+      23716
+     ]
+    ]
+   },
+   "ClimateMitigation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      257680
+     ],
+     [
+      "",
+      116443
+     ],
+     [
+      "1",
+      18255
+     ],
+     [
+      "2",
+      7489
+     ]
+    ]
+   },
+   "ClimateAdaptation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      250039
+     ],
+     [
+      "",
+      116858
+     ],
+     [
+      "1",
+      26763
+     ],
+     [
+      "2",
+      6207
+     ]
+    ]
+   },
+   "Biodiversity": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      257204
+     ],
+     [
+      "",
+      123366
+     ],
+     [
+      "1",
+      12128
+     ],
+     [
+      "2",
+      7169
+     ]
+    ]
+   },
+   "Desertification": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      247645
+     ],
+     [
+      "0",
+      146246
+     ],
+     [
+      "1",
+      5094
+     ],
+     [
+      "2",
+      882
+     ]
+    ]
+   },
+   "DIG": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      167699
+     ],
+     [
+      "",
+      130019
+     ],
+     [
+      "2",
+      73274
+     ],
+     [
+      "1",
+      28875
+     ]
+    ]
+   },
+   "RMNCH": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      235846
+     ],
+     [
+      "",
+      140266
+     ],
+     [
+      "1",
+      12841
+     ],
+     [
+      "2",
+      10914
+     ]
+    ]
+   },
+   "Nutrition": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      198263
+     ],
+     [
+      "",
+      180066
+     ],
+     [
+      "1",
+      17416
+     ],
+     [
+      "2",
+      4122
+     ]
+    ]
+   },
+   "Disability": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      286608
+     ],
+     [
+      "0",
+      102354
+     ],
+     [
+      "1",
+      8865
+     ],
+     [
+      "2",
+      2040
+     ]
+    ]
+   },
+   "DRR": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      226385
+     ],
+     [
+      "",
+      164087
+     ],
+     [
+      "1",
+      5748
+     ],
+     [
+      "2",
+      3647
+     ]
+    ]
+   },
+   "Trade": {
+    "distinct": 1,
+    "top": [
+     [
+      "",
+      399867
+     ]
+    ]
+   },
+   "LDCflagName": {
+    "distinct": 6,
+    "top": [
+     [
+      "",
+      396217
+     ],
+     [
+      "Estimate, based on some other methodology",
+      2028
+     ],
+     [
+      "Estimate, based on population",
+      704
+     ],
+     [
+      "Exact expenditure",
+      520
+     ],
+     [
+      "Estimate, based on geographic breakdown of fund’s expenditures",
+      374
+     ],
+     [
+      "Estimate, based on number of countries",
+      24
+     ]
+    ]
+   },
+   "InitialReport": {
+    "distinct": 5,
+    "top": [
+     [
+      "3",
+      170297
+     ],
+     [
+      "1",
+      125302
+     ],
+     [
+      "8",
+      103154
+     ],
+     [
+      "",
+      1094
+     ],
+     [
+      "2",
+      20
+     ]
+    ]
+   },
+   "SDGfocus": {
+    "distinct": 12073,
+    "top": [
+     [
+      "",
+      177128
+     ],
+     [
+      "9.b;9.5;9.1;17.11;15",
+      9937
+     ],
+     [
+      "3.3",
+      8029
+     ],
+     [
+      "17",
+      7835
+     ],
+     [
+      "4",
+      6258
+     ],
+     [
+      "16",
+      5529
+     ],
+     [
+      "3",
+      4517
+     ],
+     [
+      "9.5;3.8;3.7",
+      3850
+     ],
+     [
+      "9",
+      3032
+     ],
+     [
+      "4.3",
+      2900
+     ],
+     [
+      "1",
+      2782
+     ],
+     [
+      "8",
+      2742
+     ]
+    ]
+   }
+  },
+  "numeric": {
+   "USD_Commitment": {
+    "blank": 116187,
+    "non_numeric": 0,
+    "negative": 21,
+    "zero": 79315,
+    "sum": 451689.7541629991,
+    "min": -946.28703,
+    "max": 5000.0
+   },
+   "USD_Disbursement": {
+    "blank": 16309,
+    "non_numeric": 0,
+    "negative": 41,
+    "zero": 78860,
+    "sum": 412690.2014889959,
+    "min": -92.744,
+    "max": 5000.0
+   },
+   "USD_Received": {
+    "blank": 270897,
+    "non_numeric": 0,
+    "negative": 0,
+    "zero": 91318,
+    "sum": 87385.99622700001,
+    "min": 0.0,
+    "max": 1047.504442
+   },
+   "USD_Commitment_Defl": {
+    "blank": 116187,
+    "non_numeric": 0,
+    "negative": 21,
+    "zero": 79314,
+    "sum": 474537.79059906054,
+    "min": -1077.188875,
+    "max": 5220.484882
+   },
+   "USD_Disbursement_Defl": {
+    "blank": 16309,
+    "non_numeric": 0,
+    "negative": 41,
+    "zero": 78859,
+    "sum": 433124.1348520855,
+    "min": -96.83373,
+    "max": 5291.579958
+   },
+   "USD_GrantEquiv": {
+    "blank": 161881,
+    "non_numeric": 0,
+    "negative": 7147,
+    "zero": 627,
+    "sum": 224244.2154169974,
+    "min": -111.793992,
+    "max": 5000.0
+   }
+  },
+  "date_shapes": {
+   "CommitmentDate": [
+    [
+     "9999-99-99",
+     369182
+    ],
+    [
+     "<blank>",
+     30685
+    ]
+   ],
+   "ExpectedStartDate": [
+    [
+     "9999-99-99",
+     245067
+    ],
+    [
+     "<blank>",
+     154800
+    ]
+   ],
+   "CompletionDate": [
+    [
+     "9999-99-99",
+     253740
+    ],
+    [
+     "<blank>",
+     146127
+    ]
+   ]
+  },
+  "mena": {
+   "rows": 27908,
+   "bi_multi_2": 0,
+   "recipients": [
+    [
+     "Lebanon",
+     3324
+    ],
+    [
+     "Morocco",
+     3110
+    ],
+    [
+     "Tunisia",
+     2986
+    ],
+    [
+     "Egypt",
+     2777
+    ],
+    [
+     "West Bank and Gaza Strip",
+     2759
+    ],
+    [
+     "Jordan",
+     2432
+    ],
+    [
+     "Iraq",
+     2022
+    ],
+    [
+     "Syrian Arab Republic",
+     1967
+    ],
+    [
+     "Yemen",
+     1886
+    ],
+    [
+     "Middle East, regional",
+     1830
+    ],
+    [
+     "Algeria",
+     898
+    ],
+    [
+     "Libya",
+     796
+    ],
+    [
+     "Iran",
+     646
+    ],
+    [
+     "North of Sahara, regional",
+     475
+    ]
+   ],
+   "donors": [
+    [
+     "United States",
+     5355
+    ],
+    [
+     "France",
+     2253
+    ],
+    [
+     "Germany",
+     1877
+    ],
+    [
+     "EU Institutions",
+     1823
+    ],
+    [
+     "Switzerland",
+     1375
+    ],
+    [
+     "Japan",
+     1327
+    ],
+    [
+     "Spain",
+     1135
+    ],
+    [
+     "World Health Organisation",
+     1084
+    ],
+    [
+     "Canada",
+     1006
+    ],
+    [
+     "Italy",
+     944
+    ]
+   ],
+   "flows": [
+    [
+     "ODA Grants",
+     23814
+    ],
+    [
+     "ODA Loans",
+     2207
+    ],
+    [
+     "Other Official Flows (non Export Credit)",
+     1306
+    ],
+    [
+     "Private Development Finance",
+     550
+    ],
+    [
+     "Equity Investment",
+     31
+    ]
+   ],
+   "nums": {
+    "USD_Commitment": {
+     "blank": 5746,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 7062,
+     "sum": 47183.99980000005,
+     "min": 0.0,
+     "max": 5000.0
+    },
+    "USD_Disbursement": {
+     "blank": 764,
+     "non_numeric": 0,
+     "negative": 1,
+     "zero": 5075,
+     "sum": 46147.9357930004,
+     "min": -2.305458,
+     "max": 5000.0
+    },
+    "USD_Received": {
+     "blank": 18048,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 7092,
+     "sum": 9375.35131000001,
+     "min": 0.0,
+     "max": 903.892352
+    },
+    "USD_Commitment_Defl": {
+     "blank": 5746,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 7062,
+     "sum": 51853.893767000016,
+     "min": 0.0,
+     "max": 5220.484882
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 764,
+     "non_numeric": 0,
+     "negative": 1,
+     "zero": 5075,
+     "sum": 50739.45435299987,
+     "min": -2.407122,
+     "max": 5220.484882
+    },
+    "USD_GrantEquiv": {
+     "blank": 9861,
+     "non_numeric": 0,
+     "negative": 407,
+     "zero": 66,
+     "sum": 31912.28906600008,
+     "min": -26.180227,
+     "max": 5000.0
+    }
+   },
+   "sectors": [
+    [
+     "I.5.a. Government & Civil Society-general",
+     4062
+    ],
+    [
+     "VIII.1. Emergency Response",
+     3469
+    ],
+    [
+     "I.6. Other Social Infrastructure & Services",
+     1957
+    ],
+    [
+     "Administrative Costs of Donors",
+     1797
+    ],
+    [
+     "I.2.b. Basic Health",
+     1722
+    ],
+    [
+     "I.5.b. Conflict, Peace & Security",
+     1619
+    ],
+    [
+     "IV.2. Other Multisector",
+     1579
+    ],
+    [
+     "I.4. Water Supply & Sanitation",
+     1300
+    ],
+    [
+     "I.1.d. Post-Secondary Education",
+     1256
+    ],
+    [
+     "III.1.a. Agriculture",
+     923
+    ]
+   ],
+   "donors_distinct": 112
+  },
+  "tunisia": {
+   "rows": 2997,
+   "nums": {
+    "USD_Commitment": {
+     "blank": 811,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 906,
+     "sum": 2532.055927000011,
+     "min": 0.0,
+     "max": 354.777673
+    },
+    "USD_Disbursement": {
+     "blank": 118,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 714,
+     "sum": 2577.839678000009,
+     "min": 0.0,
+     "max": 354.777673
+    },
+    "USD_Received": {
+     "blank": 2075,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 505,
+     "sum": 1714.5548879999978,
+     "min": 0.0,
+     "max": 304.712161
+    },
+    "USD_Commitment_Defl": {
+     "blank": 811,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 906,
+     "sum": 2658.186462000004,
+     "min": 0.0,
+     "max": 372.705763
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 118,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 714,
+     "sum": 2686.6157700000017,
+     "min": 0.0,
+     "max": 372.705763
+    },
+    "USD_GrantEquiv": {
+     "blank": 1163,
+     "non_numeric": 0,
+     "negative": 36,
+     "zero": 4,
+     "sum": 1145.563419000002,
+     "min": -23.422422,
+     "max": 226.195868
+    }
+   }
+  }
+ },
+ {
+  "file": "CRS 2022 data.txt",
+  "rows": 373060,
+  "malformed": 0,
+  "exact_duplicates": 244,
+  "dup_crsid": 165820,
+  "nul_bytes": {
+   "lines": 0,
+   "chars": 0
+  },
+  "blank_rate": {
+   "Year": 0.0,
+   "DonorCode": 0.0,
+   "DEDonorcode": 0.0,
+   "DonorName": 0.0,
+   "AgencyCode": 0.0024,
+   "AgencyName": 0.0024,
+   "CrsID": 0.0005,
+   "ProjectNumber": 0.0876,
+   "InitialReport": 0.0028,
+   "RecipientCode": 0.0,
+   "DERecipientcode": 0.0,
+   "RecipientName": 0.0,
+   "RegionCode": 0.0108,
+   "DERegioncode": 0.0,
+   "RegionName": 0.0108,
+   "IncomegroupCode": 0.0108,
+   "DEIncomegroupCode": 0.0108,
+   "IncomegroupName": 0.0108,
+   "FlowCode": 0.0,
+   "FlowName": 0.0,
+   "Bi_Multi": 0.0024,
+   "Category": 0.0,
+   "Finance_T": 0.0,
+   "Aid_T": 0.0046,
+   "USD_Commitment": 0.2777,
+   "USD_Disbursement": 0.0731,
+   "USD_Received": 0.6591,
+   "USD_Commitment_Defl": 0.2777,
+   "USD_Disbursement_Defl": 0.0731,
+   "USD_Received_Defl": 0.6591,
+   "USD_Adjustment": 0.9724,
+   "USD_Adjustment_Defl": 0.9724,
+   "USD_AmountUntied": 0.6303,
+   "USD_AmountPartialTied": 0.881,
+   "USD_AmountTied": 0.7448,
+   "USD_AmountUntied_Defl": 0.6303,
+   "USD_AmountPartialTied_Defl": 0.881,
+   "USD_Amounttied_Defl": 0.7448,
+   "USD_IRTC": 0.9995,
+   "USD_Expert_Commitment": 0.9963,
+   "USD_Expert_Extended": 0.9963,
+   "USD_Export_Credit": 1.0,
+   "CurrencyCode": 0.0024,
+   "Commitment_National": 0.2777,
+   "Disbursement_National": 0.0731,
+   "GrantEquiv": 0.4157,
+   "USD_GrantEquiv": 0.4157,
+   "USD_GrantEquiv_Defl": 0.4157,
+   "ShortDescription": 0.016,
+   "ProjectTitle": 0.0204,
+   "PurposeCode": 0.0,
+   "PurposeName": 0.0,
+   "SectorCode": 0.0024,
+   "SectorName": 0.0024,
+   "ChannelCode": 0.0369,
+   "ChannelName": 0.0551,
+   "ChannelReportedName": 0.1579,
+   "ParentChannelCode": 0.0369,
+   "Geography": 0.8635,
+   "LDCflag": 0.9813,
+   "LDCflagName": 0.9813,
+   "ExpectedStartDate": 0.4879,
+   "CompletionDate": 0.4225,
+   "LongDescription": 0.1074,
+   "SDGfocus": 0.2975,
+   "Keywords": 0.9146,
+   "Gender": 0.2888,
+   "Environment": 0.3871,
+   "DIG": 0.4187,
+   "Trade": 1.0,
+   "RMNCH": 0.4207,
+   "DRR": 0.45,
+   "Nutrition": 0.5207,
+   "Disability": 0.661,
+   "FTC": 0.7895,
+   "PBA": 0.9686,
+   "InvestmentProject": 0.9341,
+   "BlendedFinanceType": 0.9858,
+   "Biodiversity": 0.3795,
+   "ClimateMitigation": 0.3546,
+   "ClimateAdaptation": 0.3541,
+   "Desertification": 0.5616,
+   "CommitmentDate": 0.0098,
+   "TypeRepayment": 0.976,
+   "NumberRepayment": 0.968,
+   "Interest1": 0.9643,
+   "Interest2": 0.9762,
+   "Repaydate1": 0.9783,
+   "Repaydate2": 0.9783,
+   "USD_Interest": 0.8842,
+   "USD_Outstanding": 0.9615,
+   "USD_Arrears_Principal": 0.9831,
+   "USD_Arrears_Interest": 0.9829,
+   "BudgetIdent": 0.0028,
+   "CapitalExpend": 0.9792,
+   "PSIflag": 0.9806,
+   "PSIflagName": 0.9806,
+   "PSIAddType": 0.9887,
+   "PSIAddDesc": 0.9904,
+   "PSIAddDevObj": 0.9925,
+   "USD_PSI_GrEq_Memo": 1.0,
+   "USD_PSI_GrEq_Memo_Defl": 1.0
+  },
+  "leading_trailing_spaces": {
+   "ProjectNumber": 792,
+   "AgencyName": 613,
+   "LongDescription": 524,
+   "ProjectTitle": 83,
+   "ShortDescription": 80,
+   "Geography": 56,
+   "ChannelReportedName": 28,
+   "PSIAddDesc": 24,
+   "PSIAddDevObj": 1
+  },
+  "categorical": {
+   "Year": {
+    "distinct": 1,
+    "top": [
+     [
+      "2022",
+      373060
+     ]
+    ]
+   },
+   "DonorName": {
+    "distinct": 155,
+    "top": [
+     [
+      "United States",
+      58836
+     ],
+     [
+      "Canada",
+      32793
+     ],
+     [
+      "Germany",
+      19527
+     ],
+     [
+      "Switzerland",
+      18003
+     ],
+     [
+      "International Development Association",
+      17714
+     ],
+     [
+      "France",
+      17524
+     ],
+     [
+      "Japan",
+      17501
+     ],
+     [
+      "EU Institutions",
+      17186
+     ],
+     [
+      "UNFPA",
+      10591
+     ],
+     [
+      "Spain",
+      10300
+     ],
+     [
+      "UNICEF",
+      9331
+     ],
+     [
+      "United Kingdom",
+      9073
+     ]
+    ]
+   },
+   "AgencyName": {
+    "distinct": 510,
+    "top": [
+     [
+      "Agency for International Development",
+      29914
+     ],
+     [
+      "Global Affairs Canada",
+      29227
+     ],
+     [
+      "State Department",
+      19300
+     ],
+     [
+      "IDA",
+      17714
+     ],
+     [
+      "Ministry of Foreign Affairs",
+      16651
+     ],
+     [
+      "Japanese International Co-operation Agency",
+      14311
+     ],
+     [
+      "Swiss Agency for Development and Co-operation",
+      14224
+     ],
+     [
+      "European Commission",
+      12951
+     ],
+     [
+      "Federal Ministry for Economic Cooperation and Development",
+      11765
+     ],
+     [
+      "UNFPA",
+      10591
+     ],
+     [
+      "UNICEF",
+      9331
+     ],
+     [
+      "Australian Government",
+      7714
+     ]
+    ]
+   },
+   "RecipientName": {
+    "distinct": 166,
+    "top": [
+     [
+      "Bilateral, unspecified",
+      47280
+     ],
+     [
+      "India",
+      8115
+     ],
+     [
+      "Kenya",
+      6735
+     ],
+     [
+      "Ethiopia",
+      6254
+     ],
+     [
+      "Africa, regional",
+      5773
+     ],
+     [
+      "Bangladesh",
+      5582
+     ],
+     [
+      "Ukraine",
+      5472
+     ],
+     [
+      "Tanzania",
+      5372
+     ],
+     [
+      "Indonesia",
+      5155
+     ],
+     [
+      "Uganda",
+      5155
+     ],
+     [
+      "Senegal",
+      5099
+     ],
+     [
+      "Mozambique",
+      4975
+     ]
+    ]
+   },
+   "RegionName": {
+    "distinct": 15,
+    "top": [
+     [
+      "South of Sahara",
+      122889
+     ],
+     [
+      "South & Central Asia",
+      46818
+     ],
+     [
+      "Regional and Unspecified",
+      44096
+     ],
+     [
+      "Far East Asia",
+      31432
+     ],
+     [
+      "Caribbean & Central America",
+      25561
+     ],
+     [
+      "Europe",
+      23605
+     ],
+     [
+      "South America",
+      22476
+     ],
+     [
+      "Middle East",
+      17136
+     ],
+     [
+      "North of Sahara",
+      11085
+     ],
+     [
+      "Oceania",
+      10145
+     ],
+     [
+      "Africa",
+      5732
+     ],
+     [
+      "America",
+      4119
+     ]
+    ]
+   },
+   "IncomegroupName": {
+    "distinct": 6,
+    "top": [
+     [
+      "LDCs",
+      111809
+     ],
+     [
+      "LMICs",
+      90265
+     ],
+     [
+      "UMICs",
+      83469
+     ],
+     [
+      "Part I unallocated by income",
+      81347
+     ],
+     [
+      "",
+      4043
+     ],
+     [
+      "Other LICs",
+      2127
+     ]
+    ]
+   },
+   "FlowName": {
+    "distinct": 5,
+    "top": [
+     [
+      "ODA Grants",
+      307595
+     ],
+     [
+      "ODA Loans",
+      31293
+     ],
+     [
+      "Other Official Flows (non Export Credit)",
+      18143
+     ],
+     [
+      "Private Development Finance",
+      15268
+     ],
+     [
+      "Equity Investment",
+      761
+     ]
+    ]
+   },
+   "Bi_Multi": {
+    "distinct": 8,
+    "top": [
+     [
+      "1",
+      245851
+     ],
+     [
+      "4",
+      94816
+     ],
+     [
+      "6",
+      15265
+     ],
+     [
+      "7",
+      7250
+     ],
+     [
+      "3",
+      5267
+     ],
+     [
+      "2",
+      3149
+     ],
+     [
+      "",
+      894
+     ],
+     [
+      "8",
+      568
+     ]
+    ]
+   },
+   "Category": {
+    "distinct": 3,
+    "top": [
+     [
+      "10",
+      339649
+     ],
+     [
+      "21",
+      18143
+     ],
+     [
+      "30",
+      15268
+     ]
+    ]
+   },
+   "Finance_T": {
+    "distinct": 24,
+    "top": [
+     [
+      "110",
+      322445
+     ],
+     [
+      "421",
+      46461
+     ],
+     [
+      "520",
+      1704
+     ],
+     [
+      "510",
+      1527
+     ],
+     [
+      "210",
+      250
+     ],
+     [
+      "310",
+      129
+     ],
+     [
+      "610",
+      102
+     ],
+     [
+      "422",
+      82
+     ],
+     [
+      "425",
+      74
+     ],
+     [
+      "431",
+      65
+     ],
+     [
+      "611",
+      47
+     ],
+     [
+      "1100",
+      45
+     ]
+    ]
+   },
+   "Aid_T": {
+    "distinct": 25,
+    "top": [
+     [
+      "C01",
+      253555
+     ],
+     [
+      "D02",
+      30365
+     ],
+     [
+      "G01",
+      20615
+     ],
+     [
+      "D01",
+      13914
+     ],
+     [
+      "B01",
+      13568
+     ],
+     [
+      "B03",
+      11404
+     ],
+     [
+      "E01",
+      9092
+     ],
+     [
+      "A02",
+      5793
+     ],
+     [
+      "H01",
+      2349
+     ],
+     [
+      "",
+      1714
+     ],
+     [
+      "B032",
+      1705
+     ],
+     [
+      "B021",
+      1547
+     ]
+    ]
+   },
+   "SectorName": {
+    "distinct": 47,
+    "top": [
+     [
+      "I.5.a. Government & Civil Society-general",
+      54712
+     ],
+     [
+      "I.6. Other Social Infrastructure & Services",
+      27856
+     ],
+     [
+      "I.2.b. Basic Health",
+      25067
+     ],
+     [
+      "VIII.1. Emergency Response",
+      24077
+     ],
+     [
+      "III.1.a. Agriculture",
+      22551
+     ],
+     [
+      "IV.2. Other Multisector",
+      21323
+     ],
+     [
+      "I.3. Population Policies/Programmes & Reproductive Health",
+      20720
+     ],
+     [
+      "Administrative Costs of Donors",
+      18285
+     ],
+     [
+      "I.4. Water Supply & Sanitation",
+      14095
+     ],
+     [
+      "IV.1. General Environment Protection",
+      13905
+     ],
+     [
+      "IX. Unallocated / Unspecified",
+      11859
+     ],
+     [
+      "I.1.d. Post-Secondary Education",
+      11328
+     ]
+    ]
+   },
+   "PurposeName": {
+    "distinct": 259,
+    "top": [
+     [
+      "Administrative costs (non-sector allocable)",
+      18285
+     ],
+     [
+      "Material relief assistance and services",
+      16653
+     ],
+     [
+      "Democratic participation and civil society",
+      11572
+     ],
+     [
+      "Higher education",
+      10294
+     ],
+     [
+      "Human rights",
+      9284
+     ],
+     [
+      "Sectors not specified",
+      9233
+     ],
+     [
+      "Multisector aid",
+      8412
+     ],
+     [
+      "Public sector policy and administrative management",
+      7453
+     ],
+     [
+      "Health policy and administrative management",
+      7357
+     ],
+     [
+      "Population policy and administrative management",
+      7295
+     ],
+     [
+      "Environmental policy and administrative management",
+      6677
+     ],
+     [
+      "Social Protection",
+      6445
+     ]
+    ]
+   },
+   "ChannelName": {
+    "distinct": 326,
+    "top": [
+     [
+      "Donor country-based NGO",
+      66738
+     ],
+     [
+      "Recipient Government",
+      50822
+     ],
+     [
+      "Central Government (donor govt.)",
+      21681
+     ],
+     [
+      "",
+      20560
+     ],
+     [
+      "University, college or other teaching institution, research institute or think-tank",
+      19528
+     ],
+     [
+      "Private sector in provider country",
+      17339
+     ],
+     [
+      "Developing country-based NGO",
+      15925
+     ],
+     [
+      "Private sector in recipient country",
+      14444
+     ],
+     [
+      "Central Government (recipient govt.)",
+      14058
+     ],
+     [
+      "United Nations Children’s Fund",
+      13288
+     ],
+     [
+      "Other",
+      11395
+     ],
+     [
+      "International NGO",
+      10429
+     ]
+    ]
+   },
+   "CurrencyCode": {
+    "distinct": 21,
+    "top": [
+     [
+      "302",
+      199676
+     ],
+     [
+      "918",
+      69488
+     ],
+     [
+      "301",
+      32767
+     ],
+     [
+      "11",
+      18644
+     ],
+     [
+      "701",
+      17474
+     ],
+     [
+      "12",
+      9303
+     ],
+     [
+      "801",
+      7723
+     ],
+     [
+      "10",
+      6667
+     ],
+     [
+      "8",
+      4267
+     ],
+     [
+      "3",
+      2174
+     ],
+     [
+      "",
+      894
+     ],
+     [
+      "76",
+      879
+     ]
+    ]
+   },
+   "Gender": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      132061
+     ],
+     [
+      "",
+      107754
+     ],
+     [
+      "1",
+      106156
+     ],
+     [
+      "2",
+      27089
+     ]
+    ]
+   },
+   "Environment": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      158011
+     ],
+     [
+      "",
+      144397
+     ],
+     [
+      "1",
+      42777
+     ],
+     [
+      "2",
+      27875
+     ]
+    ]
+   },
+   "ClimateMitigation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      210395
+     ],
+     [
+      "",
+      132295
+     ],
+     [
+      "1",
+      21993
+     ],
+     [
+      "2",
+      8377
+     ]
+    ]
+   },
+   "ClimateAdaptation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      197406
+     ],
+     [
+      "",
+      132097
+     ],
+     [
+      "1",
+      34764
+     ],
+     [
+      "2",
+      8793
+     ]
+    ]
+   },
+   "Biodiversity": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      208358
+     ],
+     [
+      "",
+      141574
+     ],
+     [
+      "1",
+      14670
+     ],
+     [
+      "2",
+      8458
+     ]
+    ]
+   },
+   "Desertification": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      209499
+     ],
+     [
+      "0",
+      155602
+     ],
+     [
+      "1",
+      6588
+     ],
+     [
+      "2",
+      1371
+     ]
+    ]
+   },
+   "DIG": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      156216
+     ],
+     [
+      "0",
+      138473
+     ],
+     [
+      "2",
+      42008
+     ],
+     [
+      "1",
+      36363
+     ]
+    ]
+   },
+   "RMNCH": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      186760
+     ],
+     [
+      "",
+      156940
+     ],
+     [
+      "2",
+      15193
+     ],
+     [
+      "1",
+      14167
+     ]
+    ]
+   },
+   "Nutrition": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      194243
+     ],
+     [
+      "0",
+      158109
+     ],
+     [
+      "1",
+      16321
+     ],
+     [
+      "2",
+      4387
+     ]
+    ]
+   },
+   "Disability": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      246575
+     ],
+     [
+      "0",
+      111610
+     ],
+     [
+      "1",
+      12940
+     ],
+     [
+      "2",
+      1935
+     ]
+    ]
+   },
+   "DRR": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      192312
+     ],
+     [
+      "",
+      167867
+     ],
+     [
+      "1",
+      8730
+     ],
+     [
+      "2",
+      4151
+     ]
+    ]
+   },
+   "Trade": {
+    "distinct": 1,
+    "top": [
+     [
+      "",
+      373060
+     ]
+    ]
+   },
+   "LDCflagName": {
+    "distinct": 6,
+    "top": [
+     [
+      "",
+      366069
+     ],
+     [
+      "Estimate, based on some other methodology",
+      4404
+     ],
+     [
+      "Estimate, based on population",
+      1594
+     ],
+     [
+      "Exact expenditure",
+      488
+     ],
+     [
+      "Estimate, based on geographic breakdown of fund’s expenditures",
+      419
+     ],
+     [
+      "Estimate, based on number of countries",
+      86
+     ]
+    ]
+   },
+   "InitialReport": {
+    "distinct": 6,
+    "top": [
+     [
+      "3",
+      159464
+     ],
+     [
+      "1",
+      108158
+     ],
+     [
+      "8",
+      104334
+     ],
+     [
+      "",
+      1063
+     ],
+     [
+      "2",
+      40
+     ],
+     [
+      "9",
+      1
+     ]
+    ]
+   },
+   "SDGfocus": {
+    "distinct": 14896,
+    "top": [
+     [
+      "",
+      111004
+     ],
+     [
+      "3.3",
+      7768
+     ],
+     [
+      "4",
+      5717
+     ],
+     [
+      "17",
+      4986
+     ],
+     [
+      "16",
+      4100
+     ],
+     [
+      "9.5;3.8;3.7",
+      3575
+     ],
+     [
+      "5;16",
+      3342
+     ],
+     [
+      "5;17",
+      2941
+     ],
+     [
+      "3",
+      2766
+     ],
+     [
+      "1.a",
+      2534
+     ],
+     [
+      "4.3",
+      2330
+     ],
+     [
+      "8",
+      2194
+     ]
+    ]
+   }
+  },
+  "numeric": {
+   "USD_Commitment": {
+    "blank": 103616,
+    "non_numeric": 0,
+    "negative": 18,
+    "zero": 68866,
+    "sum": 497444.2301240102,
+    "min": -1260.762421,
+    "max": 6531.804573
+   },
+   "USD_Disbursement": {
+    "blank": 27277,
+    "non_numeric": 0,
+    "negative": 607,
+    "zero": 50623,
+    "sum": 445190.6080910251,
+    "min": -29.115,
+    "max": 5800.0
+   },
+   "USD_Received": {
+    "blank": 245900,
+    "non_numeric": 0,
+    "negative": 0,
+    "zero": 87865,
+    "sum": 82819.11605699944,
+    "min": 0.0,
+    "max": 674.362087
+   },
+   "USD_Commitment_Defl": {
+    "blank": 103616,
+    "non_numeric": 0,
+    "negative": 18,
+    "zero": 68861,
+    "sum": 537427.2080630282,
+    "min": -1339.868157,
+    "max": 6941.638493
+   },
+   "USD_Disbursement_Defl": {
+    "blank": 27277,
+    "non_numeric": 0,
+    "negative": 607,
+    "zero": 50619,
+    "sum": 481502.69573900104,
+    "min": -31.297281,
+    "max": 6163.917308
+   },
+   "USD_GrantEquiv": {
+    "blank": 155065,
+    "non_numeric": 0,
+    "negative": 6263,
+    "zero": 91,
+    "sum": 251138.74960200835,
+    "min": -117.77,
+    "max": 5800.0
+   }
+  },
+  "date_shapes": {
+   "CommitmentDate": [
+    [
+     "9999-99-99",
+     369411
+    ],
+    [
+     "<blank>",
+     3649
+    ]
+   ],
+   "ExpectedStartDate": [
+    [
+     "9999-99-99",
+     191030
+    ],
+    [
+     "<blank>",
+     182030
+    ]
+   ],
+   "CompletionDate": [
+    [
+     "9999-99-99",
+     215459
+    ],
+    [
+     "<blank>",
+     157601
+    ]
+   ]
+  },
+  "mena": {
+   "rows": 28221,
+   "bi_multi_2": 0,
+   "recipients": [
+    [
+     "Egypt",
+     3107
+    ],
+    [
+     "West Bank and Gaza Strip",
+     2986
+    ],
+    [
+     "Morocco",
+     2917
+    ],
+    [
+     "Lebanon",
+     2872
+    ],
+    [
+     "Tunisia",
+     2750
+    ],
+    [
+     "Jordan",
+     2629
+    ],
+    [
+     "Middle East, regional",
+     2132
+    ],
+    [
+     "Yemen",
+     2087
+    ],
+    [
+     "Syrian Arab Republic",
+     1993
+    ],
+    [
+     "Iraq",
+     1730
+    ],
+    [
+     "Algeria",
+     969
+    ],
+    [
+     "Iran",
+     707
+    ],
+    [
+     "Libya",
+     697
+    ],
+    [
+     "North of Sahara, regional",
+     645
+    ]
+   ],
+   "donors": [
+    [
+     "United States",
+     3416
+    ],
+    [
+     "France",
+     2423
+    ],
+    [
+     "Canada",
+     2163
+    ],
+    [
+     "Germany",
+     1979
+    ],
+    [
+     "EU Institutions",
+     1692
+    ],
+    [
+     "Switzerland",
+     1622
+    ],
+    [
+     "Japan",
+     1245
+    ],
+    [
+     "Italy",
+     1172
+    ],
+    [
+     "Spain",
+     1138
+    ],
+    [
+     "World Health Organisation",
+     1014
+    ]
+   ],
+   "flows": [
+    [
+     "ODA Grants",
+     24022
+    ],
+    [
+     "ODA Loans",
+     2280
+    ],
+    [
+     "Other Official Flows (non Export Credit)",
+     1454
+    ],
+    [
+     "Private Development Finance",
+     425
+    ],
+    [
+     "Equity Investment",
+     40
+    ]
+   ],
+   "nums": {
+    "USD_Commitment": {
+     "blank": 6676,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 5807,
+     "sum": 45912.541614000336,
+     "min": 0.0,
+     "max": 5000.0
+    },
+    "USD_Disbursement": {
+     "blank": 2066,
+     "non_numeric": 0,
+     "negative": 44,
+     "zero": 3892,
+     "sum": 43248.048594000174,
+     "min": -0.63595,
+     "max": 5000.0
+    },
+    "USD_Received": {
+     "blank": 17623,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 7734,
+     "sum": 10144.87626799998,
+     "min": 0.0,
+     "max": 674.362087
+    },
+    "USD_Commitment_Defl": {
+     "blank": 6676,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 5807,
+     "sum": 50858.310157000895,
+     "min": 0.0,
+     "max": 5374.769163
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 2066,
+     "non_numeric": 0,
+     "negative": 44,
+     "zero": 3892,
+     "sum": 48053.47998000021,
+     "min": -0.683617,
+     "max": 5374.769163
+    },
+    "USD_GrantEquiv": {
+     "blank": 10789,
+     "non_numeric": 0,
+     "negative": 458,
+     "zero": 5,
+     "sum": 26770.037391999984,
+     "min": -19.718162,
+     "max": 5000.0
+    }
+   },
+   "sectors": [
+    [
+     "I.5.a. Government & Civil Society-general",
+     3794
+    ],
+    [
+     "VIII.1. Emergency Response",
+     3650
+    ],
+    [
+     "I.6. Other Social Infrastructure & Services",
+     2124
+    ],
+    [
+     "I.2.b. Basic Health",
+     1632
+    ],
+    [
+     "I.4. Water Supply & Sanitation",
+     1488
+    ],
+    [
+     "I.1.d. Post-Secondary Education",
+     1258
+    ],
+    [
+     "IV.2. Other Multisector",
+     1234
+    ],
+    [
+     "III.1.a. Agriculture",
+     1122
+    ],
+    [
+     "Administrative Costs of Donors",
+     1110
+    ],
+    [
+     "I.5.b. Conflict, Peace & Security",
+     1080
+    ]
+   ],
+   "donors_distinct": 118
+  },
+  "tunisia": {
+   "rows": 2759,
+   "nums": {
+    "USD_Commitment": {
+     "blank": 733,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 632,
+     "sum": 2920.0728719999956,
+     "min": 0.0,
+     "max": 315.490588
+    },
+    "USD_Disbursement": {
+     "blank": 296,
+     "non_numeric": 0,
+     "negative": 1,
+     "zero": 376,
+     "sum": 2513.0855899999938,
+     "min": -0.02559,
+     "max": 315.490588
+    },
+    "USD_Received": {
+     "blank": 1718,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 630,
+     "sum": 1250.4362469999999,
+     "min": 0.0,
+     "max": 71.833545
+    },
+    "USD_Commitment_Defl": {
+     "blank": 733,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 632,
+     "sum": 3195.2404549999983,
+     "min": 0.0,
+     "max": 354.295711
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 296,
+     "non_numeric": 0,
+     "negative": 1,
+     "zero": 376,
+     "sum": 2760.8515649999913,
+     "min": -0.027508,
+     "max": 354.295711
+    },
+    "USD_GrantEquiv": {
+     "blank": 1071,
+     "non_numeric": 0,
+     "negative": 36,
+     "zero": 0,
+     "sum": 1107.0451189999994,
+     "min": -16.503313,
+     "max": 147.501047
+    }
+   }
+  }
+ },
+ {
+  "file": "CRS 2023 data.txt",
+  "rows": 393362,
+  "malformed": 0,
+  "exact_duplicates": 353,
+  "dup_crsid": 186699,
+  "nul_bytes": {
+   "lines": 0,
+   "chars": 0
+  },
+  "blank_rate": {
+   "Year": 0.0,
+   "DonorCode": 0.0,
+   "DEDonorcode": 0.0,
+   "DonorName": 0.0,
+   "AgencyCode": 0.0005,
+   "AgencyName": 0.0005,
+   "CrsID": 0.0007,
+   "ProjectNumber": 0.0851,
+   "InitialReport": 0.0041,
+   "RecipientCode": 0.0,
+   "DERecipientcode": 0.0,
+   "RecipientName": 0.0,
+   "RegionCode": 0.0082,
+   "DERegioncode": 0.0,
+   "RegionName": 0.0082,
+   "IncomegroupCode": 0.0083,
+   "DEIncomegroupCode": 0.0083,
+   "IncomegroupName": 0.0083,
+   "FlowCode": 0.0,
+   "FlowName": 0.0,
+   "Bi_Multi": 0.0005,
+   "Category": 0.0,
+   "Finance_T": 0.0,
+   "Aid_T": 0.0058,
+   "USD_Commitment": 0.2869,
+   "USD_Disbursement": 0.0487,
+   "USD_Received": 0.6853,
+   "USD_Commitment_Defl": 0.2869,
+   "USD_Disbursement_Defl": 0.0487,
+   "USD_Received_Defl": 0.6853,
+   "USD_Adjustment": 0.9646,
+   "USD_Adjustment_Defl": 0.9646,
+   "USD_AmountUntied": 0.5404,
+   "USD_AmountPartialTied": 0.8698,
+   "USD_AmountTied": 0.7429,
+   "USD_AmountUntied_Defl": 0.5404,
+   "USD_AmountPartialTied_Defl": 0.8698,
+   "USD_Amounttied_Defl": 0.7429,
+   "USD_IRTC": 0.9995,
+   "USD_Expert_Commitment": 0.9871,
+   "USD_Expert_Extended": 0.9913,
+   "USD_Export_Credit": 0.9998,
+   "CurrencyCode": 0.0005,
+   "Commitment_National": 0.2869,
+   "Disbursement_National": 0.0487,
+   "GrantEquiv": 0.3774,
+   "USD_GrantEquiv": 0.3774,
+   "USD_GrantEquiv_Defl": 0.3774,
+   "ShortDescription": 0.0156,
+   "ProjectTitle": 0.0338,
+   "PurposeCode": 0.0,
+   "PurposeName": 0.0,
+   "SectorCode": 0.0034,
+   "SectorName": 0.0034,
+   "ChannelCode": 0.0048,
+   "ChannelName": 0.0094,
+   "ChannelReportedName": 0.0808,
+   "ParentChannelCode": 0.0048,
+   "Geography": 0.8604,
+   "LDCflag": 0.9677,
+   "LDCflagName": 0.9677,
+   "ExpectedStartDate": 0.5236,
+   "CompletionDate": 0.3823,
+   "LongDescription": 0.0911,
+   "SDGfocus": 0.1277,
+   "Keywords": 0.929,
+   "Gender": 0.2225,
+   "Environment": 0.3424,
+   "DIG": 0.3645,
+   "Trade": 1.0,
+   "RMNCH": 0.3529,
+   "DRR": 0.3892,
+   "Nutrition": 0.4482,
+   "Disability": 0.5736,
+   "FTC": 0.7748,
+   "PBA": 0.9669,
+   "InvestmentProject": 0.9446,
+   "BlendedFinanceType": 0.9808,
+   "Biodiversity": 0.3157,
+   "ClimateMitigation": 0.2922,
+   "ClimateAdaptation": 0.2911,
+   "Desertification": 0.4748,
+   "CommitmentDate": 0.0161,
+   "TypeRepayment": 0.9755,
+   "NumberRepayment": 0.9799,
+   "Interest1": 0.981,
+   "Interest2": 0.988,
+   "Repaydate1": 0.9852,
+   "Repaydate2": 0.9822,
+   "USD_Interest": 0.8223,
+   "USD_Outstanding": 0.9721,
+   "USD_Arrears_Principal": 0.9826,
+   "USD_Arrears_Interest": 0.9822,
+   "BudgetIdent": 0.0041,
+   "CapitalExpend": 0.8495,
+   "PSIflag": 0.9804,
+   "PSIflagName": 0.9804,
+   "PSIAddType": 0.9904,
+   "PSIAddDesc": 0.9918,
+   "PSIAddDevObj": 0.9901,
+   "USD_PSI_GrEq_Memo": 0.9972,
+   "USD_PSI_GrEq_Memo_Defl": 0.9972
+  },
+  "leading_trailing_spaces": {
+   "ProjectNumber": 755,
+   "AgencyName": 542,
+   "LongDescription": 393,
+   "ProjectTitle": 117,
+   "ShortDescription": 90,
+   "Geography": 50,
+   "PSIAddDevObj": 41,
+   "ChannelReportedName": 21,
+   "PSIAddDesc": 17
+  },
+  "categorical": {
+   "Year": {
+    "distinct": 1,
+    "top": [
+     [
+      "2023",
+      393362
+     ]
+    ]
+   },
+   "DonorName": {
+    "distinct": 149,
+    "top": [
+     [
+      "Canada",
+      64394
+     ],
+     [
+      "United States",
+      53400
+     ],
+     [
+      "Germany",
+      20746
+     ],
+     [
+      "EU Institutions",
+      18394
+     ],
+     [
+      "Japan",
+      18347
+     ],
+     [
+      "International Development Association",
+      17673
+     ],
+     [
+      "France",
+      16040
+     ],
+     [
+      "Switzerland",
+      14689
+     ],
+     [
+      "Spain",
+      11053
+     ],
+     [
+      "World Health Organisation",
+      10988
+     ],
+     [
+      "Australia",
+      10303
+     ],
+     [
+      "UNICEF",
+      9464
+     ]
+    ]
+   },
+   "AgencyName": {
+    "distinct": 507,
+    "top": [
+     [
+      "Global Affairs Canada",
+      59026
+     ],
+     [
+      "Agency for International Development",
+      31544
+     ],
+     [
+      "IDA",
+      17673
+     ],
+     [
+      "Ministry of Foreign Affairs",
+      15487
+     ],
+     [
+      "Japanese International Co-operation Agency",
+      14920
+     ],
+     [
+      "European Commission",
+      14515
+     ],
+     [
+      "Federal Ministry for Economic Cooperation and Development",
+      13109
+     ],
+     [
+      "State Department",
+      12466
+     ],
+     [
+      "Swiss Agency for Development and Co-operation",
+      10941
+     ],
+     [
+      "Australian Government",
+      10303
+     ],
+     [
+      "UNICEF",
+      9464
+     ],
+     [
+      "Miscellaneous",
+      6569
+     ]
+    ]
+   },
+   "RecipientName": {
+    "distinct": 166,
+    "top": [
+     [
+      "Bilateral, unspecified",
+      40482
+     ],
+     [
+      "Africa, regional",
+      8441
+     ],
+     [
+      "India",
+      8350
+     ],
+     [
+      "Kenya",
+      7452
+     ],
+     [
+      "Asia, regional",
+      7032
+     ],
+     [
+      "Ethiopia",
+      6896
+     ],
+     [
+      "Bangladesh",
+      6159
+     ],
+     [
+      "Senegal",
+      5956
+     ],
+     [
+      "America, regional",
+      5923
+     ],
+     [
+      "Tanzania",
+      5831
+     ],
+     [
+      "South of Sahara, regional",
+      5725
+     ],
+     [
+      "Indonesia",
+      5697
+     ]
+    ]
+   },
+   "RegionName": {
+    "distinct": 16,
+    "top": [
+     [
+      "South of Sahara",
+      132053
+     ],
+     [
+      "South & Central Asia",
+      47778
+     ],
+     [
+      "Regional and Unspecified",
+      37418
+     ],
+     [
+      "Far East Asia",
+      32614
+     ],
+     [
+      "Caribbean & Central America",
+      28441
+     ],
+     [
+      "South America",
+      24714
+     ],
+     [
+      "Europe",
+      23773
+     ],
+     [
+      "Middle East",
+      18169
+     ],
+     [
+      "Oceania",
+      12289
+     ],
+     [
+      "North of Sahara",
+      11484
+     ],
+     [
+      "Africa",
+      8426
+     ],
+     [
+      "Asia",
+      7030
+     ]
+    ]
+   },
+   "IncomegroupName": {
+    "distinct": 6,
+    "top": [
+     [
+      "LDCs",
+      117656
+     ],
+     [
+      "LMICs",
+      94317
+     ],
+     [
+      "Part I unallocated by income",
+      89081
+     ],
+     [
+      "UMICs",
+      86793
+     ],
+     [
+      "",
+      3246
+     ],
+     [
+      "Other LICs",
+      2269
+     ]
+    ]
+   },
+   "FlowName": {
+    "distinct": 6,
+    "top": [
+     [
+      "ODA Grants",
+      327278
+     ],
+     [
+      "ODA Loans",
+      29311
+     ],
+     [
+      "Other Official Flows (non Export Credit)",
+      15618
+     ],
+     [
+      "Private Development Finance",
+      14746
+     ],
+     [
+      "Private Sector Instruments (PSI)",
+      6189
+     ],
+     [
+      "Equity Investment",
+      220
+     ]
+    ]
+   },
+   "Bi_Multi": {
+    "distinct": 8,
+    "top": [
+     [
+      "1",
+      268641
+     ],
+     [
+      "4",
+      89438
+     ],
+     [
+      "6",
+      14734
+     ],
+     [
+      "3",
+      8395
+     ],
+     [
+      "7",
+      8285
+     ],
+     [
+      "2",
+      3067
+     ],
+     [
+      "8",
+      613
+     ],
+     [
+      "",
+      189
+     ]
+    ]
+   },
+   "Category": {
+    "distinct": 4,
+    "top": [
+     [
+      "10",
+      356809
+     ],
+     [
+      "21",
+      15618
+     ],
+     [
+      "30",
+      14746
+     ],
+     [
+      "60",
+      6189
+     ]
+    ]
+   },
+   "Finance_T": {
+    "distinct": 33,
+    "top": [
+     [
+      "110",
+      341841
+     ],
+     [
+      "421",
+      46279
+     ],
+     [
+      "520",
+      1691
+     ],
+     [
+      "510",
+      1683
+     ],
+     [
+      "4222",
+      328
+     ],
+     [
+      "210",
+      254
+     ],
+     [
+      "431",
+      183
+     ],
+     [
+      "425",
+      179
+     ],
+     [
+      "432",
+      168
+     ],
+     [
+      "310",
+      142
+     ],
+     [
+      "1100",
+      110
+     ],
+     [
+      "423",
+      84
+     ]
+    ]
+   },
+   "Aid_T": {
+    "distinct": 26,
+    "top": [
+     [
+      "C01",
+      257014
+     ],
+     [
+      "D02",
+      30872
+     ],
+     [
+      "G01",
+      21654
+     ],
+     [
+      "B01",
+      17280
+     ],
+     [
+      "D01",
+      16604
+     ],
+     [
+      "B03",
+      15215
+     ],
+     [
+      "E01",
+      10083
+     ],
+     [
+      "A02",
+      5662
+     ],
+     [
+      "H01",
+      3193
+     ],
+     [
+      "B032",
+      2705
+     ],
+     [
+      "",
+      2265
+     ],
+     [
+      "B021",
+      1778
+     ]
+    ]
+   },
+   "SectorName": {
+    "distinct": 51,
+    "top": [
+     [
+      "I.5.a. Government & Civil Society-general",
+      59638
+     ],
+     [
+      "I.2.b. Basic Health",
+      28017
+     ],
+     [
+      "III.1.a. Agriculture",
+      25094
+     ],
+     [
+      "IV.2. Other Multisector",
+      22641
+     ],
+     [
+      "VIII.1. Emergency Response",
+      22239
+     ],
+     [
+      "I.6. Other Social Infrastructure & Services",
+      20950
+     ],
+     [
+      "I.3. Population Policies/Programmes & Reproductive Health",
+      20568
+     ],
+     [
+      "Administrative Costs of Donors",
+      18806
+     ],
+     [
+      "IV.1. General Environment Protection",
+      16758
+     ],
+     [
+      "I.4. Water Supply & Sanitation",
+      14659
+     ],
+     [
+      "IX. Unallocated / Unspecified",
+      13135
+     ],
+     [
+      "I.2.a. Health, General",
+      13087
+     ]
+    ]
+   },
+   "PurposeName": {
+    "distinct": 269,
+    "top": [
+     [
+      "Administrative costs (non-sector allocable)",
+      18805
+     ],
+     [
+      "Material relief assistance and services",
+      15080
+     ],
+     [
+      "Democratic participation and civil society",
+      11606
+     ],
+     [
+      "Higher education",
+      10838
+     ],
+     [
+      "Sectors not specified",
+      9654
+     ],
+     [
+      "Human rights",
+      9170
+     ],
+     [
+      "Health policy and administrative management",
+      8714
+     ],
+     [
+      "Women's rights organisations and movements, and government institutions",
+      8546
+     ],
+     [
+      "Public sector policy and administrative management",
+      8272
+     ],
+     [
+      "Multisector aid",
+      8058
+     ],
+     [
+      "STD control including HIV/AIDS",
+      8036
+     ],
+     [
+      "Environmental policy and administrative management",
+      7484
+     ]
+    ]
+   },
+   "ChannelName": {
+    "distinct": 337,
+    "top": [
+     [
+      "Donor country-based NGO",
+      78024
+     ],
+     [
+      "Recipient Government",
+      54047
+     ],
+     [
+      "Central Government (donor govt.)",
+      25950
+     ],
+     [
+      "University, college or other teaching institution, research institute or think-tank",
+      20774
+     ],
+     [
+      "Private sector in provider country",
+      19980
+     ],
+     [
+      "Developing country-based NGO",
+      15724
+     ],
+     [
+      "United Nations Children’s Fund",
+      13767
+     ],
+     [
+      "Private sector in recipient country",
+      13557
+     ],
+     [
+      "Central Government (recipient govt.)",
+      12855
+     ],
+     [
+      "Other public entities in donor country",
+      11084
+     ],
+     [
+      "Other",
+      10699
+     ],
+     [
+      "International NGO",
+      10558
+     ]
+    ]
+   },
+   "CurrencyCode": {
+    "distinct": 23,
+    "top": [
+     [
+      "302",
+      192064
+     ],
+     [
+      "918",
+      68887
+     ],
+     [
+      "301",
+      64327
+     ],
+     [
+      "701",
+      18317
+     ],
+     [
+      "11",
+      15218
+     ],
+     [
+      "801",
+      10311
+     ],
+     [
+      "12",
+      7131
+     ],
+     [
+      "10",
+      6977
+     ],
+     [
+      "8",
+      4127
+     ],
+     [
+      "3",
+      2132
+     ],
+     [
+      "820",
+      1100
+     ],
+     [
+      "76",
+      747
+     ]
+    ]
+   },
+   "Gender": {
+    "distinct": 4,
+    "top": [
+     [
+      "1",
+      137626
+     ],
+     [
+      "0",
+      130012
+     ],
+     [
+      "",
+      87532
+     ],
+     [
+      "2",
+      38192
+     ]
+    ]
+   },
+   "Environment": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      173662
+     ],
+     [
+      "",
+      134677
+     ],
+     [
+      "1",
+      53447
+     ],
+     [
+      "2",
+      31576
+     ]
+    ]
+   },
+   "ClimateMitigation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      243227
+     ],
+     [
+      "",
+      114944
+     ],
+     [
+      "1",
+      24995
+     ],
+     [
+      "2",
+      10196
+     ]
+    ]
+   },
+   "ClimateAdaptation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      229443
+     ],
+     [
+      "",
+      114521
+     ],
+     [
+      "1",
+      37480
+     ],
+     [
+      "2",
+      11918
+     ]
+    ]
+   },
+   "Biodiversity": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      241881
+     ],
+     [
+      "",
+      124196
+     ],
+     [
+      "1",
+      18086
+     ],
+     [
+      "2",
+      9199
+     ]
+    ]
+   },
+   "Desertification": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      196705
+     ],
+     [
+      "",
+      186757
+     ],
+     [
+      "1",
+      8070
+     ],
+     [
+      "2",
+      1830
+     ]
+    ]
+   },
+   "DIG": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      161465
+     ],
+     [
+      "",
+      143365
+     ],
+     [
+      "1",
+      46560
+     ],
+     [
+      "2",
+      41972
+     ]
+    ]
+   },
+   "RMNCH": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      218262
+     ],
+     [
+      "",
+      138830
+     ],
+     [
+      "1",
+      19252
+     ],
+     [
+      "2",
+      17018
+     ]
+    ]
+   },
+   "Nutrition": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      183107
+     ],
+     [
+      "",
+      176302
+     ],
+     [
+      "1",
+      28445
+     ],
+     [
+      "2",
+      5508
+     ]
+    ]
+   },
+   "Disability": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      225647
+     ],
+     [
+      "0",
+      144559
+     ],
+     [
+      "1",
+      21014
+     ],
+     [
+      "2",
+      2142
+     ]
+    ]
+   },
+   "DRR": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      224896
+     ],
+     [
+      "",
+      153090
+     ],
+     [
+      "1",
+      10934
+     ],
+     [
+      "2",
+      4442
+     ]
+    ]
+   },
+   "Trade": {
+    "distinct": 1,
+    "top": [
+     [
+      "",
+      393362
+     ]
+    ]
+   },
+   "LDCflagName": {
+    "distinct": 6,
+    "top": [
+     [
+      "",
+      380649
+     ],
+     [
+      "Estimate, based on some other methodology",
+      10443
+     ],
+     [
+      "Estimate, based on population",
+      1410
+     ],
+     [
+      "Estimate, based on geographic breakdown of fund’s expenditures",
+      422
+     ],
+     [
+      "Exact expenditure",
+      402
+     ],
+     [
+      "Estimate, based on number of countries",
+      36
+     ]
+    ]
+   },
+   "InitialReport": {
+    "distinct": 6,
+    "top": [
+     [
+      "3",
+      171746
+     ],
+     [
+      "1",
+      114133
+     ],
+     [
+      "8",
+      105863
+     ],
+     [
+      "",
+      1600
+     ],
+     [
+      "2",
+      18
+     ],
+     [
+      "9",
+      2
+     ]
+    ]
+   },
+   "SDGfocus": {
+    "distinct": 16305,
+    "top": [
+     [
+      "",
+      50241
+     ],
+     [
+      "17",
+      18662
+     ],
+     [
+      "3;1",
+      5917
+     ],
+     [
+      "16",
+      5530
+     ],
+     [
+      "1",
+      4440
+     ],
+     [
+      "9.5;3.8;3.7",
+      4395
+     ],
+     [
+      "3.3",
+      4244
+     ],
+     [
+      "5;3;1",
+      3920
+     ],
+     [
+      "16;10",
+      3912
+     ],
+     [
+      "5;16",
+      3843
+     ],
+     [
+      "4",
+      3675
+     ],
+     [
+      "5;17",
+      3081
+     ]
+    ]
+   }
+  },
+  "numeric": {
+   "USD_Commitment": {
+    "blank": 112852,
+    "non_numeric": 0,
+    "negative": 11,
+    "zero": 68426,
+    "sum": 559269.0422019718,
+    "min": -727.232526,
+    "max": 9900.0
+   },
+   "USD_Disbursement": {
+    "blank": 19147,
+    "non_numeric": 0,
+    "negative": 2,
+    "zero": 61110,
+    "sum": 479886.9280989586,
+    "min": -109.4,
+    "max": 9900.00004
+   },
+   "USD_Received": {
+    "blank": 269581,
+    "non_numeric": 0,
+    "negative": 0,
+    "zero": 84766,
+    "sum": 87169.87911699989,
+    "min": 0.0,
+    "max": 1075.353514
+   },
+   "USD_Commitment_Defl": {
+    "blank": 112852,
+    "non_numeric": 0,
+    "negative": 11,
+    "zero": 68424,
+    "sum": 572944.7299360097,
+    "min": -748.741912,
+    "max": 10145.75442
+   },
+   "USD_Disbursement_Defl": {
+    "blank": 19147,
+    "non_numeric": 0,
+    "negative": 2,
+    "zero": 61110,
+    "sum": 492303.0209019978,
+    "min": -112.011619,
+    "max": 10145.754461
+   },
+   "USD_GrantEquiv": {
+    "blank": 148443,
+    "non_numeric": 0,
+    "negative": 4916,
+    "zero": 861,
+    "sum": 267480.58432300255,
+    "min": -126.162035,
+    "max": 9900.00004
+   }
+  },
+  "date_shapes": {
+   "CommitmentDate": [
+    [
+     "9999-99-99",
+     387036
+    ],
+    [
+     "<blank>",
+     6326
+    ]
+   ],
+   "ExpectedStartDate": [
+    [
+     "<blank>",
+     205978
+    ],
+    [
+     "9999-99-99",
+     187384
+    ]
+   ],
+   "CompletionDate": [
+    [
+     "9999-99-99",
+     242967
+    ],
+    [
+     "<blank>",
+     150395
+    ]
+   ]
+  },
+  "mena": {
+   "rows": 29653,
+   "bi_multi_2": 0,
+   "recipients": [
+    [
+     "West Bank and Gaza Strip",
+     3333
+    ],
+    [
+     "Morocco",
+     3259
+    ],
+    [
+     "Middle East, regional",
+     3121
+    ],
+    [
+     "Egypt",
+     3004
+    ],
+    [
+     "Jordan",
+     2671
+    ],
+    [
+     "Tunisia",
+     2644
+    ],
+    [
+     "Lebanon",
+     2594
+    ],
+    [
+     "Syrian Arab Republic",
+     2169
+    ],
+    [
+     "Yemen",
+     1927
+    ],
+    [
+     "Iraq",
+     1705
+    ],
+    [
+     "Algeria",
+     935
+    ],
+    [
+     "Libya",
+     925
+    ],
+    [
+     "North of Sahara, regional",
+     717
+    ],
+    [
+     "Iran",
+     649
+    ]
+   ],
+   "donors": [
+    [
+     "Canada",
+     4025
+    ],
+    [
+     "United States",
+     3078
+    ],
+    [
+     "France",
+     2455
+    ],
+    [
+     "Germany",
+     1971
+    ],
+    [
+     "EU Institutions",
+     1756
+    ],
+    [
+     "Switzerland",
+     1393
+    ],
+    [
+     "World Health Organisation",
+     1312
+    ],
+    [
+     "Japan",
+     1306
+    ],
+    [
+     "Spain",
+     1207
+    ],
+    [
+     "Italy",
+     1050
+    ]
+   ],
+   "flows": [
+    [
+     "ODA Grants",
+     25791
+    ],
+    [
+     "ODA Loans",
+     1951
+    ],
+    [
+     "Other Official Flows (non Export Credit)",
+     1320
+    ],
+    [
+     "Private Sector Instruments (PSI)",
+     382
+    ],
+    [
+     "Private Development Finance",
+     201
+    ],
+    [
+     "Equity Investment",
+     8
+    ]
+   ],
+   "nums": {
+    "USD_Commitment": {
+     "blank": 7183,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 5522,
+     "sum": 45369.65958500016,
+     "min": 0.0,
+     "max": 1579.007297
+    },
+    "USD_Disbursement": {
+     "blank": 1594,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 4001,
+     "sum": 41063.719324000245,
+     "min": 0.0,
+     "max": 1579.007297
+    },
+    "USD_Received": {
+     "blank": 20717,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 6060,
+     "sum": 12786.582621000005,
+     "min": 0.0,
+     "max": 1075.353514
+    },
+    "USD_Commitment_Defl": {
+     "blank": 7183,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 5522,
+     "sum": 47083.22226299997,
+     "min": 0.0,
+     "max": 1822.114738
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 1594,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 4001,
+     "sum": 42736.429061999756,
+     "min": 0.0,
+     "max": 1822.114738
+    },
+    "USD_GrantEquiv": {
+     "blank": 10088,
+     "non_numeric": 0,
+     "negative": 394,
+     "zero": 35,
+     "sum": 26328.66603400012,
+     "min": -20.0,
+     "max": 1579.007297
+    }
+   },
+   "sectors": [
+    [
+     "VIII.1. Emergency Response",
+     4303
+    ],
+    [
+     "I.5.a. Government & Civil Society-general",
+     4012
+    ],
+    [
+     "I.6. Other Social Infrastructure & Services",
+     1964
+    ],
+    [
+     "I.2.b. Basic Health",
+     1840
+    ],
+    [
+     "I.4. Water Supply & Sanitation",
+     1509
+    ],
+    [
+     "I.1.d. Post-Secondary Education",
+     1332
+    ],
+    [
+     "Administrative Costs of Donors",
+     1238
+    ],
+    [
+     "IV.2. Other Multisector",
+     1194
+    ],
+    [
+     "III.1.a. Agriculture",
+     1166
+    ],
+    [
+     "I.2.a. Health, General",
+     1153
+    ]
+   ],
+   "donors_distinct": 111
+  },
+  "tunisia": {
+   "rows": 2648,
+   "nums": {
+    "USD_Commitment": {
+     "blank": 775,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 710,
+     "sum": 2438.064871000002,
+     "min": 0.0,
+     "max": 400.0
+    },
+    "USD_Disbursement": {
+     "blank": 247,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 398,
+     "sum": 2662.4248650000054,
+     "min": 0.0,
+     "max": 400.0
+    },
+    "USD_Received": {
+     "blank": 1743,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 466,
+     "sum": 1340.542090999999,
+     "min": 0.0,
+     "max": 68.321026
+    },
+    "USD_Commitment_Defl": {
+     "blank": 775,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 710,
+     "sum": 2496.554100000003,
+     "min": 0.0,
+     "max": 409.548882
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 247,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 398,
+     "sum": 2716.775217000003,
+     "min": 0.0,
+     "max": 409.548882
+    },
+    "USD_GrantEquiv": {
+     "blank": 975,
+     "non_numeric": 0,
+     "negative": 20,
+     "zero": 4,
+     "sum": 1350.9011919999984,
+     "min": -0.214242,
+     "max": 400.0
+    }
+   }
+  }
+ },
+ {
+  "file": "CRS 2024 data.txt",
+  "rows": 370264,
+  "malformed": 22,
+  "exact_duplicates": 240,
+  "dup_crsid": 167992,
+  "nul_bytes": {
+   "lines": 1,
+   "chars": 1
+  },
+  "blank_rate": {
+   "Year": 0.0,
+   "DonorCode": 0.0,
+   "DEDonorcode": 0.0,
+   "DonorName": 0.0,
+   "AgencyCode": 0.0001,
+   "AgencyName": 0.0001,
+   "CrsID": 0.0005,
+   "ProjectNumber": 0.0911,
+   "InitialReport": 0.0043,
+   "RecipientCode": 0.0,
+   "DERecipientcode": 0.0,
+   "RecipientName": 0.0,
+   "RegionCode": 0.0085,
+   "DERegioncode": 0.0,
+   "RegionName": 0.0085,
+   "IncomegroupCode": 0.0085,
+   "DEIncomegroupCode": 0.0085,
+   "IncomegroupName": 0.0085,
+   "FlowCode": 0.0,
+   "FlowName": 0.0,
+   "Bi_Multi": 0.0001,
+   "Category": 0.0,
+   "Finance_T": 0.0,
+   "Aid_T": 0.0068,
+   "USD_Commitment": 0.2138,
+   "USD_Disbursement": 0.0836,
+   "USD_Received": 0.5729,
+   "USD_Commitment_Defl": 0.2138,
+   "USD_Disbursement_Defl": 0.0836,
+   "USD_Received_Defl": 0.5729,
+   "USD_Adjustment": 0.9782,
+   "USD_Adjustment_Defl": 0.9782,
+   "USD_AmountUntied": 0.5916,
+   "USD_AmountPartialTied": 0.8118,
+   "USD_AmountTied": 0.6607,
+   "USD_AmountUntied_Defl": 0.5916,
+   "USD_AmountPartialTied_Defl": 0.8118,
+   "USD_Amounttied_Defl": 0.6607,
+   "USD_IRTC": 0.9995,
+   "USD_Expert_Commitment": 0.9943,
+   "USD_Expert_Extended": 0.9945,
+   "USD_Export_Credit": 0.9999,
+   "CurrencyCode": 0.0001,
+   "Commitment_National": 0.2138,
+   "Disbursement_National": 0.0836,
+   "GrantEquiv": 0.4113,
+   "USD_GrantEquiv": 0.4113,
+   "USD_GrantEquiv_Defl": 0.4113,
+   "ShortDescription": 0.0155,
+   "ProjectTitle": 0.0168,
+   "PurposeCode": 0.0,
+   "PurposeName": 0.0,
+   "SectorCode": 0.0038,
+   "SectorName": 0.0038,
+   "ChannelCode": 0.0052,
+   "ChannelName": 0.0071,
+   "ChannelReportedName": 0.0657,
+   "ParentChannelCode": 0.0052,
+   "Geography": 0.8641,
+   "LDCflag": 0.9868,
+   "LDCflagName": 0.9868,
+   "ExpectedStartDate": 0.4561,
+   "CompletionDate": 0.466,
+   "LongDescription": 0.0904,
+   "SDGfocus": 0.2726,
+   "Keywords": 0.9366,
+   "Gender": 0.2899,
+   "Environment": 0.3957,
+   "DIG": 0.4091,
+   "Trade": 0.9999,
+   "RMNCH": 0.418,
+   "DRR": 0.4396,
+   "Nutrition": 0.5213,
+   "Disability": 0.6077,
+   "FTC": 0.8296,
+   "PBA": 0.9688,
+   "InvestmentProject": 0.9186,
+   "BlendedFinanceType": 0.9847,
+   "Biodiversity": 0.3686,
+   "ClimateMitigation": 0.3569,
+   "ClimateAdaptation": 0.3554,
+   "Desertification": 0.5435,
+   "CommitmentDate": 0.0113,
+   "TypeRepayment": 0.9796,
+   "NumberRepayment": 0.9797,
+   "Interest1": 0.9792,
+   "Interest2": 0.9849,
+   "Repaydate1": 0.984,
+   "Repaydate2": 0.9797,
+   "USD_Interest": 0.9261,
+   "USD_Outstanding": 0.9279,
+   "USD_Arrears_Principal": 0.9862,
+   "USD_Arrears_Interest": 0.9861,
+   "BudgetIdent": 0.0043,
+   "CapitalExpend": 0.9927,
+   "PSIflag": 0.9823,
+   "PSIflagName": 0.9823,
+   "PSIAddType": 0.9913,
+   "PSIAddDesc": 0.9893,
+   "PSIAddDevObj": 0.9891,
+   "USD_PSI_GrEq_Memo": 0.9954,
+   "USD_PSI_GrEq_Memo_Defl": 0.9954
+  },
+  "leading_trailing_spaces": {
+   "LongDescription": 2015,
+   "AgencyName": 863,
+   "CrsID": 232,
+   "PSIAddDesc": 152,
+   "ProjectTitle": 86,
+   "Geography": 84,
+   "ShortDescription": 70,
+   "PSIAddDevObj": 65,
+   "ChannelReportedName": 45,
+   "ProjectNumber": 5
+  },
+  "categorical": {
+   "Year": {
+    "distinct": 1,
+    "top": [
+     [
+      "2024",
+      370242
+     ]
+    ]
+   },
+   "DonorName": {
+    "distinct": 142,
+    "top": [
+     [
+      "United States",
+      53093
+     ],
+     [
+      "Germany",
+      21289
+     ],
+     [
+      "Japan",
+      19037
+     ],
+     [
+      "Canada",
+      19032
+     ],
+     [
+      "International Development Association",
+      18518
+     ],
+     [
+      "EU Institutions",
+      18189
+     ],
+     [
+      "France",
+      14620
+     ],
+     [
+      "Australia",
+      14213
+     ],
+     [
+      "Switzerland",
+      13756
+     ],
+     [
+      "Islamic Development Bank",
+      11597
+     ],
+     [
+      "Spain",
+      10667
+     ],
+     [
+      "World Health Organisation",
+      10386
+     ]
+    ]
+   },
+   "AgencyName": {
+    "distinct": 527,
+    "top": [
+     [
+      "Agency for International Development",
+      33258
+     ],
+     [
+      "IDA",
+      18518
+     ],
+     [
+      "Japanese International Co-operation Agency",
+      15833
+     ],
+     [
+      "Ministry of Foreign Affairs",
+      15466
+     ],
+     [
+      "European Commission",
+      15324
+     ],
+     [
+      "Federal Ministry for Economic Cooperation and Development",
+      14986
+     ],
+     [
+      "Global Affairs Canada",
+      14910
+     ],
+     [
+      "Australian Government",
+      14213
+     ],
+     [
+      "State Department",
+      12163
+     ],
+     [
+      "Swiss Agency for Development and Co-operation",
+      10123
+     ],
+     [
+      "UNICEF",
+      9310
+     ],
+     [
+      "UNAIDS",
+      7480
+     ]
+    ]
+   },
+   "RecipientName": {
+    "distinct": 166,
+    "top": [
+     [
+      "Bilateral, unspecified",
+      41099
+     ],
+     [
+      "India",
+      8407
+     ],
+     [
+      "Kenya",
+      6732
+     ],
+     [
+      "Bangladesh",
+      6255
+     ],
+     [
+      "Ethiopia",
+      5772
+     ],
+     [
+      "Africa, regional",
+      5567
+     ],
+     [
+      "Ukraine",
+      5518
+     ],
+     [
+      "Indonesia",
+      5510
+     ],
+     [
+      "Uganda",
+      5282
+     ],
+     [
+      "Nigeria",
+      5125
+     ],
+     [
+      "Tanzania",
+      5017
+     ],
+     [
+      "Senegal",
+      4886
+     ]
+    ]
+   },
+   "RegionName": {
+    "distinct": 17,
+    "top": [
+     [
+      "South of Sahara",
+      124893
+     ],
+     [
+      "South & Central Asia",
+      49508
+     ],
+     [
+      "Regional and Unspecified",
+      37961
+     ],
+     [
+      "Far East Asia",
+      31596
+     ],
+     [
+      "Europe",
+      24772
+     ],
+     [
+      "Caribbean & Central America",
+      23443
+     ],
+     [
+      "South America",
+      21677
+     ],
+     [
+      "Middle East",
+      17205
+     ],
+     [
+      "Oceania",
+      11554
+     ],
+     [
+      "North of Sahara",
+      11493
+     ],
+     [
+      "Africa",
+      5555
+     ],
+     [
+      "Asia",
+      3816
+     ]
+    ]
+   },
+   "IncomegroupName": {
+    "distinct": 6,
+    "top": [
+     [
+      "LDCs",
+      111712
+     ],
+     [
+      "LMICs",
+      93844
+     ],
+     [
+      "UMICs",
+      85968
+     ],
+     [
+      "Part I unallocated by income",
+      73592
+     ],
+     [
+      "",
+      3158
+     ],
+     [
+      "Other LICs",
+      1968
+     ]
+    ]
+   },
+   "FlowName": {
+    "distinct": 6,
+    "top": [
+     [
+      "ODA Grants",
+      295331
+     ],
+     [
+      "ODA Loans",
+      32143
+     ],
+     [
+      "Other Official Flows (non Export Credit)",
+      22294
+     ],
+     [
+      "Private Development Finance",
+      14144
+     ],
+     [
+      "Private Sector Instruments (PSI)",
+      6210
+     ],
+     [
+      "Equity Investment",
+      120
+     ]
+    ]
+   },
+   "Bi_Multi": {
+    "distinct": 8,
+    "top": [
+     [
+      "1",
+      235955
+     ],
+     [
+      "4",
+      107329
+     ],
+     [
+      "6",
+      14130
+     ],
+     [
+      "7",
+      4666
+     ],
+     [
+      "3",
+      4454
+     ],
+     [
+      "2",
+      3149
+     ],
+     [
+      "8",
+      539
+     ],
+     [
+      "",
+      20
+     ]
+    ]
+   },
+   "Category": {
+    "distinct": 4,
+    "top": [
+     [
+      "10",
+      327594
+     ],
+     [
+      "21",
+      22294
+     ],
+     [
+      "30",
+      14144
+     ],
+     [
+      "60",
+      6210
+     ]
+    ]
+   },
+   "Finance_T": {
+    "distinct": 34,
+    "top": [
+     [
+      "110",
+      309330
+     ],
+     [
+      "421",
+      56331
+     ],
+     [
+      "520",
+      1528
+     ],
+     [
+      "510",
+      1093
+     ],
+     [
+      "4222",
+      278
+     ],
+     [
+      "210",
+      238
+     ],
+     [
+      "431",
+      199
+     ],
+     [
+      "1100",
+      177
+     ],
+     [
+      "425",
+      150
+     ],
+     [
+      "432",
+      147
+     ],
+     [
+      "423",
+      141
+     ],
+     [
+      "1102",
+      121
+     ]
+    ]
+   },
+   "Aid_T": {
+    "distinct": 26,
+    "top": [
+     [
+      "C01",
+      241124
+     ],
+     [
+      "D02",
+      36876
+     ],
+     [
+      "G01",
+      23517
+     ],
+     [
+      "B03",
+      15134
+     ],
+     [
+      "E01",
+      10859
+     ],
+     [
+      "D01",
+      9995
+     ],
+     [
+      "B01",
+      9530
+     ],
+     [
+      "A02",
+      5503
+     ],
+     [
+      "H01",
+      3922
+     ],
+     [
+      "",
+      2514
+     ],
+     [
+      "B021",
+      2439
+     ],
+     [
+      "B032",
+      2208
+     ]
+    ]
+   },
+   "SectorName": {
+    "distinct": 51,
+    "top": [
+     [
+      "I.5.a. Government & Civil Society-general",
+      50174
+     ],
+     [
+      "IV.2. Other Multisector",
+      27508
+     ],
+     [
+      "III.1.a. Agriculture",
+      24236
+     ],
+     [
+      "I.2.b. Basic Health",
+      23972
+     ],
+     [
+      "Administrative Costs of Donors",
+      22353
+     ],
+     [
+      "VIII.1. Emergency Response",
+      20580
+     ],
+     [
+      "I.6. Other Social Infrastructure & Services",
+      18795
+     ],
+     [
+      "I.3. Population Policies/Programmes & Reproductive Health",
+      18419
+     ],
+     [
+      "IV.1. General Environment Protection",
+      15813
+     ],
+     [
+      "I.4. Water Supply & Sanitation",
+      14214
+     ],
+     [
+      "I.1.d. Post-Secondary Education",
+      12552
+     ],
+     [
+      "I.2.a. Health, General",
+      12319
+     ]
+    ]
+   },
+   "PurposeName": {
+    "distinct": 269,
+    "top": [
+     [
+      "Administrative costs (non-sector allocable)",
+      22352
+     ],
+     [
+      "Material relief assistance and services",
+      13455
+     ],
+     [
+      "Multisector aid",
+      12819
+     ],
+     [
+      "Higher education",
+      11347
+     ],
+     [
+      "Democratic participation and civil society",
+      10000
+     ],
+     [
+      "Human rights",
+      9066
+     ],
+     [
+      "STD control including HIV/AIDS",
+      9059
+     ],
+     [
+      "Sectors not specified",
+      8597
+     ],
+     [
+      "Health policy and administrative management",
+      8096
+     ],
+     [
+      "Public sector policy and administrative management",
+      7452
+     ],
+     [
+      "Infectious disease control",
+      7282
+     ],
+     [
+      "Environmental policy and administrative management",
+      6923
+     ]
+    ]
+   },
+   "ChannelName": {
+    "distinct": 334,
+    "top": [
+     [
+      "Recipient Government",
+      61253
+     ],
+     [
+      "Donor country-based NGO",
+      51430
+     ],
+     [
+      "Central Government (donor govt.)",
+      21818
+     ],
+     [
+      "University, college or other teaching institution, research institute or think-tank",
+      19456
+     ],
+     [
+      "Private sector in provider country",
+      19304
+     ],
+     [
+      "Developing country-based NGO",
+      19053
+     ],
+     [
+      "Central Government (recipient govt.)",
+      15887
+     ],
+     [
+      "Private sector in recipient country",
+      14054
+     ],
+     [
+      "United Nations Children’s Fund",
+      13004
+     ],
+     [
+      "Other public entities in donor country",
+      9989
+     ],
+     [
+      "International NGO",
+      9506
+     ],
+     [
+      "Public corporations (donor govt.)",
+      8465
+     ]
+    ]
+   },
+   "CurrencyCode": {
+    "distinct": 25,
+    "top": [
+     [
+      "302",
+      210439
+     ],
+     [
+      "918",
+      67733
+     ],
+     [
+      "701",
+      18976
+     ],
+     [
+      "301",
+      18956
+     ],
+     [
+      "11",
+      14268
+     ],
+     [
+      "801",
+      14207
+     ],
+     [
+      "12",
+      8622
+     ],
+     [
+      "10",
+      6496
+     ],
+     [
+      "8",
+      3841
+     ],
+     [
+      "3",
+      2211
+     ],
+     [
+      "820",
+      1129
+     ],
+     [
+      "76",
+      785
+     ]
+    ]
+   },
+   "Gender": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      137401
+     ],
+     [
+      "",
+      107330
+     ],
+     [
+      "1",
+      98012
+     ],
+     [
+      "2",
+      27499
+     ]
+    ]
+   },
+   "Environment": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      156312
+     ],
+     [
+      "",
+      146524
+     ],
+     [
+      "1",
+      39503
+     ],
+     [
+      "2",
+      27903
+     ]
+    ]
+   },
+   "ClimateMitigation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      204272
+     ],
+     [
+      "",
+      132130
+     ],
+     [
+      "1",
+      23534
+     ],
+     [
+      "2",
+      10306
+     ]
+    ]
+   },
+   "ClimateAdaptation": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      193432
+     ],
+     [
+      "",
+      131580
+     ],
+     [
+      "1",
+      33578
+     ],
+     [
+      "2",
+      11652
+     ]
+    ]
+   },
+   "Biodiversity": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      202396
+     ],
+     [
+      "",
+      136464
+     ],
+     [
+      "1",
+      21213
+     ],
+     [
+      "2",
+      10169
+     ]
+    ]
+   },
+   "Desertification": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      201242
+     ],
+     [
+      "0",
+      160331
+     ],
+     [
+      "1",
+      6925
+     ],
+     [
+      "2",
+      1744
+     ]
+    ]
+   },
+   "DIG": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      151474
+     ],
+     [
+      "0",
+      143781
+     ],
+     [
+      "2",
+      38665
+     ],
+     [
+      "1",
+      36322
+     ]
+    ]
+   },
+   "RMNCH": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      191415
+     ],
+     [
+      "",
+      154783
+     ],
+     [
+      "1",
+      12185
+     ],
+     [
+      "2",
+      11859
+     ]
+    ]
+   },
+   "Nutrition": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      193035
+     ],
+     [
+      "0",
+      156831
+     ],
+     [
+      "1",
+      15678
+     ],
+     [
+      "2",
+      4698
+     ]
+    ]
+   },
+   "Disability": {
+    "distinct": 4,
+    "top": [
+     [
+      "",
+      224996
+     ],
+     [
+      "0",
+      124893
+     ],
+     [
+      "1",
+      17663
+     ],
+     [
+      "2",
+      2690
+     ]
+    ]
+   },
+   "DRR": {
+    "distinct": 4,
+    "top": [
+     [
+      "0",
+      192717
+     ],
+     [
+      "",
+      162779
+     ],
+     [
+      "1",
+      9441
+     ],
+     [
+      "2",
+      5305
+     ]
+    ]
+   },
+   "Trade": {
+    "distinct": 1,
+    "top": [
+     [
+      "",
+      370242
+     ]
+    ]
+   },
+   "LDCflagName": {
+    "distinct": 6,
+    "top": [
+     [
+      "",
+      365395
+     ],
+     [
+      "Estimate, based on some other methodology",
+      2428
+     ],
+     [
+      "Estimate, based on population",
+      1483
+     ],
+     [
+      "Exact expenditure",
+      445
+     ],
+     [
+      "Estimate, based on geographic breakdown of fund’s expenditures",
+      421
+     ],
+     [
+      "Estimate, based on number of countries",
+      70
+     ]
+    ]
+   },
+   "InitialReport": {
+    "distinct": 6,
+    "top": [
+     [
+      "3",
+      142859
+     ],
+     [
+      "8",
+      114507
+     ],
+     [
+      "1",
+      111273
+     ],
+     [
+      "",
+      1594
+     ],
+     [
+      "2",
+      8
+     ],
+     [
+      "9",
+      1
+     ]
+    ]
+   },
+   "SDGfocus": {
+    "distinct": 18775,
+    "top": [
+     [
+      "",
+      100945
+     ],
+     [
+      "3.3",
+      8377
+     ],
+     [
+      "17",
+      7728
+     ],
+     [
+      "4",
+      6645
+     ],
+     [
+      "1",
+      5355
+     ],
+     [
+      "16",
+      4877
+     ],
+     [
+      "9.5;3.8;3.7",
+      4335
+     ],
+     [
+      "3",
+      3549
+     ],
+     [
+      "5;16",
+      2488
+     ],
+     [
+      "3.8",
+      2301
+     ],
+     [
+      "2",
+      2159
+     ],
+     [
+      "4.7",
+      2143
+     ]
+    ]
+   }
+  },
+  "numeric": {
+   "USD_Commitment": {
+    "blank": 79152,
+    "non_numeric": 0,
+    "negative": 15,
+    "zero": 84869,
+    "sum": 556547.6942339813,
+    "min": -1072.178164,
+    "max": 20000.0
+   },
+   "USD_Disbursement": {
+    "blank": 30953,
+    "non_numeric": 0,
+    "negative": 70,
+    "zero": 45935,
+    "sum": 493417.74386998545,
+    "min": -1.07289,
+    "max": 20000.0
+   },
+   "USD_Received": {
+    "blank": 212112,
+    "non_numeric": 0,
+    "negative": 0,
+    "zero": 113009,
+    "sum": 93105.38523499909,
+    "min": 0.0,
+    "max": 612.740901
+   },
+   "USD_Commitment_Defl": {
+    "blank": 79152,
+    "non_numeric": 0,
+    "negative": 15,
+    "zero": 84869,
+    "sum": 556547.6942339813,
+    "min": -1072.178164,
+    "max": 20000.0
+   },
+   "USD_Disbursement_Defl": {
+    "blank": 30953,
+    "non_numeric": 0,
+    "negative": 70,
+    "zero": 45935,
+    "sum": 493417.74386998545,
+    "min": -1.07289,
+    "max": 20000.0
+   },
+   "USD_GrantEquiv": {
+    "blank": 152306,
+    "non_numeric": 0,
+    "negative": 4991,
+    "zero": 536,
+    "sum": 260315.61483700143,
+    "min": -141.302617,
+    "max": 7313.754863
+   }
+  },
+  "date_shapes": {
+   "CommitmentDate": [
+    [
+     "9999-99-99",
+     366074
+    ],
+    [
+     "<blank>",
+     4168
+    ]
+   ],
+   "ExpectedStartDate": [
+    [
+     "9999-99-99",
+     201352
+    ],
+    [
+     "<blank>",
+     168890
+    ]
+   ],
+   "CompletionDate": [
+    [
+     "9999-99-99",
+     197704
+    ],
+    [
+     "<blank>",
+     172538
+    ]
+   ]
+  },
+  "mena": {
+   "rows": 28698,
+   "bi_multi_2": 0,
+   "recipients": [
+    [
+     "West Bank and Gaza Strip",
+     3829
+    ],
+    [
+     "Egypt",
+     3471
+    ],
+    [
+     "Morocco",
+     3192
+    ],
+    [
+     "Lebanon",
+     2954
+    ],
+    [
+     "Tunisia",
+     2702
+    ],
+    [
+     "Jordan",
+     2622
+    ],
+    [
+     "Yemen",
+     1934
+    ],
+    [
+     "Middle East, regional",
+     1799
+    ],
+    [
+     "Syrian Arab Republic",
+     1798
+    ],
+    [
+     "Iraq",
+     1433
+    ],
+    [
+     "Algeria",
+     913
+    ],
+    [
+     "Iran",
+     836
+    ],
+    [
+     "Libya",
+     780
+    ],
+    [
+     "North of Sahara, regional",
+     435
+    ]
+   ],
+   "donors": [
+    [
+     "United States",
+     3006
+    ],
+    [
+     "Germany",
+     2053
+    ],
+    [
+     "France",
+     1896
+    ],
+    [
+     "Islamic Development Bank",
+     1809
+    ],
+    [
+     "EU Institutions",
+     1762
+    ],
+    [
+     "Canada",
+     1340
+    ],
+    [
+     "Italy",
+     1234
+    ],
+    [
+     "Japan",
+     1232
+    ],
+    [
+     "Switzerland",
+     1221
+    ],
+    [
+     "Spain",
+     1208
+    ]
+   ],
+   "flows": [
+    [
+     "ODA Grants",
+     23399
+    ],
+    [
+     "Other Official Flows (non Export Credit)",
+     2673
+    ],
+    [
+     "ODA Loans",
+     2069
+    ],
+    [
+     "Private Sector Instruments (PSI)",
+     310
+    ],
+    [
+     "Private Development Finance",
+     240
+    ],
+    [
+     "Equity Investment",
+     7
+    ]
+   ],
+   "nums": {
+    "USD_Commitment": {
+     "blank": 6110,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 6619,
+     "sum": 42915.19027399986,
+     "min": 0.0,
+     "max": 1980.906684
+    },
+    "USD_Disbursement": {
+     "blank": 2238,
+     "non_numeric": 0,
+     "negative": 9,
+     "zero": 3298,
+     "sum": 41761.74902099999,
+     "min": -0.39147,
+     "max": 1980.906684
+    },
+    "USD_Received": {
+     "blank": 15753,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 9379,
+     "sum": 12961.367915000017,
+     "min": 0.0,
+     "max": 445.463984
+    },
+    "USD_Commitment_Defl": {
+     "blank": 6110,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 6619,
+     "sum": 42915.19027399986,
+     "min": 0.0,
+     "max": 1980.906684
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 2238,
+     "non_numeric": 0,
+     "negative": 9,
+     "zero": 3298,
+     "sum": 41761.74902099999,
+     "min": -0.39147,
+     "max": 1980.906684
+    },
+    "USD_GrantEquiv": {
+     "blank": 10357,
+     "non_numeric": 0,
+     "negative": 387,
+     "zero": 47,
+     "sum": 25445.297415,
+     "min": -27.668033,
+     "max": 1980.906684
+    }
+   },
+   "sectors": [
+    [
+     "I.5.a. Government & Civil Society-general",
+     3602
+    ],
+    [
+     "VIII.1. Emergency Response",
+     3601
+    ],
+    [
+     "I.6. Other Social Infrastructure & Services",
+     1851
+    ],
+    [
+     "I.1.d. Post-Secondary Education",
+     1729
+    ],
+    [
+     "IV.2. Other Multisector",
+     1707
+    ],
+    [
+     "I.4. Water Supply & Sanitation",
+     1554
+    ],
+    [
+     "I.2.b. Basic Health",
+     1376
+    ],
+    [
+     "III.1.a. Agriculture",
+     1339
+    ],
+    [
+     "Administrative Costs of Donors",
+     1265
+    ],
+    [
+     "I.1.a. Education, Level Unspecified",
+     1092
+    ]
+   ],
+   "donors_distinct": 110
+  },
+  "tunisia": {
+   "rows": 2702,
+   "nums": {
+    "USD_Commitment": {
+     "blank": 829,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 694,
+     "sum": 2277.3052800000014,
+     "min": 0.0,
+     "max": 217.8
+    },
+    "USD_Disbursement": {
+     "blank": 329,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 326,
+     "sum": 2601.697333000005,
+     "min": 0.0,
+     "max": 162.232317
+    },
+    "USD_Received": {
+     "blank": 1513,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 668,
+     "sum": 1611.0572939999988,
+     "min": 0.0,
+     "max": 45.17189
+    },
+    "USD_Commitment_Defl": {
+     "blank": 829,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 694,
+     "sum": 2277.3052800000014,
+     "min": 0.0,
+     "max": 217.8
+    },
+    "USD_Disbursement_Defl": {
+     "blank": 329,
+     "non_numeric": 0,
+     "negative": 0,
+     "zero": 326,
+     "sum": 2601.697333000005,
+     "min": 0.0,
+     "max": 162.232317
+    },
+    "USD_GrantEquiv": {
+     "blank": 1085,
+     "non_numeric": 0,
+     "negative": 30,
+     "zero": 3,
+     "sum": 1102.810188999997,
+     "min": -0.153306,
+     "max": 162.232317
+    }
+   }
+  }
+ }
+]

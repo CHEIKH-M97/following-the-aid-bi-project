@@ -1,0 +1,1004 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 1:09:30 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-B1I9E87S"
+  DTS:CreatorName="LAPTOP-B1I9E87S\User"
+  DTS:Description="Channels of delivery (first implementing partner) grouped into the OECD channel categories."
+  DTS:DTSID="{120DC938-7CA1-45A8-819A-2DFD9B54AA48}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="08_Load_DimChannel"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{67820E34-8D0B-45A7-B156-43F439AA6682}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AidDW]"
+      DTS:CreationName="OLEDB"
+      DTS:Description="AidDW data warehouse (SQL Server)"
+      DTS:DTSID="{BE7324A3-AAB9-4424-B080-349B71B958C8}"
+      DTS:ObjectName="AidDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AidDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=AidETL;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A3FB1058-A768-4595-BDF7-1DE5DA79A1F2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsExisting">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{44CD8DF3-1A41-405F-8F01-30AF7CE1ABFD}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsInserted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{97DD9F49-FF62-46E9-AF6B-3A38B0680E2B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load dw_DimChannel"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{789EF0F4-4857-416D-9836-D6DD9EDF236F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load dw_DimChannel"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          autoAdjustBufferSize="true"
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\CNT - Already loaded"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Already loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsExisting</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\CNT - Already loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\CNT - Already loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\CNT - Already loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\CNT - New members"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - New members">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsInserted</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\CNT - New members.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\CNT - New members.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\CNT - New members.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\CNT - Rows read"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Rows read">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\CNT - Rows read.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\CNT - Rows read.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\CNT - Rows read.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\DER - Category digit"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Category digit"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\DER - Category digit.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category digit.Inputs[Derived Column Input].Columns[ChannelCode]"
+                      cachedDataType="i4"
+                      cachedName="ChannelCode"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelCode]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\DER - Category digit.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Output].Columns[CategoryDigit]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Output].Columns[CategoryDigit]"
+                      name="CategoryDigit"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelCode]} / 10000</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ChannelCode / 10000</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\DER - Category digit.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\DER - Category name"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Category name"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\DER - Category name.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category name.Inputs[Derived Column Input].Columns[lkp_ChannelCategoryName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="lkp_ChannelCategoryName"
+                      lineageId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Match Output].Columns[lkp_ChannelCategoryName]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\DER - Category name.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Output].Columns[ChannelCategoryName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="202"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Output].Columns[ChannelCategoryName]"
+                      name="ChannelCategoryName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACENULL](#{Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Match Output].Columns[lkp_ChannelCategoryName]},"Unspecified")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(lkp_ChannelCategoryName,"Unspecified")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\DER - Category name.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Already in dw_DimChannel"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ChannelCode FROM dw.DimChannel</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ChannelCode" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Inputs[Lookup Input].Columns[ChannelCode]"
+                      cachedDataType="i4"
+                      cachedName="ChannelCode"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ChannelCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\LKP - Channel category"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Channel category"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ChannelCategoryCode / 10000 AS CategoryDigit, ChannelCategoryName FROM stg.Lkp_ChannelCategory</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CategoryDigit" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ChannelCategoryName" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Inputs[Lookup Input].Columns[CategoryDigit]"
+                      cachedDataType="i4"
+                      cachedName="CategoryDigit"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Output].Columns[CategoryDigit]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CategoryDigit</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Match Output].Columns[lkp_ChannelCategoryName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="100"
+                      lineageId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Match Output].Columns[lkp_ChannelCategoryName]"
+                      name="lkp_ChannelCategoryName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ChannelCategoryName</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE_DST - dw_DimChannel"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[DimChannel]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].Columns[ChannelCode]"
+                      cachedDataType="i4"
+                      cachedName="ChannelCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ChannelCode]"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].Columns[ChannelName]"
+                      cachedDataType="wstr"
+                      cachedLength="300"
+                      cachedName="ChannelName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ChannelName]"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].Columns[ParentChannelCode]"
+                      cachedDataType="i4"
+                      cachedName="ParentChannelCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ParentChannelCode]"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ParentChannelCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].Columns[ChannelCategoryName]"
+                      cachedDataType="wstr"
+                      cachedLength="202"
+                      cachedName="ChannelCategoryName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ChannelCategoryName]"
+                      lineageId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Output].Columns[ChannelCategoryName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ChannelKey]"
+                      dataType="i4"
+                      name="ChannelKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ChannelCode]"
+                      dataType="i4"
+                      name="ChannelCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ChannelName]"
+                      dataType="wstr"
+                      length="300"
+                      name="ChannelName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ParentChannelCode]"
+                      dataType="i4"
+                      name="ParentChannelCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input].ExternalColumns[ChannelCategoryName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ChannelCategoryName" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE_SRC - Members from stg_CRS_Clean"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH ranked AS (
+    SELECT ChannelCode, ChannelName, ParentChannelCode,
+           ROW_NUMBER() OVER (PARTITION BY ChannelCode ORDER BY ReportingYear DESC, CleanRowID DESC) AS rn
+    FROM stg.CRS_Clean
+)
+SELECT ChannelCode, ChannelName, ParentChannelCode
+FROM ranked
+WHERE rn = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[ChannelCode]"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelCode]"
+                      name="ChannelCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[ChannelName]"
+                      length="300"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ChannelName]"
+                      name="ChannelName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ParentChannelCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[ParentChannelCode]"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[ParentChannelCode]"
+                      name="ParentChannelCode"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[ChannelCode]"
+                      dataType="i4"
+                      name="ChannelCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[ChannelName]"
+                      dataType="wstr"
+                      length="300"
+                      name="ChannelName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[ParentChannelCode]"
+                      dataType="i4"
+                      name="ParentChannelCode" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ChannelCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ChannelCode]"
+                      name="ChannelCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ChannelName]"
+                      dataType="wstr"
+                      length="300"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ChannelName]"
+                      name="ChannelName" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ParentChannelCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ParentChannelCode]"
+                      name="ParentChannelCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[Derived Column Output1]"
+              endId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load dw_DimChannel\DER - Category name.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[Derived Column Output]"
+              endId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load dw_DimChannel\DER - Category digit.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[Lookup Match Output1]"
+              endId="Package\DFT - Load dw_DimChannel\CNT - Already loaded.Inputs[Row Count Input 1]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[Lookup Match Output]"
+              endId="Package\DFT - Load dw_DimChannel\DER - Category name.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimChannel\LKP - Channel category.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[Lookup No Match Output]"
+              endId="Package\DFT - Load dw_DimChannel\CNT - New members.Inputs[Row Count Input 1]"
+              name="Lookup No Match Output"
+              startId="Package\DFT - Load dw_DimChannel\LKP - Already in dw_DimChannel.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load dw_DimChannel\CNT - Rows read.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load dw_DimChannel\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[Row Count Output 11]"
+              endId="Package\DFT - Load dw_DimChannel\OLE_DST - dw_DimChannel.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Load dw_DimChannel\CNT - New members.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT - Load dw_DimChannel.Paths[Row Count Output 1]"
+              endId="Package\DFT - Load dw_DimChannel\DER - Category digit.Inputs[Derived Column Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Load dw_DimChannel\CNT - Rows read.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log row counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{7A33489E-8A99-476A-AFFD-0F8CEACF0DE7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log row counts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'08_Load_DimChannel', @StepName = N'" + "Load dw.DimChannel" + "', @TargetTable = N'dw.DimChannel', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsExisting])</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BE7324A3-AAB9-4424-B080-349B71B958C8}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'08_Load_DimChannel', @StepName = N'Load dw.DimChannel', @TargetTable = N'dw.DimChannel', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{E9F399FF-925B-4280-A197-959620F1C3E8\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{E9F399FF-925B-4280-A197-959620F1C3E8}"
+      DTS:From="Package\DFT - Load dw_DimChannel"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{E9F399FF-925B-4280-A197-959620F1C3E8}"
+      DTS:To="Package\SQL - Log row counts" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

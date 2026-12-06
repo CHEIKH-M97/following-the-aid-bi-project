@@ -1,0 +1,15 @@
+﻿TotalDisb=15180.900
+TotalCommit=16723.800
+DisbConst=16145.400
+GrantEq=6589.100
+Activities=15818.000
+ActiveDonors=84.000
+DisbRate=90.800
+GrantShare=32.500
+LoanShare=67.000
+ClimateShare=13.900
+GenderShare=36.900
+Top5Share=62.300
+AvgActivity=0.960
+ShareMENA=6.100
+YoY2024=-2.300

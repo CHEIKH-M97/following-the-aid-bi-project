@@ -1,0 +1,1484 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 1:09:30 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-B1I9E87S"
+  DTS:CreatorName="LAPTOP-B1I9E87S\User"
+  DTS:Description="Combinations of flow category, flow, finance type and aid type, with labels from the OECD code lists."
+  DTS:DTSID="{90AC2B68-477D-405B-B7D5-D166500C537E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="07_Load_DimFlowType"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{8E1581D8-643F-4C92-B231-CCF03AA8E450}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AidDW]"
+      DTS:CreationName="OLEDB"
+      DTS:Description="AidDW data warehouse (SQL Server)"
+      DTS:DTSID="{DC9E8A48-DD43-437E-825D-6072302C6F8F}"
+      DTS:ObjectName="AidDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AidDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=AidETL;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DA3BB1AD-E9DE-4837-AA60-37257E79899C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsExisting">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C0D6F0F1-25B2-4821-992E-A2B9382586B1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsInserted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0FECBCD2-C154-4731-AF76-A432C653FC55}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load dw_DimFlowType"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{7773D8E1-486E-423B-A7C3-0F0509BD68F8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load dw_DimFlowType"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          autoAdjustBufferSize="true"
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\CNT - Already loaded"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Already loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsExisting</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\CNT - Already loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\CNT - Already loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\CNT - Already loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\CNT - New members"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - New members">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsInserted</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\CNT - New members.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\CNT - New members.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\CNT - New members.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\CNT - Rows read"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Rows read">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\CNT - Rows read.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\CNT - Rows read.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\CNT - Rows read.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Labels and instrument"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input].Columns[FinanceTypeCode]"
+                      cachedDataType="i2"
+                      cachedName="FinanceTypeCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input].Columns[AidTypeCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AidTypeCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AidTypeCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input].Columns[lkp_CategoryName]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="lkp_CategoryName"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Match Output].Columns[lkp_CategoryName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input].Columns[lkp_FinanceTypeName]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="lkp_FinanceTypeName"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Match Output].Columns[lkp_FinanceTypeName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input].Columns[lkp_AidTypeName]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="lkp_AidTypeName"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Match Output].Columns[lkp_AidTypeName]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[CategoryName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="402"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[CategoryName]"
+                      name="CategoryName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACENULL](#{Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Match Output].Columns[lkp_CategoryName]},"Unknown category")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(lkp_CategoryName,"Unknown category")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[FinanceTypeName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="402"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[FinanceTypeName]"
+                      name="FinanceTypeName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACENULL](#{Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Match Output].Columns[lkp_FinanceTypeName]},"Unknown finance type")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(lkp_FinanceTypeName,"Unknown finance type")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[AidTypeName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="402"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[AidTypeName]"
+                      name="AidTypeName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AidTypeCode]} == "UNK" ? "Not reported" : [REPLACENULL](#{Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Match Output].Columns[lkp_AidTypeName]},"Unknown aid type")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">AidTypeCode == "UNK" ? "Not reported" : REPLACENULL(lkp_AidTypeName,"Unknown aid type")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[FinancingInstrument]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="17"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[FinancingInstrument]"
+                      name="FinancingInstrument"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &lt; 400 ? "Grant" : (#{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &gt;= 420 &amp;&amp; #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &lt; 430) || (#{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &gt;= 4220 &amp;&amp; #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &lt; 4230) ? "Debt instrument" : #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &gt;= 430 &amp;&amp; #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &lt; 500 ? "Mezzanine finance" : #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &gt;= 500 &amp;&amp; #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &lt; 600 ? "Equity" : #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &gt;= 600 &amp;&amp; #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &lt; 700 ? "Debt relief" : #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &gt;= 1000 &amp;&amp; #{Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]} &lt; 1200 ? "Guarantee" : "Other"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">FinanceTypeCode &lt; 400 ? "Grant" : (FinanceTypeCode &gt;= 420 &amp;&amp; FinanceTypeCode &lt; 430) || (FinanceTypeCode &gt;= 4220 &amp;&amp; FinanceTypeCode &lt; 4230) ? "Debt instrument" : FinanceTypeCode &gt;= 430 &amp;&amp; FinanceTypeCode &lt; 500 ? "Mezzanine finance" : FinanceTypeCode &gt;= 500 &amp;&amp; FinanceTypeCode &lt; 600 ? "Equity" : FinanceTypeCode &gt;= 600 &amp;&amp; FinanceTypeCode &lt; 700 ? "Debt relief" : FinanceTypeCode &gt;= 1000 &amp;&amp; FinanceTypeCode &lt; 1200 ? "Guarantee" : "Other"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Aid type name"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT AidTypeCode, AidTypeName FROM stg.Lkp_AidType</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="AidTypeCode" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AidTypeName" dataType="DT_WSTR" length="200" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Inputs[Lookup Input].Columns[AidTypeCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AidTypeCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AidTypeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">AidTypeCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Match Output].Columns[lkp_AidTypeName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="200"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Match Output].Columns[lkp_AidTypeName]"
+                      name="lkp_AidTypeName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">AidTypeName</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Already in dw_DimFlowType"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CategoryCode, FlowCode, FinanceTypeCode, AidTypeCode FROM dw.DimFlowType</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CategoryCode" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FlowCode" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FinanceTypeCode" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AidTypeCode" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input].Columns[CategoryCode]"
+                      cachedDataType="i2"
+                      cachedName="CategoryCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[CategoryCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CategoryCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input].Columns[FlowCode]"
+                      cachedDataType="i2"
+                      cachedName="FlowCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FlowCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">FlowCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input].Columns[FinanceTypeCode]"
+                      cachedDataType="i2"
+                      cachedName="FinanceTypeCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">FinanceTypeCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input].Columns[AidTypeCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AidTypeCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AidTypeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">AidTypeCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\LKP - Category name"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Category name"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CategoryCode, CategoryName FROM stg.Lkp_Category</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="CategoryCode" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CategoryName" dataType="DT_WSTR" length="200" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Inputs[Lookup Input].Columns[CategoryCode]"
+                      cachedDataType="i2"
+                      cachedName="CategoryCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[CategoryCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">CategoryCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Match Output].Columns[lkp_CategoryName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="200"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Match Output].Columns[lkp_CategoryName]"
+                      name="lkp_CategoryName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">CategoryName</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Finance type name"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT FinanceTypeCode, FinanceTypeName FROM stg.Lkp_FinanceType</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="FinanceTypeCode" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FinanceTypeName" dataType="DT_WSTR" length="200" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Inputs[Lookup Input].Columns[FinanceTypeCode]"
+                      cachedDataType="i2"
+                      cachedName="FinanceTypeCode"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">FinanceTypeCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Match Output].Columns[lkp_FinanceTypeName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="200"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Match Output].Columns[lkp_FinanceTypeName]"
+                      name="lkp_FinanceTypeName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">FinanceTypeName</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE_DST - dw_DimFlowType"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[DimFlowType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[CategoryCode]"
+                      cachedDataType="i2"
+                      cachedName="CategoryCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[CategoryCode]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[CategoryCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[FlowCode]"
+                      cachedDataType="i2"
+                      cachedName="FlowCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FlowCode]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FlowCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[FlowName]"
+                      cachedDataType="wstr"
+                      cachedLength="60"
+                      cachedName="FlowName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FlowName]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FlowName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[FinanceTypeCode]"
+                      cachedDataType="i2"
+                      cachedName="FinanceTypeCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FinanceTypeCode]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[AidTypeCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="AidTypeCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[AidTypeCode]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AidTypeCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[CategoryName]"
+                      cachedDataType="wstr"
+                      cachedLength="402"
+                      cachedName="CategoryName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[CategoryName]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[CategoryName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[FinanceTypeName]"
+                      cachedDataType="wstr"
+                      cachedLength="402"
+                      cachedName="FinanceTypeName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FinanceTypeName]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[FinanceTypeName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[AidTypeName]"
+                      cachedDataType="wstr"
+                      cachedLength="402"
+                      cachedName="AidTypeName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[AidTypeName]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[AidTypeName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].Columns[FinancingInstrument]"
+                      cachedDataType="wstr"
+                      cachedLength="17"
+                      cachedName="FinancingInstrument"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FinancingInstrument]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output].Columns[FinancingInstrument]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FlowTypeKey]"
+                      dataType="i4"
+                      name="FlowTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[CategoryCode]"
+                      dataType="i2"
+                      name="CategoryCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[CategoryName]"
+                      dataType="wstr"
+                      length="200"
+                      name="CategoryName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FlowCode]"
+                      dataType="i2"
+                      name="FlowCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FlowName]"
+                      dataType="wstr"
+                      length="60"
+                      name="FlowName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FinanceTypeCode]"
+                      dataType="i2"
+                      name="FinanceTypeCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FinanceTypeName]"
+                      dataType="wstr"
+                      length="200"
+                      name="FinanceTypeName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[AidTypeCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="AidTypeCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[AidTypeName]"
+                      dataType="wstr"
+                      length="200"
+                      name="AidTypeName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input].ExternalColumns[FinancingInstrument]"
+                      dataType="wstr"
+                      length="30"
+                      name="FinancingInstrument" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE_SRC - Members from stg_CRS_Clean"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH ranked AS (
+    SELECT CategoryCode, FlowCode, FlowName, FinanceTypeCode, AidTypeCode,
+           ROW_NUMBER() OVER (PARTITION BY CategoryCode, FlowCode, FinanceTypeCode, AidTypeCode ORDER BY ReportingYear DESC, CleanRowID DESC) AS rn
+    FROM stg.CRS_Clean
+)
+SELECT CategoryCode, FlowCode, FlowName, FinanceTypeCode, AidTypeCode
+FROM ranked
+WHERE rn = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[CategoryCode]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[CategoryCode]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[CategoryCode]"
+                      name="CategoryCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FlowCode]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[FlowCode]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FlowCode]"
+                      name="FlowCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FlowName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[FlowName]"
+                      length="60"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FlowName]"
+                      name="FlowName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[FinanceTypeCode]"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[FinanceTypeCode]"
+                      name="FinanceTypeCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AidTypeCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[AidTypeCode]"
+                      length="10"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AidTypeCode]"
+                      name="AidTypeCode"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[CategoryCode]"
+                      dataType="i2"
+                      name="CategoryCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[FlowCode]"
+                      dataType="i2"
+                      name="FlowCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[FlowName]"
+                      dataType="wstr"
+                      length="60"
+                      name="FlowName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[FinanceTypeCode]"
+                      dataType="i2"
+                      name="FinanceTypeCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[AidTypeCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="AidTypeCode" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[CategoryCode]"
+                      dataType="i2"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[CategoryCode]"
+                      name="CategoryCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[FlowCode]"
+                      dataType="i2"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[FlowCode]"
+                      name="FlowCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[FlowName]"
+                      dataType="wstr"
+                      length="60"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[FlowName]"
+                      name="FlowName" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[FinanceTypeCode]"
+                      dataType="i2"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[FinanceTypeCode]"
+                      name="FinanceTypeCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[AidTypeCode]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[AidTypeCode]"
+                      name="AidTypeCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Derived Column Output]"
+              endId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Lookup Match Output3]"
+              endId="Package\DFT - Load dw_DimFlowType\CNT - Already loaded.Inputs[Row Count Input 1]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Lookup Match Output2]"
+              endId="Package\DFT - Load dw_DimFlowType\DER - Labels and instrument.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Lookup Match Output1]"
+              endId="Package\DFT - Load dw_DimFlowType\LKP - Aid type name.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Lookup Match Output]"
+              endId="Package\DFT - Load dw_DimFlowType\LKP - Finance type name.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Lookup No Match Output]"
+              endId="Package\DFT - Load dw_DimFlowType\CNT - New members.Inputs[Row Count Input 1]"
+              name="Lookup No Match Output"
+              startId="Package\DFT - Load dw_DimFlowType\LKP - Already in dw_DimFlowType.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load dw_DimFlowType\CNT - Rows read.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load dw_DimFlowType\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Row Count Output 11]"
+              endId="Package\DFT - Load dw_DimFlowType\OLE_DST - dw_DimFlowType.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Load dw_DimFlowType\CNT - New members.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT - Load dw_DimFlowType.Paths[Row Count Output 1]"
+              endId="Package\DFT - Load dw_DimFlowType\LKP - Category name.Inputs[Lookup Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Load dw_DimFlowType\CNT - Rows read.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log row counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{153EEB00-CB77-4EFD-87FE-CF0141786E98}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log row counts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'07_Load_DimFlowType', @StepName = N'" + "Load dw.DimFlowType" + "', @TargetTable = N'dw.DimFlowType', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsExisting])</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{DC9E8A48-DD43-437E-825D-6072302C6F8F}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'07_Load_DimFlowType', @StepName = N'Load dw.DimFlowType', @TargetTable = N'dw.DimFlowType', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{372C272B-8675-4D13-9E12-E91A6B20CB8F\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{372C272B-8675-4D13-9E12-E91A6B20CB8F}"
+      DTS:From="Package\DFT - Load dw_DimFlowType"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{372C272B-8675-4D13-9E12-E91A6B20CB8F}"
+      DTS:To="Package\SQL - Log row counts" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

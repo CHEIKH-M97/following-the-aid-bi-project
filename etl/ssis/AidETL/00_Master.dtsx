@@ -1,0 +1,299 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 1:09:23 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-B1I9E87S"
+  DTS:CreatorName="LAPTOP-B1I9E87S\User"
+  DTS:Description="Runs the whole ETL: staging, lookups, cleaning, dimensions, fact. Safe to run again: every target is emptied first."
+  DTS:DTSID="{0BB119D6-4BF0-47B0-80FA-427D08A24201}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="00_Master"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{082A4E1E-AC7B-45BB-8B43-FFB880A7E1D5}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AidDW]"
+      DTS:CreationName="OLEDB"
+      DTS:Description="AidDW data warehouse (SQL Server)"
+      DTS:DTSID="{381F4955-DF77-4508-B1A4-FA1E57EF6E67}"
+      DTS:ObjectName="AidDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AidDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=AidETL;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\EPT - 01_Load_Staging"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{2D5AC959-EF41-4E94-BE09-9F9B6CF7EE18}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT - 01_Load_Staging"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>01_Load_Staging.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPT - 02_Load_Lookups"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{0BD3A5D8-339F-4D75-9BD2-A0CB63BFA313}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT - 02_Load_Lookups"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>02_Load_Lookups.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPT - 03_Clean_Staging"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{6DEAC023-1D3F-4E45-81A1-D0E7874CD6A3}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT - 03_Clean_Staging"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>03_Clean_Staging.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPT - 09_Load_FactAidFlow"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{E0990EF3-571A-4CB7-B7FE-40DF5C289DB4}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT - 09_Load_FactAidFlow"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>09_Load_FactAidFlow.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ - Load dimensions"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:DTSID="{4E705AF4-1BE8-47D4-A1EB-03656A6755CD}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ - Load dimensions">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Load dimensions\EPT - 04_Load_DimDonor"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{C26B5A88-246D-4E57-AEB1-E4CB5AC163F6}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EPT - 04_Load_DimDonor"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>04_Load_DimDonor.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Load dimensions\EPT - 05_Load_DimRecipient"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{B49E7A7F-299E-4589-861D-D0053EB763EB}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EPT - 05_Load_DimRecipient"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>05_Load_DimRecipient.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Load dimensions\EPT - 06_Load_DimSector"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{80EFC492-34B8-4C3A-9655-7DE92C1C7F26}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EPT - 06_Load_DimSector"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>06_Load_DimSector.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Load dimensions\EPT - 07_Load_DimFlowType"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{4E3FA333-3424-423D-8ADB-21E1E5857A2B}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EPT - 07_Load_DimFlowType"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>07_Load_DimFlowType.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Load dimensions\EPT - 08_Load_DimChannel"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A1A20C01-03CB-4501-8494-C5303613AB9A}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EPT - 08_Load_DimChannel"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>08_Load_DimChannel.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Empty fact and dimensions"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{A19EADF9-ACF2-4E7B-B706-2DEA30508E72}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Empty fact and dimensions"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{381F4955-DF77-4508-B1A4-FA1E57EF6E67}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_ResetWarehouse;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - End run"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{16F0A0B8-EE4F-4AB7-80C6-A9B988172504}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - End run"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{381F4955-DF77-4508-B1A4-FA1E57EF6E67}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_EndRun;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Start run"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{2DC7C7A2-60B6-4375-AD44-BC709F4A1C18}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Start run"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{381F4955-DF77-4508-B1A4-FA1E57EF6E67}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_StartRun;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{33634531-8380-4B3A-B0BB-E0B53506BA77\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{33634531-8380-4B3A-B0BB-E0B53506BA77}"
+      DTS:From="Package\SEQ - Load dimensions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{33634531-8380-4B3A-B0BB-E0B53506BA77}"
+      DTS:To="Package\EPT - 09_Load_FactAidFlow" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{33F420B5-9392-416F-B0C7-9D51431B97BA\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{33F420B5-9392-416F-B0C7-9D51431B97BA}"
+      DTS:From="Package\EPT - 02_Load_Lookups"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{33F420B5-9392-416F-B0C7-9D51431B97BA}"
+      DTS:To="Package\EPT - 03_Clean_Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{4B00943F-DFE7-40E0-9348-71F00BA20D9F\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{4B00943F-DFE7-40E0-9348-71F00BA20D9F}"
+      DTS:From="Package\EPT - 03_Clean_Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{4B00943F-DFE7-40E0-9348-71F00BA20D9F}"
+      DTS:To="Package\SQL - Empty fact and dimensions" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{4D307F35-BF53-4C9E-8740-6A73FFC4B0D9\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{4D307F35-BF53-4C9E-8740-6A73FFC4B0D9}"
+      DTS:From="Package\SQL - Start run"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{4D307F35-BF53-4C9E-8740-6A73FFC4B0D9}"
+      DTS:To="Package\EPT - 01_Load_Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{69B1D5E5-E2F2-4C9A-8371-49F39A573433\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{69B1D5E5-E2F2-4C9A-8371-49F39A573433}"
+      DTS:From="Package\SQL - Empty fact and dimensions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{69B1D5E5-E2F2-4C9A-8371-49F39A573433}"
+      DTS:To="Package\SEQ - Load dimensions" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{A468CFEA-4778-435E-A3C8-A98C377E4091\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{A468CFEA-4778-435E-A3C8-A98C377E4091}"
+      DTS:From="Package\EPT - 09_Load_FactAidFlow"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{A468CFEA-4778-435E-A3C8-A98C377E4091}"
+      DTS:To="Package\SQL - End run" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{CC8A2422-3FC3-4921-B3A1-DC04F72AC992\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{CC8A2422-3FC3-4921-B3A1-DC04F72AC992}"
+      DTS:From="Package\EPT - 01_Load_Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{CC8A2422-3FC3-4921-B3A1-DC04F72AC992}"
+      DTS:To="Package\EPT - 02_Load_Lookups" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

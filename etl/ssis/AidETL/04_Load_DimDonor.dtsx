@@ -1,0 +1,1034 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 1:09:30 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-B1I9E87S"
+  DTS:CreatorName="LAPTOP-B1I9E87S\User"
+  DTS:Description="Donors and their agencies. One row per DonorCode + AgencyCode, names taken from the most recent year."
+  DTS:DTSID="{4F238694-571B-43CA-80BF-A5E63250AA75}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="04_Load_DimDonor"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{EA136DCF-E682-47C8-82AC-FA1F66ACD21E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AidDW]"
+      DTS:CreationName="OLEDB"
+      DTS:Description="AidDW data warehouse (SQL Server)"
+      DTS:DTSID="{325241D9-6FB4-495D-AB36-B7DF1F0A620D}"
+      DTS:ObjectName="AidDW">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=AidDW;Provider=MSOLEDBSQL19;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=AidETL;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{07EA3B23-C474-4224-9CBE-E92A737552C3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsExisting">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{81E9F4AC-D813-4F98-96A3-3ED77C554AD1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsInserted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3E044502-2CEC-4A63-8DD0-FFA81DFE5A72}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsRead">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load dw_DimDonor"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{C605D106-E3D2-4119-BB7C-3F2C534BD1BF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load dw_DimDonor"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          autoAdjustBufferSize="true"
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\CNT - Already loaded"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Already loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsExisting</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimDonor\CNT - Already loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\CNT - Already loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\CNT - Already loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\CNT - New members"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - New members">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsInserted</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimDonor\CNT - New members.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\CNT - New members.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\CNT - New members.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\CNT - Rows read"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Rows read">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsRead</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimDonor\CNT - Rows read.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\CNT - Rows read.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\CNT - Rows read.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\DER - Donor group"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Donor group"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimDonor\DER - Donor group.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\DER - Donor group.Inputs[Derived Column Input].Columns[lkp_DonorGroup]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="lkp_DonorGroup"
+                      lineageId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Match Output].Columns[lkp_DonorGroup]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\DER - Donor group.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Output].Columns[DonorGroup]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="82"
+                      lineageId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Output].Columns[DonorGroup]"
+                      name="DonorGroup"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[REPLACENULL](#{Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Match Output].Columns[lkp_DonorGroup]},"Not in OECD donor list")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">REPLACENULL(lkp_DonorGroup,"Not in OECD donor list")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\DER - Donor group.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Already in dw_DimDonor"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DonorCode, AgencyCode FROM dw.DimDonor</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DonorCode" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="AgencyCode" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Inputs[Lookup Input].Columns[DonorCode]"
+                      cachedDataType="i4"
+                      cachedName="DonorCode"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DonorCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Inputs[Lookup Input].Columns[AgencyCode]"
+                      cachedDataType="i4"
+                      cachedName="AgencyCode"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AgencyCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">AgencyCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP - Official donor group"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DonorCode, DonorGroup FROM stg.Lkp_DonorGroup</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DonorCode" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="DonorGroup" dataType="DT_WSTR" length="40" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Inputs[Lookup Input].Columns[DonorCode]"
+                      cachedDataType="i4"
+                      cachedName="DonorCode"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorCode]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">DonorCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Match Output].Columns[lkp_DonorGroup]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="40"
+                      lineageId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Match Output].Columns[lkp_DonorGroup]"
+                      name="lkp_DonorGroup"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">DonorGroup</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE_DST - dw_DimDonor"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dw].[DimDonor]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].Columns[DonorCode]"
+                      cachedDataType="i4"
+                      cachedName="DonorCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorCode]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].Columns[AgencyCode]"
+                      cachedDataType="i4"
+                      cachedName="AgencyCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[AgencyCode]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AgencyCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].Columns[DonorISOCode]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="DonorISOCode"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorISOCode]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorISOCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].Columns[DonorName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="DonorName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorName]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].Columns[AgencyName]"
+                      cachedDataType="wstr"
+                      cachedLength="150"
+                      cachedName="AgencyName"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[AgencyName]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AgencyName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].Columns[DonorType]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="DonorType"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorType]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorType]" />
+                    <inputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].Columns[DonorGroup]"
+                      cachedDataType="wstr"
+                      cachedLength="82"
+                      cachedName="DonorGroup"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorGroup]"
+                      lineageId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Output].Columns[DonorGroup]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorKey]"
+                      dataType="i4"
+                      name="DonorKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorCode]"
+                      dataType="i4"
+                      name="DonorCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[AgencyCode]"
+                      dataType="i4"
+                      name="AgencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorISOCode]"
+                      dataType="wstr"
+                      length="20"
+                      name="DonorISOCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorName]"
+                      dataType="wstr"
+                      length="100"
+                      name="DonorName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[AgencyName]"
+                      dataType="wstr"
+                      length="150"
+                      name="AgencyName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorGroup]"
+                      dataType="wstr"
+                      length="40"
+                      name="DonorGroup" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input].ExternalColumns[DonorType]"
+                      dataType="wstr"
+                      length="40"
+                      name="DonorType" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE_SRC - Members from stg_CRS_Clean"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH ranked AS (
+    SELECT DonorCode, AgencyCode, DonorISOCode, DonorName, AgencyName, DonorType,
+           ROW_NUMBER() OVER (PARTITION BY DonorCode, AgencyCode ORDER BY ReportingYear DESC, CleanRowID DESC) AS rn
+    FROM stg.CRS_Clean
+)
+SELECT DonorCode, AgencyCode, DonorISOCode, DonorName, AgencyName, DonorType
+FROM ranked
+WHERE rn = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[AidDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[AidDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorCode]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorCode]"
+                      name="DonorCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AgencyCode]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[AgencyCode]"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AgencyCode]"
+                      name="AgencyCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorISOCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorISOCode]"
+                      length="20"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorISOCode]"
+                      name="DonorISOCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorName]"
+                      length="100"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorName]"
+                      name="DonorName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AgencyName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[AgencyName]"
+                      length="150"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[AgencyName]"
+                      name="AgencyName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorType]"
+                      length="40"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].Columns[DonorType]"
+                      name="DonorType"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorCode]"
+                      dataType="i4"
+                      name="DonorCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[AgencyCode]"
+                      dataType="i4"
+                      name="AgencyCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorISOCode]"
+                      dataType="wstr"
+                      length="20"
+                      name="DonorISOCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorName]"
+                      dataType="wstr"
+                      length="100"
+                      name="DonorName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[AgencyName]"
+                      dataType="wstr"
+                      length="150"
+                      name="AgencyName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output].ExternalColumns[DonorType]"
+                      dataType="wstr"
+                      length="40"
+                      name="DonorType" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorCode]"
+                      name="DonorCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[AgencyCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[AgencyCode]"
+                      name="AgencyCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorISOCode]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorISOCode]"
+                      name="DonorISOCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorName]"
+                      name="DonorName" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[AgencyName]"
+                      dataType="wstr"
+                      length="150"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[AgencyName]"
+                      name="AgencyName" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorType]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[DonorType]"
+                      name="DonorType" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load dw_DimDonor.Paths[Derived Column Output]"
+              endId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load dw_DimDonor\DER - Donor group.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimDonor.Paths[Lookup Match Output]"
+              endId="Package\DFT - Load dw_DimDonor\DER - Donor group.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimDonor.Paths[Lookup Match Output1]"
+              endId="Package\DFT - Load dw_DimDonor\CNT - Already loaded.Inputs[Row Count Input 1]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimDonor.Paths[Lookup No Match Output]"
+              endId="Package\DFT - Load dw_DimDonor\CNT - New members.Inputs[Row Count Input 1]"
+              name="Lookup No Match Output"
+              startId="Package\DFT - Load dw_DimDonor\LKP - Already in dw_DimDonor.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimDonor.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load dw_DimDonor\CNT - Rows read.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load dw_DimDonor\OLE_SRC - Members from stg_CRS_Clean.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load dw_DimDonor.Paths[Row Count Output 11]"
+              endId="Package\DFT - Load dw_DimDonor\OLE_DST - dw_DimDonor.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Load dw_DimDonor\CNT - New members.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT - Load dw_DimDonor.Paths[Row Count Output 1]"
+              endId="Package\DFT - Load dw_DimDonor\LKP - Official donor group.Inputs[Lookup Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Load dw_DimDonor\CNT - Rows read.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Log row counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{EEC796B0-4E89-4EA2-954C-582B2FC6A406}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Log row counts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'04_Load_DimDonor', @StepName = N'" + "Load dw.DimDonor" + "', @TargetTable = N'dw.DimDonor', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsExisting])</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{325241D9-6FB4-495D-AB36-B7DF1F0A620D}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'04_Load_DimDonor', @StepName = N'Load dw.DimDonor', @TargetTable = N'dw.DimDonor', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B7175888-C82A-4547-A541-5219CB65FB49\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B7175888-C82A-4547-A541-5219CB65FB49}"
+      DTS:From="Package\DFT - Load dw_DimDonor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B7175888-C82A-4547-A541-5219CB65FB49}"
+      DTS:To="Package\SQL - Log row counts" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

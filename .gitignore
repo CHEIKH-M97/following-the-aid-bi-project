@@ -1,0 +1,31 @@
+# Visual Studio / SSIS build output
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.dtproj.user
+
+# Raw OECD CRS files (2.3 GB, too large for GitHub; see data_raw/README)
+data_raw/*.txt
+data_raw/*.zip
+
+# SQL Server backups (too large for GitHub, shipped in the ZIP only)
+*.bak
+
+# Power BI temp / backup files
+*.pbix.bak
+~$*
+
+# Local Claude/editor config
+.claude/
+
+# Python / misc
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
+
+# SSIS generator build output
+etl/_generator/*.exe
