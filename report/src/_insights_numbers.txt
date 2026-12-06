@@ -1,0 +1,175 @@
+﻿### result 1
+ReportingYear | Disb | Committed | Rate | DisbConst
+2019 | 2,272.627 | 3,179.282 | 0.715 | 2,554.821
+2020 | 2,553.288 | 3,377.051 | 0.756 | 2,824.668
+2021 | 2,577.840 | 2,532.056 | 1.018 | 2,686.616
+2022 | 2,513.085 | 2,920.072 | 0.861 | 2,760.851
+2023 | 2,662.371 | 2,438.011 | 1.092 | 2,716.724
+2024 | 2,601.697 | 2,277.305 | 1.142 | 2,601.697
+### result 2
+DonorName | DonorGroup | Disb | Share
+EU Institutions | DAC member | 3,075.531 | 0.203
+Germany | DAC member | 2,077.266 | 0.137
+International Bank for Reconstruction and Development | Multilateral organisation | 1,910.035 | 0.126
+France | DAC member | 1,310.097 | 0.086
+Islamic Development Bank | Multilateral organisation | 1,086.054 | 0.072
+African Development Bank | Multilateral organisation | 1,070.882 | 0.071
+Japan | DAC member | 741.906 | 0.049
+Saudi Arabia | Non-DAC country | 685.123 | 0.045
+### result 3
+SectorPillar | Share2019 | Share2024 | Disb6y
+I. Social Infrastructure & Services | 0.300 | 0.388 | 5,953.897
+II. Economic Infrastructure & Services | 0.475 | 0.182 | 3,594.677
+III. Production Sectors | 0.058 | 0.267 | 2,167.329
+VI. Commodity Aid / General Programme Assistance | 0.046 | 0.086 | 1,783.934
+IV. Multi-Sector / Cross-Cutting | 0.058 | 0.046 | 859.508
+IX. Unallocated / Unspecified | 0.036 | 0.006 | 516.094
+VIII. Humanitarian Aid | 0.009 | 0.020 | 202.895
+Administrative Costs of Donors | 0.005 | 0.004 | 71.069
+VII. Action Relating to Debt | 0.009 |  | 21.232
+Refugees in Donor Countries | 0.004 |  | 10.272
+### result 4
+PeriodPhase | SectorPillar | DisbPerYear
+COVID | I. Social Infrastructure & Services | 1,164.359
+COVID | II. Economic Infrastructure & Services | 478.852
+COVID | VI. Commodity Aid / General Programme Assistance | 285.139
+COVID | III. Production Sectors | 230.842
+COVID | IX. Unallocated / Unspecified | 197.926
+COVID | IV. Multi-Sector / Cross-Cutting | 177.357
+COVID | VIII. Humanitarian Aid | 16.863
+COVID | Administrative Costs of Donors | 13.144
+COVID | Refugees in Donor Countries | 2.164
+COVID | VII. Action Relating to Debt | 0.001
+Pre-COVID | II. Economic Infrastructure & Services | 1,079.682
+Pre-COVID | I. Social Infrastructure & Services | 681.398
+Pre-COVID | IV. Multi-Sector / Cross-Cutting | 132.096
+Pre-COVID | III. Production Sectors | 131.767
+Pre-COVID | VI. Commodity Aid / General Programme Assistance | 105.536
+Pre-COVID | IX. Unallocated / Unspecified | 81.256
+Pre-COVID | VII. Action Relating to Debt | 21.231
+Pre-COVID | VIII. Humanitarian Aid | 19.450
+Pre-COVID | Administrative Costs of Donors | 12.102
+Pre-COVID | Refugees in Donor Countries | 8.109
+Recovery | I. Social Infrastructure & Services | 981.260
+Recovery | III. Production Sectors | 524.626
+Recovery | II. Economic Infrastructure & Services | 519.097
+Recovery | VI. Commodity Aid / General Programme Assistance | 369.374
+Recovery | IV. Multi-Sector / Cross-Cutting | 124.232
+Recovery | VIII. Humanitarian Aid | 49.906
+Recovery | IX. Unallocated / Unspecified | 12.996
+Recovery | Administrative Costs of Donors | 10.893
+### result 5
+ReportingYear | HealthCovid
+2019 | 11.239
+2020 | 67.557
+2021 | 152.046
+2022 | 84.530
+2023 | 56.328
+2024 | 56.576
+### result 6
+ReportingYear | FinancingInstrument | Share
+2019 | Debt instrument | 0.679
+2019 | Grant | 0.304
+2019 | Debt relief | 0.009
+2019 | Equity | 0.008
+2020 | Debt instrument | 0.692
+2020 | Grant | 0.303
+2020 | Equity | 0.005
+2020 | Debt relief | 0.000
+2021 | Debt instrument | 0.718
+2021 | Grant | 0.281
+2021 | Equity | 0.001
+2022 | Debt instrument | 0.672
+2022 | Grant | 0.323
+2022 | Equity | 0.004
+2023 | Debt instrument | 0.573
+2023 | Grant | 0.424
+2023 | Equity | 0.003
+2023 | Guarantee | 0.000
+2024 | Debt instrument | 0.688
+2024 | Grant | 0.309
+2024 | Equity | 0.002
+2024 | Guarantee | 0.000
+### result 7
+FlowName | Disb
+ODA Loans | 5,131.560
+Other Official Flows (non Export Credit) | 4,972.117
+ODA Grants | 4,933.662
+Private Sector Instruments (PSI) | 113.746
+Private Development Finance | 22.545
+Equity Investment | 7.277
+### result 8
+DonorName | Committed | Disb | Rate
+EU Institutions | 2,739.289 | 3,075.531 | 1.123
+International Bank for Reconstruction and Development | 2,544.200 | 1,910.035 | 0.751
+Germany | 2,229.286 | 2,077.266 | 0.932
+Islamic Development Bank | 1,929.294 | 1,086.054 | 0.563
+France | 1,709.329 | 1,310.097 | 0.766
+African Development Bank | 1,290.627 | 1,070.882 | 0.830
+European Bank for Reconstruction and Development | 1,134.368 | 661.210 | 0.583
+Saudi Arabia | 778.423 | 685.123 | 0.880
+United States | 540.703 | 614.046 | 1.136
+Italy | 371.046 | 357.734 | 0.964
+### result 9
+RecipientName | Disb | ShareMENA | GrantShare | ClimateShare | GenderShare | Activities | Donors | AvgSize
+Syrian Arab Republic | 54,562.658 | 0.218 | 1.000 | 0.007 | 0.363 | 11642 | 94 | 4.687
+Egypt | 52,346.234 | 0.209 | 0.276 | 0.067 | 0.301 | 17663 | 104 | 2.964
+Morocco | 27,062.414 | 0.108 | 0.184 | 0.127 | 0.452 | 18299 | 96 | 1.479
+Jordan | 24,162.169 | 0.096 | 0.568 | 0.100 | 0.371 | 14971 | 103 | 1.614
+Yemen | 21,728.307 | 0.087 | 0.979 | 0.035 | 0.407 | 11394 | 88 | 1.907
+West Bank and Gaza Strip | 17,155.984 | 0.068 | 0.976 | 0.068 | 0.449 | 18096 | 95 | 0.948
+Tunisia | 15,180.908 | 0.061 | 0.325 | 0.139 | 0.369 | 15818 | 91 | 0.960
+Iraq | 14,200.023 | 0.057 | 0.560 | 0.080 | 0.287 | 10392 | 82 | 1.366
+Lebanon | 11,063.991 | 0.044 | 0.839 | 0.065 | 0.525 | 16624 | 105 | 0.666
+Middle East, regional | 5,840.271 | 0.023 | 0.957 | 0.083 | 0.594 | 11835 | 86 | 0.493
+Iran | 2,078.066 | 0.008 | 0.764 | 0.043 | 0.356 | 4167 | 70 | 0.499
+Libya | 1,868.446 | 0.007 | 0.996 | 0.074 | 0.473 | 4449 | 76 | 0.420
+North of Sahara, regional | 1,804.270 | 0.007 | 0.625 | 0.100 | 0.668 | 3125 | 50 | 0.577
+Algeria | 1,581.830 | 0.006 | 0.992 | 0.091 | 0.735 | 5472 | 68 | 0.289
+### result 10
+ChannelCategoryName | Share
+Public sector institutions | 0.803
+Private sector institutions | 0.071
+Multilateral organisations | 0.040
+Unspecified | 0.030
+Non-governmental organisations (NGOs) and civil society | 0.026
+University, college or other teaching institution, research institute or think‑tank | 0.025
+Other | 0.005
+Public-private partnerships (PPPs) and networks | 0.001
+### result 11
+DonorGroup | DonorType | Share
+DAC member | Bilateral (country) | 0.374
+DAC member | EU institutions | 0.203
+Multilateral organisation | Regional development banks | 0.186
+Multilateral organisation | World Bank Group | 0.126
+Non-DAC country | Bilateral (country) | 0.059
+Multilateral organisation | Arab & OPEC funds | 0.045
+Multilateral organisation | United Nations | 0.005
+Multilateral organisation | Other multilateral funds | 0.002
+Private donor | Private foundations & lotteries | 0.001
+Multilateral organisation | IMF | 0.000
+### result 12
+MonthNumber | Committed | Share
+1 | 46,490.794 | 0.175
+2 | 5,350.974 | 0.020
+3 | 11,014.830 | 0.041
+4 | 4,412.168 | 0.017
+5 | 3,053.422 | 0.012
+6 | 6,099.999 | 0.023
+7 | 10,826.381 | 0.041
+8 | 4,641.825 | 0.017
+9 | 4,571.122 | 0.017
+10 | 5,014.440 | 0.019
+11 | 9,553.926 | 0.036
+12 | 154,458.630 | 0.582
+### result 13
+Rows_ | OnDec31
+146293 | 70516
+### result 14
+ReportingYear | Disb
+2019 | 39,617.788
+2020 | 38,823.170
+2021 | 46,144.099
+2022 | 43,246.837
+2023 | 41,056.970
+2024 | 41,746.709

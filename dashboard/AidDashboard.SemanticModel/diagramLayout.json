@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1054.2901805654346,
+            "y": 423.63142380208308
+          },
+          "nodeIndex": "Key Measures",
+          "nodeLineageTag": "f12a7686-3366-4fd4-9dce-09981daf9e39",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.23769982513994,
+            "y": 458.63481360068874
+          },
+          "nodeIndex": "Aid Flows",
+          "nodeLineageTag": "40943052-6b40-45bb-83d2-21e95dbcf352",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 536.108946660951,
+            "y": 825.262847604166
+          },
+          "nodeIndex": "Channel",
+          "nodeLineageTag": "f1c7d240-05a0-4bce-99dd-bf5bdbf09915",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.36956320731088,
+            "y": 177.02358829938817
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "96e2f466-cb35-4d43-813c-d2e4e04fefa2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.19335055603131,
+            "y": -50
+          },
+          "nodeIndex": "Donor",
+          "nodeLineageTag": "e793348b-f5eb-4fc5-86e0-49584be6b668",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 820.29018056543453,
+            "y": 527.21690589768184
+          },
+          "nodeIndex": "Flow Type",
+          "nodeLineageTag": "b6139a25-b84e-4f42-941e-63b0abed185e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.055315813634593,
+            "y": 703.8691277917967
+          },
+          "nodeIndex": "Recipient",
+          "nodeLineageTag": "0f47e12f-6732-4753-b66a-30d949ae1fe1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 235.47255794340276
+          },
+          "nodeIndex": "Sector",
+          "nodeLineageTag": "df9a1263-3c47-442d-add1-77d57deba172",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,92 @@
+table Sector
+	lineageTag: df9a1263-3c47-442d-add1-77d57deba172
+
+	column SectorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 57d338b6-c52f-46e9-b9d9-2a0a4ea28faa
+		summarizeBy: none
+		sourceColumn: SectorKey
+
+		annotation SummarizationSetBy = User
+
+	column PurposeCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8191dbe6-f444-4f48-bb87-38be630600ab
+		summarizeBy: none
+		sourceColumn: PurposeCode
+
+		annotation SummarizationSetBy = User
+
+	column PurposeName
+		dataType: string
+		lineageTag: c990e0d5-1e24-4901-b881-b3ac30538701
+		summarizeBy: none
+		sourceColumn: PurposeName
+
+		annotation SummarizationSetBy = User
+
+	column SectorCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a192002e-71a6-474e-94a0-ea7977656b42
+		summarizeBy: none
+		sourceColumn: SectorCode
+
+		annotation SummarizationSetBy = User
+
+	column SectorName
+		dataType: string
+		lineageTag: be4d41ff-117c-44b2-96f4-085d001107e0
+		summarizeBy: none
+		sourceColumn: SectorName
+
+		annotation SummarizationSetBy = User
+
+	column SectorGroupCode
+		dataType: string
+		isHidden
+		lineageTag: 6125194c-e842-4f3a-aba3-e557ddc6c476
+		summarizeBy: none
+		sourceColumn: SectorGroupCode
+
+		annotation SummarizationSetBy = User
+
+	column SectorPillar
+		dataType: string
+		lineageTag: 168996ed-d9c3-426b-8b47-1d48c579894b
+		summarizeBy: none
+		sourceColumn: SectorPillar
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Sector Hierarchy'
+		lineageTag: bbbe4a48-dfc0-44b1-b856-364ef99a70f3
+
+		level Pillar
+			lineageTag: 38195b83-83a4-4fe3-a203-33574f5bbcb8
+			column: SectorPillar
+
+		level Sector
+			lineageTag: 778deeec-97fa-47bb-8db2-812e22ea66d6
+			column: SectorName
+
+		level Purpose
+			lineageTag: 70096edf-855e-4df9-9f12-ba80cc8e0be4
+			column: PurposeName
+
+	partition Sector = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AidDW"),
+				    dw_DimSector = Source{[Schema="dw",Item="DimSector"]}[Data]
+				in
+				    dw_DimSector
+
+	annotation PBI_ResultType = Table
+

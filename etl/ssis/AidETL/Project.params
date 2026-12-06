@@ -4,7 +4,7 @@
     SSIS:Name="ServerName">
     <SSIS:Properties>
       <SSIS:Property
-        SSIS:Name="ID">{07937cbc-830d-4f02-b881-a27dc4c3cd22}</SSIS:Property>
+        SSIS:Name="ID">{6313d472-3c28-42c6-b015-a2f3a9d6a8e9}</SSIS:Property>
       <SSIS:Property
         SSIS:Name="CreationName"></SSIS:Property>
       <SSIS:Property
@@ -25,7 +25,7 @@
     SSIS:Name="DataRawFolder">
     <SSIS:Properties>
       <SSIS:Property
-        SSIS:Name="ID">{dcb76a2a-d018-4009-8fa6-21f6329fdfab}</SSIS:Property>
+        SSIS:Name="ID">{4b910d20-8016-4644-8934-ba16c6571537}</SSIS:Property>
       <SSIS:Property
         SSIS:Name="CreationName"></SSIS:Property>
       <SSIS:Property

@@ -1,0 +1,104 @@
+table Donor
+	lineageTag: e793348b-f5eb-4fc5-86e0-49584be6b668
+
+	column DonorKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 647a8ac2-8d20-448c-804b-c42efaca1131
+		summarizeBy: none
+		sourceColumn: DonorKey
+
+		annotation SummarizationSetBy = User
+
+	column DonorCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cc0b0fbc-b53e-4cac-9fc6-b33d81439fa1
+		summarizeBy: none
+		sourceColumn: DonorCode
+
+		annotation SummarizationSetBy = User
+
+	column AgencyCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ecf51c5c-4168-4116-924a-c9d4e2252b5c
+		summarizeBy: none
+		sourceColumn: AgencyCode
+
+		annotation SummarizationSetBy = User
+
+	column DonorISOCode
+		dataType: string
+		isHidden
+		lineageTag: 32f90788-3e53-4af9-bebd-8fd220e3962d
+		summarizeBy: none
+		sourceColumn: DonorISOCode
+
+		annotation SummarizationSetBy = User
+
+	column DonorName
+		dataType: string
+		lineageTag: 5eaa6c64-b8a9-4436-888b-70a55319fd3a
+		summarizeBy: none
+		sourceColumn: DonorName
+
+		annotation SummarizationSetBy = User
+
+	column AgencyName
+		dataType: string
+		lineageTag: ce54899c-f0b6-4449-ba5b-d1ea06200889
+		summarizeBy: none
+		sourceColumn: AgencyName
+
+		annotation SummarizationSetBy = User
+
+	column DonorGroup
+		dataType: string
+		lineageTag: 2f144d25-35b7-4a75-8392-ae799423459a
+		summarizeBy: none
+		sourceColumn: DonorGroup
+
+		annotation SummarizationSetBy = User
+
+	column DonorType
+		dataType: string
+		lineageTag: 2d62eee8-aea4-41c1-87d4-3b494e9f9ee8
+		summarizeBy: none
+		sourceColumn: DonorType
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Donor Hierarchy'
+		lineageTag: bf451242-33ba-4fc8-8ee2-46e16c3178ab
+
+		level 'Donor Group'
+			lineageTag: 9ccfdb59-af3e-427b-8a8d-b03a26e658c4
+			column: DonorGroup
+
+		level 'Donor Type'
+			lineageTag: 8581f068-8a6e-44c5-81f9-6fa6e94d0d5d
+			column: DonorType
+
+		level Donor
+			lineageTag: 59b55cb3-762f-49d7-948a-01c5f869e320
+			column: DonorName
+
+		level Agency
+			lineageTag: 5dc8ad22-ec19-4a4b-98be-3ba8fbca8b34
+			column: AgencyName
+
+	partition Donor = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AidDW"),
+				    dw_DimDonor = Source{[Schema="dw",Item="DimDonor"]}[Data]
+				in
+				    dw_DimDonor
+
+	annotation PBI_ResultType = Table
+

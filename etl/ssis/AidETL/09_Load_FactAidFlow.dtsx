@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/6/2026 2:10:20 PM"
+  DTS:CreationDate="12/6/2026 4:23:31 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="LAPTOP-B1I9E87S"
   DTS:CreatorName="LAPTOP-B1I9E87S\User"
   DTS:Description="Loads dw.FactAidFlow. Business codes are replaced by surrogate keys with Lookups; codes that are not found get the Unknown member (-1)."
-  DTS:DTSID="{EC26BB02-5045-4377-9656-A0AF63BCC6DE}"
+  DTS:DTSID="{70A61AB0-47C6-4694-A6BA-A6B44E168B3A}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1000.7"
   DTS:LocaleID="1033"
   DTS:ObjectName="09_Load_FactAidFlow"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{FEA2055D-B37F-4F3B-B32B-F92B65BA5C60}">
+  DTS:VersionGUID="{95471122-1DC6-4DED-A626-0CB86FD8B98C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,7 +20,7 @@
       DTS:refId="Package.ConnectionManagers[AidDW]"
       DTS:CreationName="OLEDB"
       DTS:Description="AidDW data warehouse (SQL Server)"
-      DTS:DTSID="{8E162A96-34C5-4DA5-AAD8-CB9CE1FB2315}"
+      DTS:DTSID="{21798321-60A0-41F1-AA82-4297F71F81F7}"
       DTS:ObjectName="AidDW">
       <DTS:PropertyExpression
         DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
@@ -35,7 +35,7 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{53D82950-14CC-414A-8E25-80AC64E883F3}"
+      DTS:DTSID="{041ED27A-6321-4122-BE20-906F2979E04E}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInserted">
@@ -44,7 +44,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{8F2C5693-37A9-4AFB-9578-2234EEF98780}"
+      DTS:DTSID="{7D94C020-B116-4E71-83DD-01382AA6B660}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRead">
@@ -56,7 +56,7 @@
     <DTS:Executable
       DTS:refId="Package\DFT - Load FactAidFlow"
       DTS:CreationName="Microsoft.Pipeline"
-      DTS:DTSID="{584E0B47-FE5A-4725-886E-A494BF275FFA}"
+      DTS:DTSID="{F908D346-4F9B-45D5-88FA-C4877A71F6FE}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="DFT - Load FactAidFlow"
@@ -2642,7 +2642,7 @@ FROM stg.CRS_Clean;</property>
     <DTS:Executable
       DTS:refId="Package\SQL - Empty fact table"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{56AC3FE6-56B9-44D5-8CDD-0071238616C9}"
+      DTS:DTSID="{2BD4A2E5-D49A-46EE-99CD-C228CB8BD5F5}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Empty fact table"
@@ -2651,14 +2651,14 @@ FROM stg.CRS_Clean;</property>
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{8E162A96-34C5-4DA5-AAD8-CB9CE1FB2315}"
+          SQLTask:Connection="{21798321-60A0-41F1-AA82-4297F71F81F7}"
           SQLTask:SqlStatementSource="TRUNCATE TABLE dw.FactAidFlow;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\SQL - Log row counts"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:DTSID="{0C67806E-840E-4794-9249-AB25EBEF889A}"
+      DTS:DTSID="{62287DB6-B726-44F8-964B-056029E9F433}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="SQL - Log row counts"
@@ -2669,27 +2669,27 @@ FROM stg.CRS_Clean;</property>
         DTS:Name="SqlStatementSource">"EXEC etl.usp_LogStep @PackageName = N'09_Load_FactAidFlow', @StepName = N'" + "Load dw.FactAidFlow" + "', @TargetTable = N'dw.FactAidFlow', @RowsRead = " + (DT_WSTR,12)(@[User::RowsRead]) + ", @RowsInserted = " + (DT_WSTR,12)(@[User::RowsInserted]) + ", @RowsRejected = " + (DT_WSTR,12)(0) + ", @RowsFilteredOut = " + (DT_WSTR,12)(@[User::RowsRead] - @[User::RowsInserted])</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{8E162A96-34C5-4DA5-AAD8-CB9CE1FB2315}"
+          SQLTask:Connection="{21798321-60A0-41F1-AA82-4297F71F81F7}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStep @PackageName = N'09_Load_FactAidFlow', @StepName = N'Load dw.FactAidFlow', @TargetTable = N'dw.FactAidFlow', @RowsRead = 0, @RowsInserted = 0, @RowsRejected = 0, @RowsFilteredOut = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{0FB72D79-08E4-4DEA-9F56-52C0C56D7A47\}]"
+      DTS:refId="Package.PrecedenceConstraints[{8D245CF9-1DE6-445D-B354-068452527D77\}]"
       DTS:CreationName=""
-      DTS:DTSID="{0FB72D79-08E4-4DEA-9F56-52C0C56D7A47}"
-      DTS:From="Package\SQL - Empty fact table"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{0FB72D79-08E4-4DEA-9F56-52C0C56D7A47}"
-      DTS:To="Package\DFT - Load FactAidFlow" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{3C09DCEB-BEF0-4132-98CF-F02FB0A8869C\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{3C09DCEB-BEF0-4132-98CF-F02FB0A8869C}"
+      DTS:DTSID="{8D245CF9-1DE6-445D-B354-068452527D77}"
       DTS:From="Package\DFT - Load FactAidFlow"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{3C09DCEB-BEF0-4132-98CF-F02FB0A8869C}"
+      DTS:ObjectName="{8D245CF9-1DE6-445D-B354-068452527D77}"
       DTS:To="Package\SQL - Log row counts" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{95DA1323-4002-4356-962D-34CC0A1846C9\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{95DA1323-4002-4356-962D-34CC0A1846C9}"
+      DTS:From="Package\SQL - Empty fact table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{95DA1323-4002-4356-962D-34CC0A1846C9}"
+      DTS:To="Package\DFT - Load FactAidFlow" />
   </DTS:PrecedenceConstraints>
 </DTS:Executable>

@@ -114,13 +114,15 @@ rules = [["#", "What we found in the data (profiling)", "Rule applied", "Where"]
          ["8", "Missing agency, channel, aid type, income group, title.",
           "Default labels; a missing title takes the short description.", "03, Derived Column"],
          ["9", "Sector names carry a numbering prefix ('I.5.a. Government...').",
-          "Prefix moved to SectorGroupCode; pillar derived from its Roman numeral.", "03 and 06"],
+          "Prefix moved to SectorGroupCode; pillar from its Roman numeral. A blank sector code is rebuilt from the purpose code (99810 -> 998).", "03 and 06"],
          ["10", "Aid type, finance type, category are only codes.",
           "Labels added from the OECD workbook with Lookups.", "02 and 07"],
          ["11", "CrsID is not unique.",
           "Not used as a key; surrogate keys everywhere.", "03-09"],
          ["12", "Values that cannot be converted.",
-          "Error output -> stg.CRS_Reject (0 rows in the last run).", "01 and 03"]]
+          "Error output -> stg.CRS_Reject (0 rows in the last run).", "01 and 03"],
+         ["13", "44 titles with broken HTML entities (&amp;quot, &amp;#34,), Excel errors (#NAME?) or just '-'.",
+          "Entities repaired; error values and '-' treated as a missing title.", "03, Derived Column"]]
 story.append(s.table(rules, [0.6 * cm, 6.3 * cm, 7.3 * cm, 2.8 * cm]))
 
 # ------------------------------------------------------------------ 3. reconciliation

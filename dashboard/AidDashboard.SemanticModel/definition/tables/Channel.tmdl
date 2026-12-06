@@ -1,0 +1,71 @@
+table Channel
+	lineageTag: f1c7d240-05a0-4bce-99dd-bf5bdbf09915
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c4f861f5-a070-4255-940e-55bf137d60fa
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+		annotation SummarizationSetBy = User
+
+	column ChannelCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b80eb303-2697-493f-a21c-f9a0907848e1
+		summarizeBy: none
+		sourceColumn: ChannelCode
+
+		annotation SummarizationSetBy = User
+
+	column ChannelName
+		dataType: string
+		lineageTag: d1557647-73ba-4109-ba6d-e90bc7123c7d
+		summarizeBy: none
+		sourceColumn: ChannelName
+
+		annotation SummarizationSetBy = User
+
+	column ParentChannelCode
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 31f66821-13c1-4b66-9265-8c7e875c8102
+		summarizeBy: none
+		sourceColumn: ParentChannelCode
+
+		annotation SummarizationSetBy = User
+
+	column ChannelCategoryName
+		dataType: string
+		lineageTag: 986e5c28-1e2f-48ea-9652-8e66e3beef11
+		summarizeBy: none
+		sourceColumn: ChannelCategoryName
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Channel Hierarchy'
+		lineageTag: 73c30e09-0cd3-4eaf-9737-ddf5ef08907d
+
+		level 'Channel Category'
+			lineageTag: a80265b3-2684-4a05-a621-067036b9a894
+			column: ChannelCategoryName
+
+		level Channel
+			lineageTag: 2a9b93ab-49ae-4e8f-b7c1-b7a4c3dbe996
+			column: ChannelName
+
+	partition Channel = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AidDW"),
+				    dw_DimChannel = Source{[Schema="dw",Item="DimChannel"]}[Data]
+				in
+				    dw_DimChannel
+
+	annotation PBI_ResultType = Table
+

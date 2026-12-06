@@ -1,0 +1,160 @@
+table 'Key Measures'
+	lineageTag: f12a7686-3366-4fd4-9dce-09981daf9e39
+
+	measure 'Total Disbursements' = SUM('Aid Flows'[DisbursementUSDm])
+		formatString: #,0.0
+		displayFolder: 1 Amounts
+		lineageTag: ce88bdbc-eb4c-4447-8832-890377575005
+
+	measure 'Total Commitments' = SUM('Aid Flows'[CommitmentUSDm])
+		formatString: #,0.0
+		displayFolder: 1 Amounts
+		lineageTag: d03c6c73-fbbf-4f1d-a452-329b79a5cc2d
+
+	measure 'Disbursements (constant prices)' = SUM('Aid Flows'[DisbursementConstUSDm])
+		formatString: #,0.0
+		displayFolder: 1 Amounts
+		lineageTag: e5154935-5146-498b-b58f-1e4679db467a
+
+	measure 'Grant Equivalent' = SUM('Aid Flows'[GrantEquivalentUSDm])
+		formatString: #,0.0
+		displayFolder: 1 Amounts
+		lineageTag: b0b21bba-5b32-4b98-8fdb-1ec6a1565ab3
+
+	measure 'Number of Activities' = COUNTROWS('Aid Flows')
+		formatString: #,0
+		displayFolder: 2 Counts
+		lineageTag: a24a8a45-5b53-4958-89ab-1d360237f058
+
+	measure 'Active Donors' =
+			COUNTROWS (
+			    SUMMARIZE ( FILTER ( 'Aid Flows', 'Aid Flows'[DisbursementUSDm] > 0 ), Donor[DonorCode] )
+			)
+		formatString: #,0
+		displayFolder: 2 Counts
+		lineageTag: 7c2017c8-79ad-4f5b-bfa8-1fd975d049af
+
+	measure 'Disbursement Rate' = DIVIDE ( [Total Disbursements], [Total Commitments] )
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: 6fcbdbd1-215e-46df-a666-dff45ae47003
+
+	measure 'Disbursement Rate Target' = 0.85
+		formatString: 0%
+		displayFolder: 3 KPIs
+		lineageTag: 1cb22083-e5fa-4cbc-86aa-0b60f9787bff
+
+	measure 'Target Achievement' = DIVIDE ( [Disbursement Rate], [Disbursement Rate Target] )
+		formatString: 0%
+		displayFolder: 3 KPIs
+		lineageTag: 7c3f684b-0232-4720-b47b-dfe56b29249a
+
+	measure 'Grant Share' =
+			DIVIDE (
+			    CALCULATE ( [Total Disbursements], 'Flow Type'[FinancingInstrument] = "Grant" ),
+			    [Total Disbursements]
+			)
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: 4a284bda-7330-4b7a-8d7e-09cd9e129497
+
+	measure 'Loan Share' =
+			DIVIDE (
+			    CALCULATE ( [Total Disbursements], 'Flow Type'[FinancingInstrument] IN { "Debt instrument", "Mezzanine finance" } ),
+			    [Total Disbursements]
+			)
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: b7f65e9c-2b11-4e0d-bb26-6f8f7ac84a8d
+
+	measure 'Climate-related Share' =
+			DIVIDE (
+			    CALCULATE (
+			        [Total Disbursements],
+			        FILTER ( 'Aid Flows', 'Aid Flows'[ClimateMitigationMarker] IN { 1, 2 } || 'Aid Flows'[ClimateAdaptationMarker] IN { 1, 2 } )
+			    ),
+			    [Total Disbursements]
+			)
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: a63a1c4b-2020-407b-a376-98da939af83a
+
+	measure 'Gender Equality Share' =
+			-- share of the money that was screened for gender
+			DIVIDE (
+			    CALCULATE ( [Total Disbursements], 'Aid Flows'[GenderMarker] IN { 1, 2 } ),
+			    CALCULATE ( [Total Disbursements], NOT ISBLANK ( 'Aid Flows'[GenderMarker] ) )
+			)
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: 5a60a340-4a0d-4d61-9f4e-537389dfd17e
+
+	measure 'Top 5 Donor Share' =
+			VAR TopDonors = TOPN ( 5, VALUES ( Donor[DonorName] ), [Total Disbursements] )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Total Disbursements], TopDonors ), [Total Disbursements] )
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: b34e03a1-8212-4a99-bc70-0d9321dc4399
+
+	measure 'Average Activity Size' = DIVIDE ( [Total Disbursements], [Number of Activities] )
+		formatString: #,0.00
+		displayFolder: 3 KPIs
+		lineageTag: 2c00b8c9-381a-4bc8-9b66-1c3668626d00
+
+	measure 'Share of MENA Aid' = DIVIDE ( [Total Disbursements], CALCULATE ( [Total Disbursements], REMOVEFILTERS ( Recipient ) ) )
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: 87d128c1-759f-4f27-aace-063a67f31eae
+
+	measure 'Disbursements Last Year' = CALCULATE ( [Total Disbursements], SAMEPERIODLASTYEAR ( 'Date'[FullDate] ) )
+		formatString: #,0.0
+		displayFolder: 4 Time intelligence
+		lineageTag: 33b39e38-af37-46ed-8a33-a485b735d736
+
+	measure 'YoY Growth %' =
+			VAR LastYear = [Disbursements Last Year]
+			RETURN
+			    IF ( NOT ISBLANK ( LastYear ), DIVIDE ( [Total Disbursements] - LastYear, LastYear ) )
+		formatString: 0.0%
+		displayFolder: 4 Time intelligence
+		lineageTag: d84df2eb-5b19-44cc-9e50-bde0d34d6329
+
+	measure 'Commitments Signed' =
+			-- uses the commitment date instead of the reporting year (inactive relationship)
+			CALCULATE (
+			    [Total Commitments],
+			    USERELATIONSHIP ( 'Aid Flows'[CommitmentDateKey], 'Date'[DateKey] ),
+			    KEEPFILTERS ( 'Date'[Year] >= 2019 )  -- drops commitments dated outside 2019-2024
+			)
+		formatString: #,0.0
+		displayFolder: 4 Time intelligence
+		lineageTag: 6e429e68-9eda-4b43-ad28-ff749056d2bf
+
+	measure 'Selection Label' =
+			"Showing: " & SELECTEDVALUE ( Recipient[RecipientName], "all MENA recipients" )
+			    & " | " & IF ( ISFILTERED ( 'Date'[Year] ), "selected years", "2019-2024" )
+		displayFolder: 5 Labels
+		lineageTag: b4d7c7a4-45b4-4ba8-bd1c-7806c8aac6aa
+
+	measure 'Selected Donor' = SELECTEDVALUE ( Donor[DonorName], "All donors" )
+		displayFolder: 5 Labels
+		lineageTag: 6d6c7a42-1f3b-4c55-9a1e-3f7f2b9c1d01
+
+	column Column
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60142854-6440-43ba-a65c-76d38d3bc254
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = ROW ( "Column", 0 )
+
+	annotation PBI_Id = e1c7fd974342485cb046dea0db496b10
+

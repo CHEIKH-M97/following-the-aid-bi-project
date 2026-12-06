@@ -1,0 +1,26 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Aid Flows","Date","Donor","Recipient","Sector","Flow Type","Channel"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Aid Flows'
+ref table Date
+ref table Donor
+ref table Recipient
+ref table Sector
+ref table 'Flow Type'
+ref table Channel
+ref table 'Key Measures'
+
+ref cultureInfo en-GB
+

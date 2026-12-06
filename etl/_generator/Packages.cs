@@ -254,6 +254,15 @@ public static class Packages
         string s = T("SectorName");
         string tok = "SUBSTRING(" + s + " + \" \", 1, FINDSTRING(" + s + " + \" \", \" \", 1) - 1)";
         string hasPrefix = "(FINDSTRING(" + tok + ", \".\", 1) > 0 && (LEFT(" + s + ", 1) == \"I\" || LEFT(" + s + ", 1) == \"V\"))";
+        // rule 13: some titles carry broken HTML entities ("&quot," "&#34," with a comma instead of ";")
+        // and Excel error values or a lone "-" instead of a title
+        string title = T("ProjectTitle");
+        foreach (var e in new[] { new[] { "&quot,", "\\\"" }, new[] { "&#34,", "\\\"" }, new[] { "&#39,", "'" }, new[] { "&amp,", "&" },
+                                  new[] { "&quot;", "\\\"" }, new[] { "&#34;", "\\\"" }, new[] { "&#39;", "'" }, new[] { "&amp;", "&" } })
+            title = "REPLACE(" + title + ", \"" + e[0] + "\", \"" + e[1] + "\")";
+        title = "REPLACE(" + title + ", \"\\\"\\\"\", \"\\\"\")";   // the source also doubles quotes CSV-style: "" -> "
+        Func<string, string> usable = t => "(" + t + " != \"\" && " + t + " != \"-\" && " + t + " != \"--\" && " + t + " != \".\" && LEFT(" + t +
+                                            ", 6) != \"#NAME?\" && LEFT(" + t + ", 7) != \"#VALUE!\" && LEFT(" + t + ", 5) != \"#REF!\")";
         Func<string, string, Col> money = (name, raw) =>
             new Col(name, T(raw) + " == \"\" ? (DT_NUMERIC,19,6)0 : (DT_NUMERIC,19,6)" + T(raw), DataType.DT_NUMERIC, 0, 19, 6, true);
         Func<string, string, Col> marker = (name, raw) => new Col(name, NullIfBlank(raw, "(DT_UI1)", "DT_UI1"), DataType.DT_UI1, 0, 0, 0, true);
@@ -281,7 +290,9 @@ public static class Packages
             new Col("BiMultiCode", NullIfBlank("Bi_Multi", "(DT_UI1)", "DT_UI1"), DataType.DT_UI1, 0, 0, 0, true),
             new Col("PurposeCode", "(DT_I4)" + T("PurposeCode"), DataType.DT_I4, 0, 0, 0, true),
             new Col("PurposeName", T("PurposeName"), DataType.DT_WSTR, 120, 0, 0, true),
-            new Col("SectorCode", NullIfBlank("SectorCode", "(DT_I4)", "DT_I4"), DataType.DT_I4, 0, 0, 0, true),
+            // a blank sector code is rebuilt from the purpose code: its first 3 digits are the sector (99810 -> 998)
+            new Col("SectorCode", T("SectorCode") + " == \"\" ? (DT_I4)" + T("PurposeCode") + " / 100 : (DT_I4)" + T("SectorCode"),
+                    DataType.DT_I4, 0, 0, 0, true),
             new Col("SectorName", s + " == \"\" ? \"Unspecified sector\" : " + hasPrefix + " ? TRIM(SUBSTRING(" + s + ", LEN(" + tok + ") + 2, 100)) : " + s,
                     DataType.DT_WSTR, 100, 0, 0, true),
             new Col("SectorGroupCode", hasPrefix + " ? (DT_WSTR,10)" + tok + " : NULL(DT_WSTR,10)", DataType.DT_WSTR, 10, 0, 0, true),
@@ -290,7 +301,7 @@ public static class Packages
             new Col("ParentChannelCode", NullIfBlank("ParentChannelCode", "(DT_I4)", "DT_I4"), DataType.DT_I4, 0, 0, 0, true),
             new Col("CrsID", NullIfBlank("CrsID", "", "DT_WSTR,30"), DataType.DT_WSTR, 30, 0, 0, true),
             new Col("ProjectNumber", NullIfBlank("ProjectNumber", "", "DT_WSTR,60"), DataType.DT_WSTR, 60, 0, 0, true),
-            new Col("ProjectTitle", T("ProjectTitle") + " != \"\" ? " + T("ProjectTitle") + " : " + T("ShortDescription") + " != \"\" ? " +
+            new Col("ProjectTitle", usable(title) + " ? " + title + " : " + usable(T("ShortDescription")) + " ? " +
                     T("ShortDescription") + " : \"Not provided\"", DataType.DT_WSTR, 400, 0, 0, true),
             date("CommitmentDate"), date("ExpectedStartDate"), date("CompletionDate"),
             money("USD_Commitment", "USD_Commitment"), money("USD_Disbursement", "USD_Disbursement"),
