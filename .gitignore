@@ -33,3 +33,6 @@ etl/_generator/*.exe
 # Power BI project: local cache and user settings (Power BI rebuilds them)
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
+
+# submission ZIP (uploaded to UVT, not versioned)
+submission/
