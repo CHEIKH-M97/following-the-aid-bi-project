@@ -17,9 +17,6 @@ data_raw/*.zip
 *.pbix.bak
 ~$*
 
-# Local Claude/editor config
-.claude/
-
 # Python / misc
 __pycache__/
 .venv/
