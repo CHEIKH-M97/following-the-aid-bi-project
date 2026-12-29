@@ -29,11 +29,6 @@ From the OECD Creditor Reporting System (CRS) files to a SQL Server star schema 
 * `data_raw/DAC-CRS-CODES.xlsx`: OECD code lists (second source, read by SSIS).
 * `data_raw/DAC-tables-CRS-codebook.xlsx`: description of the CRS columns (used for the data dictionary).
 
-## How to rebuild everything
-
-1. **Warehouse.** Run `dw_design/sql/AidDW_create_all.sql` in SSMS (or `dw_design/sql/run_all.ps1`). It creates the `AidDW` database: staging, dimensions, fact, date dimension, ETL audit tables.
-2. **ETL.** Open `etl/ssis/AidETL.sln` in Visual Studio 2022 (SSIS Projects extension). Set the project parameters `ServerName` and `DataRawFolder` if your paths differ, then run `00_Master.dtsx`. A full run takes 3-10 minutes. The row counts of each step are in `etl.vw_RowReconciliation`.
-3. **Report.** Open `dashboard/AidDashboard.pbix` in Power BI Desktop and click Refresh (server `localhost`, database `AidDW`).
 
 ## Folder structure
 
