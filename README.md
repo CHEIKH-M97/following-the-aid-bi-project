@@ -17,7 +17,7 @@ From the OECD Creditor Reporting System (CRS) files to a SQL Server star schema 
 | 2 | SSIS solution | `etl/ssis/AidETL.sln` (10 packages, run `00_Master.dtsx`) |
 | 2 | Database backup | `etl/backup/AidDW.bak` (ZIP only, not on GitHub) |
 | 2 | ETL report | `etl/ETL_Report.pdf` |
-| 3 | Power BI report | `dashboard/AidDashboard.pbix` (source: `dashboard/AidDashboard.pbip`) |
+| 3 | Power BI report | `dashboard/AidDashboard.pbix` |
 | 3 | PDF export of the report | `dashboard/AidDashboard_Report.pdf` |
 | 3 | DAX measures list | `dashboard/DAX_Measures.pdf` |
 | 4 | Insights report | `report/Phase4_Insights_Report.pdf` |
@@ -42,9 +42,8 @@ From the OECD Creditor Reporting System (CRS) files to a SQL Server star schema 
 | `data_raw/` | Original source files |
 | `dw_design/` | Star schema, SQL scripts, data dictionary, measure definitions |
 | `etl/` | SSIS solution, profiling queries, screenshots, backup, ETL report |
-| `dashboard/` | Power BI report (.pbix and .pbip project), PDF export, DAX measures list |
+| `dashboard/` | Power BI report (.pbix), PDF export, DAX measures list |
 | `report/` | Phase 1 proposal and Phase 4 insights report |
-| `report/src/`, `dashboard/src/`, `etl/_generator/` | Scripts we used to build the documents, the Power BI project and the SSIS packages |
 
 ## Tools
 
